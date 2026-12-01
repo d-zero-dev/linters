@@ -1,51 +1,132 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"configMigration": true,
-	"platformAutomerge": false,
 	"extends": [
 		"config:recommended",
 		"docker:pinDigests",
-		"helpers:pinGitHubActionDigests",
+		"helpers:pinGitHubActionDigestsToSemver",
 		":pinDevDependencies",
 		":semanticCommitTypeAll(chore)"
 	],
-	"lockFileMaintenance": {
-		"enabled": true,
-		"automerge": true
-	},
 	"baseBranchPatterns": ["dev", "v6"],
-	"minimumReleaseAge": "7 days",
+	"timezone": "Asia/Tokyo",
+	"rangeStrategy": "pin",
+	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
+	"prConcurrentLimit": 0,
+	"prHourlyLimit": 0,
+	"platformAutomerge": true,
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
-		"minimumReleaseAge": null
+		"enabled": true,
+		"minimumReleaseAge": null,
+		"labels": ["security"]
 	},
-	"autoApprove": true,
 	"labels": ["Dependencies", "Renovate"],
 	"postUpdateOptions": ["yarnDedupeHighest"],
+	"lockFileMaintenance": {
+		"enabled": true,
+		"automerge": true,
+		"schedule": ["* 0-4 * * *"]
+	},
+	"customManagers": [
+		{
+			"description": "Node 25 and later do not ship Corepack, so the workflows install it from npm at a pinned version. Reading that version as an update of the npm package lets Renovate raise the pin like any other dependency",
+			"customType": "regex",
+			"managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.yml$/"],
+			"matchStrings": [
+				"npm install (?:-g|--global) corepack@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+			],
+			"depNameTemplate": "corepack",
+			"datasourceTemplate": "npm",
+			"versioningTemplate": "npm"
+		}
+	],
 	"packageRules": [
 		{
 			"matchDepTypes": ["optionalDependencies"],
 			"addLabels": ["Dependencies: Optional"]
 		},
+		{ "matchDepTypes": ["devDependencies"], "addLabels": ["Dependencies: Development"] },
+		{ "matchDepTypes": ["dependencies"], "addLabels": ["Dependencies: Production"] },
 		{
-			"matchDepTypes": ["devDependencies"],
-			"addLabels": ["Dependencies: Development"]
-		},
-		{
-			"matchDepTypes": ["dependencies"],
-			"addLabels": ["Dependencies: Production"]
-		},
-		{
-			"description": "Automerge non-major updates",
-			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-			"matchCurrentVersion": "!/^0/",
+			"description": "Rule 1: every update automerges once the required CI passes, 0.x and majors included",
+			"matchUpdateTypes": ["major", "minor", "patch", "pin", "digest"],
 			"automerge": true
+		},
+		{
+			"description": "Rule 11: pinGitHubActionDigestsToSemver raises each release as a version update; the digest update of the same commit carries no release date and never passes minimumReleaseAge",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["digest"],
+			"enabled": false
+		},
+		{
+			"description": "Rule 4: lock file maintenance has no release dates to wait on (the package manager's age gate holds new versions back) and is never held back by other PRs",
+			"matchUpdateTypes": ["lockFileMaintenance"],
+			"minimumReleaseAge": null,
+			"prConcurrentLimit": 0,
+			"prHourlyLimit": 0
+		},
+		{
+			"description": "Rule 7: published packages raise the lower bound of their dependency ranges",
+			"matchFileNames": ["packages/**/package.json"],
+			"matchDepTypes": ["dependencies"],
+			"rangeStrategy": "bump",
+			"semanticCommitType": "fix",
+			"semanticCommitScope": "deps"
+		},
+		{
+			"description": "Rule 8: a peer range keeps its lower bound",
+			"matchDepTypes": ["peerDependencies"],
+			"rangeStrategy": "widen"
+		},
+		{
+			"description": "engines states the Node.js versions a published package supports; it is raised by hand, not by Renovate (the same as a peer range, rule 8)",
+			"matchDepTypes": ["engines"],
+			"enabled": false
+		},
+		{
+			"description": "resolutions keep their ranges",
+			"matchDepTypes": ["resolutions"],
+			"rangeStrategy": "auto"
 		},
 		{
 			"description": "Group postcss with stylelint to avoid lockfile split across their shared postcss dependency",
 			"matchPackageNames": ["postcss", "stylelint"],
 			"groupName": "postcss and stylelint"
+		},
+		{
+			"description": "Keep TypeScript on 6.x on v6: @markuplint/jsx-parser loads the root typescript without declaring it, and its typescript-estree supports only typescript <6.1.0, so TypeScript 7 breaks the JSX config and its tests",
+			"matchBaseBranches": ["v6"],
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7.0.0"
+		},
+		{
+			"description": "Rule 57: the release automation changes how this repository publishes; a person reviews every update",
+			"matchPackageNames": ["@d-zero/release-automation"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: no test runs pug-lint against @d-zero/pug-lint-config (#1091); a person reviews a major update",
+			"matchPackageNames": ["pug-lint"],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: no test runs @commitlint/cli against @d-zero/commitlint-config (#1092); a person reviews a major update",
+			"matchPackageNames": ["@commitlint/**"],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: no test loads @d-zero/cz-config through commitizen and cz-customizable (#1093); a person reviews a major update",
+			"matchPackageNames": ["commitizen", "cz-customizable"],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
 		}
 	]
 }
