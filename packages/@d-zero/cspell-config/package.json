@@ -20,6 +20,6 @@
 	],
 	"main": "cspell.json",
 	"dependencies": {
-		"cspell": "10.5.2"
+		"cspell": "10.6.0"
 	}
 }
