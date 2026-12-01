@@ -27,7 +27,7 @@
 		"css-tree": "3.2.1",
 		"postcss-selector-parser": "7.1.7",
 		"postcss-value-parser": "4.2.0",
-		"stylelint": "17.16.0"
+		"stylelint": "18.1.0"
 	},
 	"devDependencies": {
 		"@types/css-tree": "2.3.11",
