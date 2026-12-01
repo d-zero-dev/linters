@@ -23,7 +23,7 @@
 		"build": "tsc"
 	},
 	"devDependencies": {
-		"@types/estree": "1.0.8",
+		"@types/estree": "1.0.11",
 		"eslint": "9.39.5",
 		"vue-eslint-parser": "10.4.1"
 	},
