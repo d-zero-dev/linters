@@ -25,7 +25,7 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 - `yarn build` — 全パッケージビルド（`lerna run build`）
 - `yarn test` — Vitest によるテスト実行
 - `yarn lint` — tsc/eslint/prettier/textlint/cspell/secretlint/actionlint を直列実行
-- `yarn lint:ci` — CI 用（actionlint を除く）
+- `yarn lint:check` — CI 用（書き換えず検査だけ。actionlint を除く）
 - `yarn release`系 — `lerna version --no-push`。リリースラインの`v5`/`v6`でだけ実行し、`dev`では実行しない。手順は`.claude/skills/npm-publish/SKILL.md`参照
 - `yarn commit`/`yarn co` — Commitizen 経由のコミット作成
 
