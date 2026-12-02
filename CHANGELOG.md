@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update commitlint monorepo to v21.3.0 ([1a2894a](https://github.com/d-zero-dev/linters/commit/1a2894a84da21822e6500429a8efcc05c259e720))
+* **deps:** update dependency cspell to v10.6.0 ([62d7e1a](https://github.com/d-zero-dev/linters/commit/62d7e1af7a0bdbd07a3436d763d995420f5a26cf))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.0 ([d6663dd](https://github.com/d-zero-dev/linters/commit/d6663dda5b6d31dfd35a78056195a8b2f6b93216))
+* **deps:** update dependency lint-staged to v17.6.3 ([85ada8a](https://github.com/d-zero-dev/linters/commit/85ada8ab6b86eaf7347f440421944b235edd8bc0))
+* **deps:** update dependency textlint to v16 ([6235385](https://github.com/d-zero-dev/linters/commit/62353858da276cf7bfa2d9e588d7d9915c2fc95f))
+* **deps:** update dependency textlint-rule-preset-japanese to v10.1.0 ([1662b2f](https://github.com/d-zero-dev/linters/commit/1662b2f3cc2c729af6fc71845facbb2559cb7e77))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.0 ([4977a44](https://github.com/d-zero-dev/linters/commit/4977a447eee5e4bae18531b4b302ec25efe82630))
+* **deps:** update typescript-eslint monorepo to v8.74.0 ([4285eae](https://github.com/d-zero-dev/linters/commit/4285eaec9cdef82accf2e8e091b9aa8e5cf09651))
+
+
 ## [5.1.3](https://github.com/d-zero-dev/linters/compare/v5.1.2...v5.1.3) (2026-10-27)
 
 ### Bug Fixes

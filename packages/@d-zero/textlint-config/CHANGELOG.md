@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update dependency textlint to v16 ([6235385](https://github.com/d-zero-dev/linters/commit/62353858da276cf7bfa2d9e588d7d9915c2fc95f))
+* **deps:** update dependency textlint-rule-preset-japanese to v10.1.0 ([1662b2f](https://github.com/d-zero-dev/linters/commit/1662b2f3cc2c729af6fc71845facbb2559cb7e77))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.0 ([4977a44](https://github.com/d-zero-dev/linters/commit/4977a447eee5e4bae18531b4b302ec25efe82630))
+
+
 ## [5.1.2](https://github.com/d-zero-dev/linters/compare/v5.1.1...v5.1.2) (2026-10-27)
 
 **Note:** Version bump only for package @d-zero/textlint-config

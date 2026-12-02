@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/commitlint-config",
-	"version": "5.1.1",
+	"version": "5.1.4",
 	"description": "Configurations of commitlint",
 	"repository": {
 		"type": "git",
@@ -25,6 +25,6 @@
 	"dependencies": {
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
-		"@d-zero/cz-config": "5.1.1"
+		"@d-zero/cz-config": "5.1.4"
 	}
 }
