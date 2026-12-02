@@ -35,7 +35,7 @@
 	},
 	"devDependencies": {
 		"@prettier/plugin-pug": "3.6.0",
-		"prettier-plugin-astro": "0.14.1"
+		"prettier-plugin-astro": "1.1.2"
 	},
 	"optionalDependencies": {
 		"@prettier/plugin-pug": "3.6.0",

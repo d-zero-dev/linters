@@ -48,7 +48,7 @@
 		"oxfmt": "0.80.0",
 		"oxlint": "1.77.0",
 		"prettier": "3.10.1",
-		"prettier-plugin-astro": "0.14.1",
+		"prettier-plugin-astro": "1.1.2",
 		"secretlint": "13.1.0",
 		"typescript": "6.0.3",
 		"vitest": "4.1.12"
