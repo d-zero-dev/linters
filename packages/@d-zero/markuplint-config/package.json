@@ -24,7 +24,7 @@
 		"access": "public"
 	},
 	"dependencies": {
-		"markuplint": "5.5.0"
+		"markuplint": "5.6.1"
 	},
 	"devDependencies": {
 		"@markuplint/jsx-parser": "5.6.1",
