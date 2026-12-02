@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update dependency cspell to v10.6.0 ([62d7e1a](https://github.com/d-zero-dev/linters/commit/62d7e1af7a0bdbd07a3436d763d995420f5a26cf))
+
+
 ## [5.1.1](https://github.com/d-zero-dev/linters/compare/v5.1.0...v5.1.1) (2026-10-23)
 
 **Note:** Version bump only for package @d-zero/cspell-config
