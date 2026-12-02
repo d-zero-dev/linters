@@ -1131,7 +1131,7 @@ __metadata:
     "@d-zero/stylelint-rules": "npm:6.0.0-alpha.3"
     postcss-scss: "npm:4.0.9"
     stylelint: "npm:17.16.0"
-    stylelint-config-recess-order: "npm:7.10.0"
+    stylelint-config-recess-order: "npm:7.10.2"
     stylelint-config-standard: "npm:40.0.0"
     stylelint-order: "npm:8.1.2"
     stylelint-scss: "npm:7.4.0"
@@ -11083,13 +11083,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint-config-recess-order@npm:7.10.0":
-  version: 7.10.0
-  resolution: "stylelint-config-recess-order@npm:7.10.0"
+"stylelint-config-recess-order@npm:7.10.2":
+  version: 7.10.2
+  resolution: "stylelint-config-recess-order@npm:7.10.2"
   peerDependencies:
-    stylelint: ^16.18.0 || ^17.0.0
-    stylelint-order: ^7.0.0 || ^8.0.0
-  checksum: 10c0/9c31aed5a04553ff95c39ece9c30c8d3500a5eb602973eccfda9820c1143cae549f4891f7e72f3b1eb96643a438e0f677e099108068a48d4b64a836494ee73c7
+    stylelint: ^16.18.0 || ^17.0.0 || ^18.0.0
+    stylelint-order: ^7.0.0 || ^8.0.0 || ^9.0.0
+  checksum: 10c0/2df90f96432cc9af588ee2a60b3b68d09beeb0a8d254c7856cafdd684ffbd47c7d5a56abda31357980b547764f117d215950e75dfb325c14bc35ccf80b891013
   languageName: node
   linkType: hard
 
