@@ -26,7 +26,7 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 - `yarn test` — Vitest によるテスト実行
 - `yarn lint` — tsc/eslint/prettier/textlint/cspell/secretlint/actionlint を直列実行
 - `yarn lint:check` — CI 用（書き換えず検査だけ。actionlint を除く）
-- `yarn release`系 — `lerna version --no-push`。リリースラインの`v5`/`v6`でだけ実行し、`dev`では実行しない。手順は`.claude/skills/npm-publish/SKILL.md`参照
+- リリース — 自動生成の Release PR で行う。バージョンやタグを手で作らず、`lerna version`を手で実行しない（`yarn release`系の scripts はない）。手順は`.claude/skills/npm-publish/SKILL.md`参照
 - `yarn commit`/`yarn co` — Commitizen 経由のコミット作成
 
 ### コマンド制約
@@ -35,23 +35,25 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 - **パッケージディレクトリに cd しない**: 常にリポジトリルートから実行
 - **ビルドは`yarn build`のみ**: `npx tsc`、`lerna run build --scope`等の個別指定は禁止
 - **コマンドの連続実行禁止**: `&&`、`;`、改行によるコマンド連結をしない。1回の Bash 呼び出しで1コマンドのみ実行する。連結されたコマンドは settings.json の permissions allow/deny でパターンマッチできず、毎回ユーザーの手動承認が必要になり効率が大幅に低下する
-- **main / dev / v5 / v6 ブランチでの作業・コミット禁止**: 作業開始前に`git branch --show-current`で現ブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作ってから作業する（リリースラインでの`dev`の取り込みマージとリリースコミットを除く。`.claude/skills/npm-publish/SKILL.md`）
+- **main / dev / v6 ブランチでの作業・コミット禁止**: 作業開始前に`git branch --show-current`で現ブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作ってから作業する（例外はない。リリースのコミットは Release PR が生成し、公開後の`dev`への反映は公開処理が行う）
 
 ## ブランチ構成
 
-| ブランチ | 役割                                                                                             |
-| -------- | ------------------------------------------------------------------------------------------------ |
-| `dev`    | デフォルトブランチ。Renovate の更新と通常の PR が入る。ここからはリリースしない                  |
-| `v5`     | 現行メジャー（v5）のリリースライン。`latest` dist-tag はここから出る                             |
-| `v6`     | 次メジャー（v6）の開発・リリースライン。`alpha` dist-tag はここから出る。`dev`と`v5`を取り込む   |
-| `main`   | 現行メジャーの最新リリースを指す。`v5`のリリース後に`v5`へ fast-forward する。直接コミットしない |
+系列の定義は`.github/release-lines.json`。
 
-- リリースは`v5`/`v6`で`yarn release`（`lerna version --no-push`）→ コミットとタグを push → タグ（`v*`）の push で`.github/workflows/publish.yml`が`lerna publish from-package`（npm に無い版のパッケージを publish する）を OIDC Trusted Publishing（provenance 付き）で実行する
-- `dev`の変更は自動では`v5`に入らない。`dev`にマージした修正を現行メジャーで出すには、`dev`を`v5`にローカルでマージしてからリリースする。何を取り込むかはユーザーが決める
-- `v5`のリリース後は、`v5`を`dev`と`main`に取り込む。`dev`へは`dev`から切ったトピックブランチに`v5`をマージして PR にする（`v5`を head にした PR は、ブランチの更新で未リリースの`dev`の変更を`v5`に入れてしまう）。`main`は`v5`への fast-forward。これで`dev`のバージョン・CHANGELOG・リリース用の設定が`v5`とずれない
-- `v6`は`dev`と`v5`をマージで取り込む（`v6`を`dev`/`v5`/`main`にマージしない）
-- `Fixes #N`が issue を閉じるのはデフォルトブランチ（`dev`）へのマージだけ。`v5`/`v6`への PR では`merged`スキルが手で閉じる
-- `dev`の CI（`test.yml`）は`main`/`dev`向けの PR にしか起動しない。`v5`向けの PR には CI が付かない（`v6`は`v*`向け PR でも起動する）
+| ブランチ | 役割                                                                                                                                                     |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev`    | デフォルトブランチ。現行メジャー（v5）の開発系列。Renovate の更新と通常の PR が入り、Merge Queue を通る                                                  |
+| `main`   | 現行メジャーの公開ブランチ。自動生成の Release PR だけが入り、直接コミットしない。マージで npm に公開され（`latest`）、公開後に`main`が`dev`へ反映される |
+| `v6`     | 次メジャー（v6）の系列。開発と公開を同じブランチで行い、プレリリース（`alpha`）だけを出す。`dev`の変更は自動では入らない。取り込むかはユーザーが決める   |
+
+- リリースは Release PR（`Release vX.Y.Z`）で行う。利用者に影響する変更が3日たつと、`Release PR`ワークフローが系列ごとに作る。マージで`Publish`ワークフローが、全パッケージを OIDC Trusted Publishing（provenance 付き）で公開し、タグを付ける。`dev`の Release PR は`main`へ、`v6`の Release PR は`v6`へマージする。手順は`.claude/skills/npm-publish/SKILL.md`
+- Release PR は、`main`（現行系列）では人間の Approve が2件必要で、`v6`では1件。Approve と Full CI のあと、自動でマージされる。Approve するのは公開の承認
+- バージョン、`CHANGELOG.md`、`lerna.json`の版、タグは Release PR と公開処理が生成する。手で上げない。タグは公開処理の GitHub App だけが作る。Release PR には push しない
+- `v6`を`dev`/`main`にマージするのは、`v6`を正式版にするときだけ（`.claude/skills/major-rotation/SKILL.md`）
+- `Fixes #N`が issue を閉じるのはデフォルトブランチ（`dev`）へのマージだけ。`v6`への PR では`merged`スキルが手で閉じる
+- CI（`test.yml`）は`dev`/`v6`/`main`向けの PR で起動する。`v6`向けの PR の必須チェックは`ci-ok`・`lines-check`・`full-ci-ok`、`dev`は`ci-ok`・`lines-check`
+- Full CI（`full-ci.yml`、ubuntu と macOS）は、Release PR（`release`ラベル）と、Nightly で動く
 
 ## パッケージ依存関係
 
@@ -115,6 +117,7 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 | create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因まで調べて Issue を起票する（持ち越しの引き継ぎ先）                    |
 | grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画・設計の合意形成                                                       |
 | impl            | `.claude/skills/impl/SKILL.md`            | 合意済み計画の実装・検証・持ち越しの Issue 化・PR 作成・マージ後の台帳確認 |
-| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | npm パッケージのリリース                                                   |
+| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PR の確認、公開の監視と検証、失敗時の対応）              |
+| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャーの開始と正式版化、旧系列の終了）                     |
 | product-manager | `.claude/skills/product-manager/SKILL.md` | リポジトリ分析、ドキュメント生成・レビュー、PR レビュー                    |
 | qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | コードレビュー、テスト品質チェック、カバレッジ改善                         |
