@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/eslint-plugin",
-	"version": "5.1.3",
+	"version": "5.1.4",
 	"description": "Custom ESLint rules for D-ZERO",
 	"repository": {
 		"type": "git",

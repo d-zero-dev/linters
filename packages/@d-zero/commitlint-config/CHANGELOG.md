@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update commitlint monorepo to v21.3.0 ([1a2894a](https://github.com/d-zero-dev/linters/commit/1a2894a84da21822e6500429a8efcc05c259e720))
+
+
 ## [5.1.1](https://github.com/d-zero-dev/linters/compare/v5.1.0...v5.1.1) (2026-10-23)
 
 **Note:** Version bump only for package @d-zero/commitlint-config
