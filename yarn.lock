@@ -1058,7 +1058,7 @@ __metadata:
   dependencies:
     "@markuplint/jsx-parser": "npm:5.6.1"
     "@markuplint/pug-parser": "npm:5.6.1"
-    "@markuplint/react-spec": "npm:5.5.0"
+    "@markuplint/react-spec": "npm:5.6.1"
     markuplint: "npm:5.5.0"
   peerDependencies:
     "@markuplint/jsx-parser": ">=5.5.0 <6.0.0"
@@ -2054,12 +2054,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/react-spec@npm:5.5.0":
-  version: 5.5.0
-  resolution: "@markuplint/react-spec@npm:5.5.0"
+"@markuplint/react-spec@npm:5.6.1":
+  version: 5.6.1
+  resolution: "@markuplint/react-spec@npm:5.6.1"
   dependencies:
-    "@markuplint/ml-spec": "npm:5.5.0"
-  checksum: 10c0/5b548c4b5eda440eebafcb881b9b91b1a260c8f6f7ab17e68f223d050098f33a585a0771c6ec8d5b0dec1c4f96ca26875ec02e7c4cb925e07b5821556a4740b9
+    "@markuplint/ml-spec": "npm:5.6.1"
+  checksum: 10c0/7f5156eac3e35b209a9208848bf007a6f8eb1dbf780a85f2c212feb09b6433000f9030697c886ea269cb3daf96e989309290f672555df5243a0782a8c61653ec
   languageName: node
   linkType: hard
 
