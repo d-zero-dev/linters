@@ -1057,7 +1057,7 @@ __metadata:
   resolution: "@d-zero/markuplint-config@workspace:packages/@d-zero/markuplint-config"
   dependencies:
     "@markuplint/jsx-parser": "npm:5.6.1"
-    "@markuplint/pug-parser": "npm:5.5.0"
+    "@markuplint/pug-parser": "npm:5.6.1"
     "@markuplint/react-spec": "npm:5.5.0"
     markuplint: "npm:5.5.0"
   peerDependencies:
@@ -2041,16 +2041,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/pug-parser@npm:5.5.0":
-  version: 5.5.0
-  resolution: "@markuplint/pug-parser@npm:5.5.0"
+"@markuplint/pug-parser@npm:5.6.1":
+  version: 5.6.1
+  resolution: "@markuplint/pug-parser@npm:5.6.1"
   dependencies:
-    "@markuplint/html-parser": "npm:5.5.0"
-    "@markuplint/ml-ast": "npm:5.5.0"
-    "@markuplint/parser-utils": "npm:5.5.0"
+    "@markuplint/html-parser": "npm:5.6.1"
+    "@markuplint/ml-ast": "npm:5.6.0"
+    "@markuplint/parser-utils": "npm:5.6.1"
     pug-lexer: "npm:^5.0.1"
     pug-parser: "npm:^6.0.0"
-  checksum: 10c0/9bf71407d1ae2e54b8feb4fc48050a3f8a11b814897b266704b68bfb5dd99d9c8b6ac0ed1ab29869ee933baf969277bf6f10f876d9c96602e9ebba9e0cf1afae
+  checksum: 10c0/038d06b943b87f9e0e947239ecb65ee52a103a277fc676b781f8f0470866ebeff308200c94698aecdc42251f41d9fd15321a73fe285ce2628c68e0c3e492fdc6
   languageName: node
   linkType: hard
 
