@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update dependency stylelint-config-recess-order to v7.10.2 ([1d7dda6](https://github.com/d-zero-dev/linters/commit/1d7dda6495e487bd11827d0c1cff331ff38a0a9e))
+* **deps:** update dependency stylelint-order to v8.1.3 ([93d9e75](https://github.com/d-zero-dev/linters/commit/93d9e75862fb78adbc058d277fa65aa50801a960))
+* **deps:** update dependency stylelint-order to v9 ([45dd5ca](https://github.com/d-zero-dev/linters/commit/45dd5ca81a191029a8e53bdee2a9f64679400ff2))
+* **deps:** update dependency stylelint-scss to v7.5.0 ([06d602f](https://github.com/d-zero-dev/linters/commit/06d602f8cc1ed787febc679e8a556b53f9aef5d7))
+* **deps:** update dependency stylelint-use-logical to v3 ([0445144](https://github.com/d-zero-dev/linters/commit/0445144d1b6839a2b8447964f8a39547fba71b90))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 # 6.0.0-alpha.2 (2026-06-24)

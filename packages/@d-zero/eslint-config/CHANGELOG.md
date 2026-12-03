@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update dependency eslint-plugin-import-x to v4.18.1 ([0f112a8](https://github.com/d-zero-dev/linters/commit/0f112a851e8d62b0f6fdd994c51398ec52edcda2))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.1 ([489b4f3](https://github.com/d-zero-dev/linters/commit/489b4f3fac964fd7303acd642f4cccdec5f31d49))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.2 ([1a4b011](https://github.com/d-zero-dev/linters/commit/1a4b0116821ac61ad2f689ad55be95928997f08a))
+* **deps:** update oxlint monorepo to v1.95.0 ([adcf77c](https://github.com/d-zero-dev/linters/commit/adcf77c1e3f8519cb2b20bb658d08093541716b3))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 ### Bug Fixes
