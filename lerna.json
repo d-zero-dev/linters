@@ -1,12 +1,10 @@
 {
-  "lerna": "8.0.1",
-  "version": "5.1.4",
-  "packages": [
-    "packages/@d-zero/*"
-  ],
-  "command": {
-    "version": {
-      "message": "chore(release): publish %s"
-    }
-  }
+	"lerna": "8.0.1",
+	"version": "5.1.4",
+	"packages": ["packages/@d-zero/*"],
+	"command": {
+		"version": {
+			"message": "chore(release): publish %s"
+		}
+	}
 }
