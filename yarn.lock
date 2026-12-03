@@ -1047,7 +1047,7 @@ __metadata:
     stylelint-config-standard: "npm:40.0.0"
     stylelint-order: "npm:9.0.0"
     stylelint-scss: "npm:7.5.0"
-    stylelint-use-logical: "npm:2.1.3"
+    stylelint-use-logical: "npm:3.0.0"
   languageName: unknown
   linkType: soft
 
@@ -9879,12 +9879,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint-use-logical@npm:2.1.3":
-  version: 2.1.3
-  resolution: "stylelint-use-logical@npm:2.1.3"
+"stylelint-use-logical@npm:3.0.0":
+  version: 3.0.0
+  resolution: "stylelint-use-logical@npm:3.0.0"
   peerDependencies:
-    stylelint: ">= 11 < 18"
-  checksum: 10c0/29742314895cf6888dafaf9cf380fe5e0c6dd49ca24ea732e241cc4e3db8d1652b1c50325743c2536f1f20b91654b47ce33a70c371f9c9fd231df136d3831880
+    stylelint: "> 18"
+  checksum: 10c0/a9eef4d8e45951b5f008e18eadedc009048de88509c253564551f77b3fd31014616411b83d1e5d88825a58b1df3367f7862cc63fcb077e73139d6ffbb1694a28
   languageName: node
   linkType: hard
 
