@@ -39,7 +39,7 @@
 	},
 	"devDependencies": {
 		"@d-zero/release-automation": "0.1.4",
-		"@d-zero/tsconfig": "2.0.0",
+		"@d-zero/tsconfig": "2.0.1",
 		"@secretlint/secretlint-rule-preset-recommend": "13.1.0",
 		"@types/node": "26.6.11",
 		"execa": "10.2.1",
