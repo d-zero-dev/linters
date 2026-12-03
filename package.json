@@ -37,7 +37,7 @@
 	"devDependencies": {
 		"@d-zero/eslint-config": "6.0.0-alpha.3",
 		"@d-zero/release-automation": "0.1.4",
-		"@d-zero/tsconfig": "2.0.0",
+		"@d-zero/tsconfig": "2.0.1",
 		"@secretlint/secretlint-rule-preset-recommend": "13.1.0",
 		"@types/node": "26.6.11",
 		"eslint": "9.39.5",
