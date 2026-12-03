@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update commitlint monorepo to v21.3.0 ([aafdce7](https://github.com/d-zero-dev/linters/commit/aafdce74f0e48a362fe1e1f87e1ea83d7181814a))
+* **deps:** update dependency cspell to v10.6.0 ([2e8bc96](https://github.com/d-zero-dev/linters/commit/2e8bc964a37340384d9c42f43a0103be0b987c93))
+* **deps:** update dependency eslint-plugin-import-x to v4.18.1 ([0f112a8](https://github.com/d-zero-dev/linters/commit/0f112a851e8d62b0f6fdd994c51398ec52edcda2))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.1 ([489b4f3](https://github.com/d-zero-dev/linters/commit/489b4f3fac964fd7303acd642f4cccdec5f31d49))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.2 ([1a4b011](https://github.com/d-zero-dev/linters/commit/1a4b0116821ac61ad2f689ad55be95928997f08a))
+* **deps:** update dependency lint-staged to v17.6.3 ([f76e28a](https://github.com/d-zero-dev/linters/commit/f76e28a9e6702fd8ea6405b22347d1e83b2a4710))
+* **deps:** update dependency markuplint to v5.6.1 ([f3952ab](https://github.com/d-zero-dev/linters/commit/f3952ab7d06e8cb26ae090445edfd5de0a0e80fa))
+* **deps:** update dependency markuplint to v5.7.0 ([0e6bee2](https://github.com/d-zero-dev/linters/commit/0e6bee20961f25901ae8038fd2c19841bf4bb8dc))
+* **deps:** update dependency postcss-selector-parser to v7.2.1 ([2ac91d8](https://github.com/d-zero-dev/linters/commit/2ac91d806e402ad2fa34bd37eb36b09aff6db74a))
+* **deps:** update dependency prettier to v3.10.1 ([5551427](https://github.com/d-zero-dev/linters/commit/555142760672d84f28b0cf17544459aedee555e0))
+* **deps:** update dependency stylelint-config-recess-order to v7.10.2 ([1d7dda6](https://github.com/d-zero-dev/linters/commit/1d7dda6495e487bd11827d0c1cff331ff38a0a9e))
+* **deps:** update dependency stylelint-order to v8.1.3 ([93d9e75](https://github.com/d-zero-dev/linters/commit/93d9e75862fb78adbc058d277fa65aa50801a960))
+* **deps:** update dependency stylelint-order to v9 ([45dd5ca](https://github.com/d-zero-dev/linters/commit/45dd5ca81a191029a8e53bdee2a9f64679400ff2))
+* **deps:** update dependency stylelint-scss to v7.5.0 ([06d602f](https://github.com/d-zero-dev/linters/commit/06d602f8cc1ed787febc679e8a556b53f9aef5d7))
+* **deps:** update dependency stylelint-use-logical to v3 ([0445144](https://github.com/d-zero-dev/linters/commit/0445144d1b6839a2b8447964f8a39547fba71b90))
+* **deps:** update dependency textlint to v16 ([4ea4aab](https://github.com/d-zero-dev/linters/commit/4ea4aab4bf245e2b6a9962212b095efdc8f20d73))
+* **deps:** update dependency textlint to v16.1.4 ([449dd71](https://github.com/d-zero-dev/linters/commit/449dd711011a87be5d8fa8e43d7b1795d50d56a2))
+* **deps:** update dependency textlint-rule-preset-ja-spacing to v3.1.0 ([4dbb73f](https://github.com/d-zero-dev/linters/commit/4dbb73fa4d70729ff6043e54c06ec3af5aeae292))
+* **deps:** update dependency textlint-rule-preset-japanese to v10.1.0 ([b15bc19](https://github.com/d-zero-dev/linters/commit/b15bc197163186fc12e313800c64846909e9ac1f))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.0 ([589d3aa](https://github.com/d-zero-dev/linters/commit/589d3aac3b1c59db05e3e258f4b034a6f55b7035))
+* **deps:** update oxlint monorepo to v1.95.0 ([adcf77c](https://github.com/d-zero-dev/linters/commit/adcf77c1e3f8519cb2b20bb658d08093541716b3))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 - feat(markuplint)!: upgrade to Markuplint v5 and add a JSX config ([1937221](https://github.com/d-zero-dev/linters/commit/1937221a6c5c987d77208baf3ab33371c48e2e7e))

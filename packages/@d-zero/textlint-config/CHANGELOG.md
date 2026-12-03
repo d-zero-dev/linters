@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update dependency textlint to v16 ([4ea4aab](https://github.com/d-zero-dev/linters/commit/4ea4aab4bf245e2b6a9962212b095efdc8f20d73))
+* **deps:** update dependency textlint to v16.1.4 ([449dd71](https://github.com/d-zero-dev/linters/commit/449dd711011a87be5d8fa8e43d7b1795d50d56a2))
+* **deps:** update dependency textlint-rule-preset-ja-spacing to v3.1.0 ([4dbb73f](https://github.com/d-zero-dev/linters/commit/4dbb73fa4d70729ff6043e54c06ec3af5aeae292))
+* **deps:** update dependency textlint-rule-preset-japanese to v10.1.0 ([b15bc19](https://github.com/d-zero-dev/linters/commit/b15bc197163186fc12e313800c64846909e9ac1f))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.0 ([589d3aa](https://github.com/d-zero-dev/linters/commit/589d3aac3b1c59db05e3e258f4b034a6f55b7035))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 # 6.0.0-alpha.2 (2026-06-24)

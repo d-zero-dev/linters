@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update dependency markuplint to v5.6.1 ([f3952ab](https://github.com/d-zero-dev/linters/commit/f3952ab7d06e8cb26ae090445edfd5de0a0e80fa))
+* **deps:** update dependency markuplint to v5.7.0 ([0e6bee2](https://github.com/d-zero-dev/linters/commit/0e6bee20961f25901ae8038fd2c19841bf4bb8dc))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 - feat(markuplint)!: upgrade to Markuplint v5 and add a JSX config ([1937221](https://github.com/d-zero-dev/linters/commit/1937221a6c5c987d77208baf3ab33371c48e2e7e))
