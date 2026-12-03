@@ -33,7 +33,7 @@
 		"stylelint-config-standard": "40.0.0",
 		"stylelint-order": "9.0.0",
 		"stylelint-scss": "7.5.0",
-		"stylelint-use-logical": "2.1.3"
+		"stylelint-use-logical": "3.0.0"
 	},
 	"engines": {
 		"node": ">=22.0.0"
