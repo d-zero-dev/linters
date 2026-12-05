@@ -22,7 +22,7 @@
 		"access": "public"
 	},
 	"dependencies": {
-		"commitizen": "4.3.2",
+		"commitizen": "5.0.0",
 		"cz-customizable": "7.5.4"
 	},
 	"engines": {
