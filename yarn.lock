@@ -1152,7 +1152,7 @@ __metadata:
   resolution: "@d-zero/markuplint-config@workspace:packages/@d-zero/markuplint-config"
   dependencies:
     "@markuplint/jsx-parser": "npm:5.8.0"
-    "@markuplint/pug-parser": "npm:5.7.0"
+    "@markuplint/pug-parser": "npm:5.8.0"
     "@markuplint/react-spec": "npm:5.8.0"
     markuplint: "npm:5.7.0"
   peerDependencies:
@@ -2139,16 +2139,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/pug-parser@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/pug-parser@npm:5.7.0"
+"@markuplint/pug-parser@npm:5.8.0":
+  version: 5.8.0
+  resolution: "@markuplint/pug-parser@npm:5.8.0"
   dependencies:
-    "@markuplint/html-parser": "npm:5.7.0"
+    "@markuplint/html-parser": "npm:5.8.0"
     "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/parser-utils": "npm:5.7.0"
+    "@markuplint/parser-utils": "npm:5.8.0"
     pug-lexer: "npm:^5.0.1"
     pug-parser: "npm:^6.0.0"
-  checksum: 10c0/858b48afef32bf2e5b5a8575fbc433d9a6888b440bbb94698453bb952cc906b93ddb209f8cf6424ef350aeb91d2a80519ef4c6843b8febf62d7345f5009627d2
+  checksum: 10c0/32a2a7f55c0f6689ea82bc8853b47344c9b61e52105bae431e909295d26561d436bd6ab12b6e888dad2441bd2704316e03a643aa3fb00839fc2e72f39322783b
   languageName: node
   linkType: hard
 
