@@ -25,7 +25,7 @@
 		"*.js"
 	],
 	"dependencies": {
-		"commitizen": "5.0.2",
+		"commitizen": "5.1.0",
 		"cz-customizable": "7.5.4"
 	}
 }
