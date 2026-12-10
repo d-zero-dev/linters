@@ -24,7 +24,7 @@
 		"build": "tsc"
 	},
 	"dependencies": {
-		"lint-staged": "17.6.3"
+		"lint-staged": "17.7.0"
 	},
 	"engines": {
 		"node": ">=22.0.0"
