@@ -27,7 +27,7 @@
 		"markuplint": "5.7.0"
 	},
 	"devDependencies": {
-		"@markuplint/jsx-parser": "5.8.0",
+		"@markuplint/jsx-parser": "5.9.0",
 		"@markuplint/pug-parser": "5.8.0",
 		"@markuplint/react-spec": "5.8.0"
 	},
