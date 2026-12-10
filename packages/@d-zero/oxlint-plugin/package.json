@@ -20,7 +20,7 @@
 		"access": "public"
 	},
 	"devDependencies": {
-		"eslint": "9.39.5"
+		"eslint": "10.16.0"
 	},
 	"peerDependencies": {
 		"oxlint": ">=1.0.0"
