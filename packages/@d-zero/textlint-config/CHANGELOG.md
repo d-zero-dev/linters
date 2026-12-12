@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency textlint to v16.1.4 ([67a928e](https://github.com/d-zero-dev/linters/commit/67a928e342f0cf6df4a723ce630c178c6d479794))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 ### Bug Fixes

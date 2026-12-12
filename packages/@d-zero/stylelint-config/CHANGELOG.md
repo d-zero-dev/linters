@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency stylelint-config-recess-order to v7.10.2 ([efad559](https://github.com/d-zero-dev/linters/commit/efad559a633e0aab4c356c5c732ea3d946d3f7c8))
+* **deps:** update dependency stylelint-order to v9 ([2871490](https://github.com/d-zero-dev/linters/commit/287149071c07c8afb1f31ba056efb41f80c632a3))
+* **deps:** update dependency stylelint-use-logical to v3 ([1587553](https://github.com/d-zero-dev/linters/commit/158755372f72f3fcf300b7969faaa5bd89b6ddfb))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 **Note:** Version bump only for package @d-zero/stylelint-config
