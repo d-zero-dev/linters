@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency commitizen to v5 ([2206b5a](https://github.com/d-zero-dev/linters/commit/2206b5a111cded35fdec7840285a12edaf49aa8e))
+* **deps:** update dependency commitizen to v5.1.0 ([62f9aa6](https://github.com/d-zero-dev/linters/commit/62f9aa683690e925da8667dc9c7a72015a24a681))
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 **Note:** Version bump only for package @d-zero/cz-config
