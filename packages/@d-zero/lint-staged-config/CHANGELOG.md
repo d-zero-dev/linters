@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency lint-staged to v17.7.0 ([0fd41c7](https://github.com/d-zero-dev/linters/commit/0fd41c7e62d08ec514518212934ca1e612d08e7e))
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes
