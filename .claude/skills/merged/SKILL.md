@@ -3,6 +3,7 @@ name: merged
 metadata:
   internal: true
 argument-hint: '[PR 番号]'
+allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/wait-merged.mjs *)
 description: このリポジトリの PR のマージ後手順。外部作者への完了コメント、owner 以外が立てた issue への報告、デフォルトブランチ以外へのマージで閉じなかった issue のクローズ。ユーザーが「マージした」と言った後に pr スキルが呼ぶか、ユーザーが `/merged <n>` で起動する
 ---
 
@@ -15,7 +16,14 @@ PR: $ARGUMENTS
 
 # 手順
 
-1. **マージを確認する。** 上に PR 番号が無ければユーザーに聞く。`gh pr view <n> --json state,mergedAt,baseRefName,author,closingIssuesReferences` を実行する。`state` が `MERGED` でなければ止めてユーザーに伝える
+1. **マージを待つ。** 上に PR 番号が無ければユーザーに聞く。`node ${CLAUDE_SKILL_DIR}/scripts/wait-merged.mjs <n>` を Bash ツールの `run_in_background` で起動し、終了の通知を待つ（出力をポーリングしない）。スクリプトは 30 秒待ってから PR を見始め、その後は 30 秒ごとに、マージされるかキューから外れるまで見張る。「マージした」はたいてい merge queue に入れただけで、押した直後はキューへの登録が API にまだ出ず、すぐに見るとキューに無い開いた PR に見えるため。終了コードで分ける
+   - `0`（マージされた）: 次に進む
+   - `3`（開いたままで、キューにも自動マージにも入っていない）: キューの CI が落ちたか、マージ結果に競合が出てキューから外れた（または入れていない）。`gh pr checks <n>` と `gh pr view <n> --json mergeable,mergeStateStatus` で原因を調べ、ユーザーに伝えて止まる
+   - `2`（マージされずに閉じた）、`1`（エラー）: 出力を見せて止まる
+   - `4`（60 分たってもまだ待っている）: 最後の状態を伝え、もう一度起動するかをユーザーに聞く
+
+   マージされたら `gh pr view <n> --json state,mergedAt,baseRefName,author,closingIssuesReferences` を実行する
+
 2. **owner を解決し**、PR 作者と各 linked issue の起票者が owner かどうかを判定する
 3. **PR の作者が owner 以外のときだけ、完了コメントを PR に付ける**: 何が入ったか、意図的に外したもの、計画と結果が違う点。PR 本文はレビュー前に書かれたもので、このコメントはマージされた PR が実際に何かを記録する。owner 自身の PR には付けない（PR 本文と会話に記録がある）
 4. **linked issue の起票者が owner 以外のときだけ、その issue に報告コメントを付ける**: 何をどの PR で行ったか。owner が立てた issue には報告しない（PR がすでに言っており、owner は返事を待っていない）
