@@ -1122,7 +1122,7 @@ __metadata:
     eslint-plugin-oxlint: "npm:1.95.0"
     eslint-plugin-regexp: "npm:3.3.3"
     eslint-plugin-sort-class-members: "npm:1.22.1"
-    eslint-plugin-unicorn: "npm:81.0.1"
+    eslint-plugin-unicorn: "npm:81.0.2"
     globals: "npm:17.15.0"
   languageName: unknown
   linkType: soft
@@ -6099,9 +6099,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-unicorn@npm:81.0.1":
-  version: 81.0.1
-  resolution: "eslint-plugin-unicorn@npm:81.0.1"
+"eslint-plugin-unicorn@npm:81.0.2":
+  version: 81.0.2
+  resolution: "eslint-plugin-unicorn@npm:81.0.2"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.10.1"
     "@eslint/css-tree": "npm:^4.1.1"
@@ -6132,7 +6132,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/56eddb9bc98320c13c6f437827a2b05879d591fb948d979402c9606af5e4e7d79a7a84c7a2a4fce28e6f70726f058190610f3714c9f0c2878d311e16980a94da
+  checksum: 10c0/bd176896ea9617bebf0c0be2e51ab51fc07f16282b0b05cb5ddb0976b83705872fbb527e0e5e5af8eebcc945f9befd057f1584904729467c0ff8c27bc9ccc97e
   languageName: node
   linkType: hard
 
