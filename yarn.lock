@@ -5179,9 +5179,9 @@ __metadata:
   linkType: hard
 
 "es-module-lexer@npm:^3.0.3":
-  version: 3.0.5
-  resolution: "es-module-lexer@npm:3.0.5"
-  checksum: 10c0/846a0fbe10fc0bf510995dbfa5bc48d78f9cb15ee3249a03d4c7f4f35e61924bef8602e82f08735e1d172e26df6bc4acc1d7ea2e96666eb654a55436b9b618e3
+  version: 3.0.6
+  resolution: "es-module-lexer@npm:3.0.6"
+  checksum: 10c0/ff6b05a95656c6c12460726bbda7c4a015755021002c726a6aabc5e988045737047c40697233cfb13c5f4c10ca6dab3bc39d68de372da3612ef7e42b0a80a8fc
   languageName: node
   linkType: hard
 
@@ -5709,11 +5709,11 @@ __metadata:
   linkType: hard
 
 "fastq@npm:^1.6.0":
-  version: 1.20.3
-  resolution: "fastq@npm:1.20.3"
+  version: 1.20.4
+  resolution: "fastq@npm:1.20.4"
   dependencies:
     reusify: "npm:^1.0.4"
-  checksum: 10c0/ad055a1b50f7ec9142d2e13699ad6c4d1fa9fea1d947fff89de1b5ea3825223e9a626c359b3a0f21aefbe093cc2a9e92a91e068f982a2b176af16b9ea430ffc5
+  checksum: 10c0/b2b2b99589e322aff5b3f78b1c2d299dc6571f7f7831354df3e9a5642f82bff51e30d49024b54a5ed95ebd27e43285b95e472242cda0b39e8002fae2a8f23b6d
   languageName: node
   linkType: hard
 
@@ -7120,9 +7120,9 @@ __metadata:
   linkType: hard
 
 "json-with-bigint@npm:^3.5.12":
-  version: 3.5.13
-  resolution: "json-with-bigint@npm:3.5.13"
-  checksum: 10c0/e46baf0c7e722c15b89b151dfea289bff43700c13bca207bbf21b3e21d4165f05248d4c6b5b5cd289ec7bc5c503b522d9169bc7321034be8ccbded47a1c72efe
+  version: 3.5.14
+  resolution: "json-with-bigint@npm:3.5.14"
+  checksum: 10c0/de11ef824969a48fde760dbd13c8f15087feda74efed35d1eeb60836f77a6fc4142d4675ebb90d8d14c2653c1a34b5016f6c5574c07fa45536e7a5cdff44e536
   languageName: node
   linkType: hard
 
@@ -7757,12 +7757,12 @@ __metadata:
   linkType: hard
 
 "minimatch@npm:^11.0.1, minimatch@npm:^11.0.2, minimatch@npm:^11.0.8, minimatch@npm:^11.0.9, minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
-  version: 11.0.12
-  resolution: "minimatch@npm:11.0.12"
+  version: 11.0.13
+  resolution: "minimatch@npm:11.0.13"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10c0/b223b4a53e35af58dff361c277abcdda8ad78333c30fb15944337322d8eb383075b90047bdbac42932212a79eec4fc4d214b2f639012e50741c8a5ae4b7a1a39
+  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
   languageName: node
   linkType: hard
 
@@ -8847,7 +8847,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:8.5.35, postcss@npm:^8.5.26, postcss@npm:^8.5.33, postcss@npm:^8.5.34":
+"postcss@npm:8.5.35, postcss@npm:^8.5.26, postcss@npm:^8.5.33, postcss@npm:^8.5.35":
   version: 8.5.35
   resolution: "postcss@npm:8.5.35"
   dependencies:
@@ -11032,14 +11032,14 @@ __metadata:
   linkType: hard
 
 "vite@npm:^6.0.0 || ^7.0.0 || ^8.0.0":
-  version: 8.4.2
-  resolution: "vite@npm:8.4.2"
+  version: 8.4.3
+  resolution: "vite@npm:8.4.3"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.34"
+    postcss: "npm:^8.5.35"
     rolldown: "npm:~1.4.0"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
@@ -11087,7 +11087,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10c0/9611054ef118f9dc8ff1799ed3a3fe596620d2b7c976bd3df4ba6ea2ae88c4a3ff4fa1f15e4b6b520a04893101c231152a8eec85c8584d14300cb760ace669a0
+  checksum: 10c0/7e0c7b1e83d0389c26e00b24f68c1c368f3cc3913c29027eee030a1f79e29f134893c7acfe8acefb24c559585f1d6fb22f1858a2b84d0749b272e0b97f3774c8
   languageName: node
   linkType: hard
 
