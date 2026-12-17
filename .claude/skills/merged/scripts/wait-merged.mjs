@@ -9,13 +9,15 @@
  * The script waits 30 seconds, then reads the PR every 30 seconds and prints
  * a line whenever what it sees changes. It ends with one of these exit codes:
  *
- * - 0: merged. The last line is `merged at <time in JST>`
+ * - 0: merged. The last line is `PR #<n>: merged into <base> at <time> JST`
  * - 1: an error (a bad argument, a failed `gh` call). The last line starts
  *   with `error:`
  * - 2: closed without a merge
  * - 3: open, but neither in the merge queue nor set to merge automatically:
  *   the queue removed it (its checks on the merge result failed, or the
- *   merge result conflicts), or it was never queued
+ *   merge result conflicts), or it was never queued. Seen on two looks
+ *   10 seconds apart, because the queue entry can disappear just before the
+ *   PR turns merged
  * - 4: still waiting after 60 minutes
  *
  * Run it in the background and wait for the exit: polling it from the
@@ -36,6 +38,7 @@ import { execFileSync } from 'node:child_process';
 
 const FIRST_LOOK_MS = 30_000;
 const INTERVAL_MS = 30_000;
+const RECHECK_MS = 10_000;
 const TIMEOUT_MS = 60 * 60_000;
 
 const QUERY = `query($owner: String!, $name: String!, $number: Int!) {
@@ -51,17 +54,26 @@ const QUERY = `query($owner: String!, $name: String!, $number: Int!) {
   }
 }`;
 
+/**
+ * Print one line to stdout. The output is the interface of this script, so it
+ * does not go through console.
+ * @param {string} line
+ */
+function print(line) {
+	process.stdout.write(`${line}\n`);
+}
+
 const args = process.argv.slice(2);
 
 try {
 	if (args.length !== 1) {
 		throw new Error(
-			'usage: wait-merged.mjs <pr-number> (no other arguments are accepted)',
+			'usage: wait-merged.mjs <pr-number-or-url> (no other arguments are accepted)',
 		);
 	}
 	process.exitCode = await wait(prNumberOf(args[0]));
 } catch (error) {
-	console.log(`error: ${error instanceof Error ? error.message : String(error)}`);
+	print(`error: ${error instanceof Error ? error.message : String(error)}`);
 	process.exitCode = 1;
 }
 
@@ -72,34 +84,41 @@ try {
 async function wait(prNumber) {
 	const repo = JSON.parse(gh(['repo', 'view', '--json', 'owner,name']));
 	const startedAt = Date.now();
-	console.log(`PR #${prNumber}: first look in ${FIRST_LOOK_MS / 1000} seconds`);
+	print(`PR #${prNumber}: first look in ${FIRST_LOOK_MS / 1000} seconds`);
 	await sleep(FIRST_LOOK_MS);
 	let previous = '';
+	let sawNothing = false;
 	for (;;) {
 		const pr = fetchPr(repo.owner.login, repo.name, prNumber);
 		if (pr.state === 'MERGED') {
-			console.log(
-				`PR #${prNumber}: merged into ${pr.baseRefName} at ${jst(pr.mergedAt)}`,
-			);
+			print(`PR #${prNumber}: merged into ${pr.baseRefName} at ${jst(pr.mergedAt)}`);
 			return 0;
 		}
 		if (pr.state === 'CLOSED') {
-			console.log(`PR #${prNumber}: closed without a merge`);
+			print(`PR #${prNumber}: closed without a merge`);
 			return 2;
 		}
 		const now = describe(pr);
+		// When the queue merges the PR, the queue entry can disappear before the
+		// state turns MERGED, so one look that sees nothing is not enough
+		if (now === null && !sawNothing) {
+			sawNothing = true;
+			await sleep(RECHECK_MS);
+			continue;
+		}
+		sawNothing = false;
 		if (now === null) {
-			console.log(
+			print(
 				`PR #${prNumber}: open, but not in the merge queue and not set to merge automatically (removed from the queue, or never queued). See \`gh pr checks ${prNumber}\``,
 			);
 			return 3;
 		}
 		if (now !== previous) {
-			console.log(`PR #${prNumber}: ${now}`);
+			print(`PR #${prNumber}: ${now}`);
 			previous = now;
 		}
 		if (Date.now() - startedAt >= TIMEOUT_MS) {
-			console.log(`PR #${prNumber}: still waiting after ${TIMEOUT_MS / 60_000} minutes`);
+			print(`PR #${prNumber}: still waiting after ${TIMEOUT_MS / 60_000} minutes`);
 			return 4;
 		}
 		await sleep(INTERVAL_MS);
@@ -134,9 +153,9 @@ function fetchPr(owner, name, prNumber) {
 		'graphql',
 		'-f',
 		`query=${QUERY}`,
-		'-F',
+		'-f',
 		`owner=${owner}`,
-		'-F',
+		'-f',
 		`name=${name}`,
 		'-F',
 		`number=${prNumber}`,
@@ -154,11 +173,20 @@ function fetchPr(owner, name, prNumber) {
 function prNumberOf(prArg) {
 	const match = (prArg ?? '')
 		.trim()
-		.match(/^(?:https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/pull\/)?(\d+)\/?$/);
+		.match(/^(?:https:\/\/github\.com\/([^/\s]+\/[^/\s]+)\/pull\/)?(\d+)\/?$/);
 	if (!match) {
 		throw new Error(`"${prArg}" is not a PR number or a PR URL`);
 	}
-	return match[1];
+	// URL の PR が別のリポジトリなら止める。以降の gh は今のリポジトリに対して動き、同じ番号の別の PR を扱ってしまう
+	if (match[1] !== undefined) {
+		const current = JSON.parse(
+			gh(['repo', 'view', '--json', 'nameWithOwner']),
+		).nameWithOwner;
+		if (match[1].toLowerCase() !== String(current).toLowerCase()) {
+			throw new Error(`"${prArg}" is a PR of ${match[1]}, not of ${current}`);
+		}
+	}
+	return match[2];
 }
 
 /**
