@@ -71,7 +71,7 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 - **追加したら`.github/renovate.json`の`packageRules`を確認する**。そのパッケージが既存の`groupName`グループに入るべきか、新しいグループを作るべきかを判断する
   - `config:recommended`は`group:monorepos`を含むため、**同一 monorepo から公開されるパッケージ群は設定なしで自動的に束ねられる**。手で書く必要はない
   - 手当てが必要なのは Renovate が推測できない**ベンダー横断の結合**（本体と型定義のペア、peer dependency で結ばれた別ベンダーのパッケージ、自前の`@d-zero/*`パッケージ群など）
-  - 判断基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ`groupName`にまとめる
+  - グループ化の基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ`groupName`にまとめる
 - グループ化を怠ると、Renovate が個別に PR を作り、片方だけマージされた中間状態で CI が赤になる。結果として**両方の PR がマージできなくなる**
 - グルーピングの現状は`git branch -r --list 'origin/renovate/*'`で確認できる。`*-monorepo`サフィックスのブランチは`group:monorepos`による自動グループ
 
