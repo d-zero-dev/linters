@@ -42,7 +42,7 @@ description: 問題を原因まで調査し、適切なラベルと As is / To b
 7. **Issue を作成する。** 本文を scratchpad ディレクトリのファイルに書き出してから:
 
    ```bash
-   gh issue create --title "<title>" --label "<label>" --body-file "<path>"
+   gh issue create --title "<title>" --label "<label>" --body-file "<path>"   # ラベルが複数なら --label を繰り返す
    ```
 
    `--body-file` を使うのは、インラインの `--body` が招くエスケープの事故を避けるため。`--assignee` は付けない（トークンがコラボレーターでないと失敗する。アサインはメンテナーがトリアージで行う）
