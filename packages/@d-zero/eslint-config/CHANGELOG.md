@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** update dependency eslint-plugin-import-x to v4.19.0 ([a363e61](https://github.com/d-zero-dev/linters/commit/a363e611a151b903f1b2c785e8fe78b63a7d88b2))
+* **deps:** update dependency eslint-plugin-import-x to v4.19.1 ([d260eb9](https://github.com/d-zero-dev/linters/commit/d260eb94b03ae33a89849780b815dcf7dc22c1b0))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.0 ([3182b57](https://github.com/d-zero-dev/linters/commit/3182b5757ca2ffdf47b4d0b31c80a901e3419aae))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.1 ([28449ba](https://github.com/d-zero-dev/linters/commit/28449ba130d5ab8a0ccaa6b0565ae031fa82718d))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.2 ([b92907b](https://github.com/d-zero-dev/linters/commit/b92907be75a748d1125f4b0d4055b9d23cb7e2ed))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.1 ([b4c64a2](https://github.com/d-zero-dev/linters/commit/b4c64a25a6816ecdb73f0e522f1d675ee2b9f721))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.2 ([82b2d73](https://github.com/d-zero-dev/linters/commit/82b2d7314986edd25140048fceafc33ade0a6523))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.3 ([822d01b](https://github.com/d-zero-dev/linters/commit/822d01b019a1418179530244bc2aa84fdad5bbf4))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.0 ([48159f3](https://github.com/d-zero-dev/linters/commit/48159f36f7da8de56c15e47a57ea5d6de0fb5a72))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.1 ([63260db](https://github.com/d-zero-dev/linters/commit/63260db63ecb8dc1f79a3a3d0f018ccca5a95fd9))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.2 ([b3b21e6](https://github.com/d-zero-dev/linters/commit/b3b21e6ece43e70af653fb4122710977cf9aeee8))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.3 ([56b320d](https://github.com/d-zero-dev/linters/commit/56b320dc9ec46591c52bc04114925399aa508d90))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.4 ([d6c5d06](https://github.com/d-zero-dev/linters/commit/d6c5d0648fa884026b166c78d74c085ae5969d1b))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.5 ([9ffe725](https://github.com/d-zero-dev/linters/commit/9ffe725640e7d8e184943e7fb01bc44934072c78))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.0 ([e355da8](https://github.com/d-zero-dev/linters/commit/e355da8aafb05b6f3a1317ee1921dc1d813b109f))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.2 ([f3cdf18](https://github.com/d-zero-dev/linters/commit/f3cdf181ea094ebdde97d48229c280368e14b30d))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.3 ([517ccb4](https://github.com/d-zero-dev/linters/commit/517ccb4c4cec7977faba6be7a8f820b4ceb46ea9))
+* **deps:** update dependency globals to v17.15.0 ([59dd25a](https://github.com/d-zero-dev/linters/commit/59dd25a7aec1b24379fe1c66530fbf0838e2d935))
+* **deps:** update typescript-eslint monorepo to v8.75.0 ([9c77df1](https://github.com/d-zero-dev/linters/commit/9c77df1a3b6a57f65385accf0fa116ecfa7d76e9))
+* **deps:** update typescript-eslint monorepo to v8.76.0 ([f1e9808](https://github.com/d-zero-dev/linters/commit/f1e98088f7e2aba8f4ab1d239717c41ccd49ecfe))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 ### Bug Fixes

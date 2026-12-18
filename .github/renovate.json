@@ -50,8 +50,8 @@
 		{ "matchDepTypes": ["devDependencies"], "addLabels": ["Dependencies: Development"] },
 		{ "matchDepTypes": ["dependencies"], "addLabels": ["Dependencies: Production"] },
 		{
-			"description": "Rule 1: every update automerges once the required CI passes, 0.x and majors included",
-			"matchUpdateTypes": ["major", "minor", "patch", "pin", "digest"],
+			"description": "Rule 1: every update automerges once the required CI passes, 0.x, majors and replacements included",
+			"matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "replacement"],
 			"automerge": true
 		},
 		{
