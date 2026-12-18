@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** update dependency prettier to v3.10.2 ([3a66161](https://github.com/d-zero-dev/linters/commit/3a66161db074a59de6288a42d5ed51ec6d480d32))
+* **deps:** update dependency prettier to v3.10.3 ([e44ca3a](https://github.com/d-zero-dev/linters/commit/e44ca3aef75e2f7a44d4182b47e4a3f5b2adcc28))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 **Note:** Version bump only for package @d-zero/prettier-config
