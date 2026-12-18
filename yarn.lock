@@ -1118,7 +1118,7 @@ __metadata:
     eslint: "npm:9.39.5"
     eslint-plugin-eslint-comments: "npm:3.2.0"
     eslint-plugin-import-x: "npm:4.20.2"
-    eslint-plugin-jsdoc: "npm:65.8.2"
+    eslint-plugin-jsdoc: "npm:65.8.3"
     eslint-plugin-oxlint: "npm:1.95.0"
     eslint-plugin-regexp: "npm:3.3.3"
     eslint-plugin-sort-class-members: "npm:1.22.1"
@@ -5998,9 +5998,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.8.2":
-  version: 65.8.2
-  resolution: "eslint-plugin-jsdoc@npm:65.8.2"
+"eslint-plugin-jsdoc@npm:65.8.3":
+  version: 65.8.3
+  resolution: "eslint-plugin-jsdoc@npm:65.8.3"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
     "@es-joy/jsdoccomment": "npm:~1.2.9"
@@ -6024,7 +6024,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/218c3f948c42f621dbe27964b2838afcdd145cac21ad9c6e5e6a65bb2eb24f413021fc27d339c30b5b0ec90a0a4c9a67d18247b59097cc4b6a73d4631ae64ea3
+  checksum: 10c0/d19f3cd401e38f655b290586a29100fc81934746efd1116b125463caed6f819297a057322868840b44c01f4dae5f9c24249b51810dd308402a3e8eabf9fafd59
   languageName: node
   linkType: hard
 
