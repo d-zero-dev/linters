@@ -34,7 +34,7 @@
 	"devDependencies": {
 		"@typescript-eslint/parser": "8.76.0",
 		"@typescript-eslint/rule-tester": "8.76.0",
-		"eslint": "9.39.5",
+		"eslint": "10.17.0",
 		"vue-eslint-parser": "10.5.1"
 	}
 }
