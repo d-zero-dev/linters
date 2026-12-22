@@ -1162,7 +1162,7 @@ __metadata:
   dependencies:
     "@markuplint/jsx-parser": "npm:5.10.0"
     "@markuplint/pug-parser": "npm:5.10.0"
-    "@markuplint/react-spec": "npm:5.10.0"
+    "@markuplint/react-spec": "npm:5.11.0"
     markuplint: "npm:5.7.0"
   peerDependencies:
     "@markuplint/jsx-parser": ">=5.5.0 <6.0.0"
@@ -2091,6 +2091,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@markuplint/ml-spec@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/ml-spec@npm:5.11.0"
+  dependencies:
+    "@markuplint/ml-ast": "npm:5.10.0"
+    "@markuplint/shared": "npm:5.9.0"
+    "@markuplint/types": "npm:5.11.0"
+    is-plain-object: "npm:^5.1.0"
+    type-fest: "npm:^6.0.3"
+  checksum: 10c0/18c7aafd93dd427f767a43c7c38682408874b1ed90c9fe98bd358e5ef919ccc7f4bf7c416f65584dfd156db21dead8fab77ef87b5240b10fd3a42b39a4cf0324
+  languageName: node
+  linkType: hard
+
 "@markuplint/ml-spec@npm:5.7.0":
   version: 5.7.0
   resolution: "@markuplint/ml-spec@npm:5.7.0"
@@ -2147,12 +2160,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/react-spec@npm:5.10.0":
-  version: 5.10.0
-  resolution: "@markuplint/react-spec@npm:5.10.0"
+"@markuplint/react-spec@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/react-spec@npm:5.11.0"
   dependencies:
-    "@markuplint/ml-spec": "npm:5.10.0"
-  checksum: 10c0/9762471938e77d82d62446ec89db09379196dc5ab468441a8f41283ebe2852a641ba75e8a01b01d0b73ab48e5f70b29d47f9fa655011326b0abe160dbb4ae929
+    "@markuplint/ml-spec": "npm:5.11.0"
+  checksum: 10c0/1d47b18fbbb3e281f7b878129731d5dcb523b21acd42b9d8d40cd55ed155edae9da4f0c4b0194ec00606304424d7c511facf2a321244f4e9af37600823bb20d9
   languageName: node
   linkType: hard
 
@@ -2226,6 +2239,24 @@ __metadata:
     type-fest: "npm:^6.0.3"
     whatwg-mimetype: "npm:^5.0.0"
   checksum: 10c0/df149bb4d897c8c89a10a09d23bd2655d4442c9a8342011ea7ded828e846bb34e519ed9535db6bc97e78d7449c77e7f3b3e9e4e129d2fccd618df27debc573c2
+  languageName: node
+  linkType: hard
+
+"@markuplint/types@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/types@npm:5.11.0"
+  dependencies:
+    "@markuplint/shared": "npm:5.9.0"
+    "@types/css-tree": "npm:^3.2.0"
+    "@types/debug": "npm:^4.1.13"
+    bcp-47: "npm:^2.1.2"
+    css-tree: "npm:^3.2.1"
+    debug: "npm:^4.4.3"
+    language-subtag-registry: "npm:^0.4.2"
+    leven: "npm:^4.1.0"
+    type-fest: "npm:^6.0.3"
+    whatwg-mimetype: "npm:^5.0.0"
+  checksum: 10c0/e1bbdb87a15830e7aefe5f3fc6deff5920fc83b00128305e31733043d59fd12c3cd31a7d2f9480b739640bfd4dd57db3c8f449ecbe1604ee0210ba07d7c50354
   languageName: node
   linkType: hard
 
