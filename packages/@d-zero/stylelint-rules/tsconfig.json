@@ -5,11 +5,6 @@
 		"outDir": "dist",
 		"rootDir": "src"
 	},
-	"references": [
-		{
-			"path": "../csstree-scss-syntax"
-		}
-	],
 	"include": ["src"],
 	"exclude": ["dist", "**/*.spec.ts"]
 }

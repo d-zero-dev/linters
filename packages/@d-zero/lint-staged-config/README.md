@@ -31,22 +31,29 @@ Markuplintは、パーサーが設定されていない拡張子のファイル�
 
 ### 拡張
 
+第2引数は、既定の対応表を丸ごと置き換えます。拡張子を足すときは`defaultMapping`を展開してください。
+
 プロジェクトに合わせて設定を追加します。
 
 ```js
+import path from 'node:path';
+
 import lintStagedConfigGenerator, { defaultMapping } from '@d-zero/lint-staged-config';
+
 export default lintStagedConfigGenerator(
 	{
-		ignore: [path.resolve(process.cwd(), 'dist', '**', '*')],
-		{
-			// 例: `CHANGELOG.md`に対してのみ`textlint`を除外する
-			textlint: "CHANGELOG.md",
-		}
+		ignore: [
+			path.resolve(process.cwd(), 'dist', '**', '*'),
+			{
+				// 例: `CHANGELOG.md`に対してのみ`textlint`を除外する
+				textlint: 'CHANGELOG.md',
+			},
+		],
 	},
 	{
 		...defaultMapping,
-		// 例: PHPファイルに対して`markuplint`、`prettier`、`cspell`を実行する
-		php: ['markuplint', 'prettier', 'cspell'],
+		// 例: `.txt`ファイルに対して`textlint`、`cspell`を実行する
+		txt: ['textlint', 'cspell'],
 	},
 );
 ```

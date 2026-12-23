@@ -14,7 +14,7 @@ const config = (settings: Record<string, unknown> | boolean = true) => ({
 });
 
 describe('Parse Error', () => {
-	test('SCSS Syntax', async () => {
+	test('ignores a value that cannot be parsed', async () => {
 		const {
 			// @ts-ignore
 			results: [{ warnings, parseErrors }],

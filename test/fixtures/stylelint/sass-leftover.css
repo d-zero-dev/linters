@@ -1,0 +1,10 @@
+$gap: 8px;
+
+.c-sass {
+	gap: $gap;
+	inline-size: calc(100% - #{$gap});
+}
+
+%c-placeholder {
+	color: currentcolor;
+}

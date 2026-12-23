@@ -50,7 +50,7 @@
 	],
 	"overrides": [
 		{
-			"filename": ["**/*.{css,scss}", "**/tailwind.config.*"],
+			"filename": ["**/*.css", "**/tailwind.config.*"],
 			"words": [
 				// Font settings
 				"noto",

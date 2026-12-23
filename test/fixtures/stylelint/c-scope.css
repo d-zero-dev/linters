@@ -1,0 +1,10 @@
+.c-scope,
+.c-card {
+	color: currentcolor;
+}
+
+@media (width >= 768px) {
+	.c-scope {
+		inline-size: 10px;
+	}
+}

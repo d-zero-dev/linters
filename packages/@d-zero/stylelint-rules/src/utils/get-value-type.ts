@@ -1,22 +1,39 @@
-import type {
-	ValueToken,
-	KeywordToken,
-	PropertyToken,
-	TypeToken,
-} from '@d-zero/csstree-scss-syntax';
 import type { Declaration } from 'postcss';
 
-import CSSTree from '@d-zero/csstree-scss-syntax';
+import * as CSSTree from 'css-tree';
 import postcssValueParser from 'postcss-value-parser';
+
+type Syntax<S extends 'Property' | 'Type' | 'Keyword'> = {
+	type: S;
+	name: string;
+};
+
+type PropertyToken = {
+	syntax: Syntax<'Property'>;
+	match: (PropertyToken | TypeToken | KeywordToken)[];
+};
+
+type TypeToken = {
+	syntax: Syntax<'Type'>;
+	match: (TypeToken | KeywordToken)[] | [ValueToken];
+};
+
+type KeywordToken = {
+	syntax: Syntax<'Keyword'>;
+};
+
+type ValueToken = {
+	syntax: null;
+};
+
+// @types/css-tree omits `matched`, the match tree the lexer returns
+type MatchResult = CSSTree.LexerMatchResult & { matched: PropertyToken | null };
 
 /**
  *
  * @param decl
  */
 export function getValueType(decl: Declaration) {
-	if (decl.prop.startsWith('$')) {
-		return;
-	}
 	try {
 		return _getValueType(decl.prop, decl.value);
 	} catch (error) {
@@ -25,7 +42,7 @@ export function getValueType(decl: Declaration) {
 			'source' in error &&
 			error.source === decl.value
 		) {
-			// Unsupported SCSS syntax by CSSTree
+			// css-tree cannot parse the value; reporting that is not this function's job
 			return;
 		}
 		throw error;
@@ -48,21 +65,20 @@ function _getValueType(
 	| undefined {
 	const valueAst = postcssValueParser(value);
 	const valueAstFromCssTree = CSSTree.parse(value, { context: 'value' });
-	let cssTreeDecl = CSSTree.lexer.matchProperty(prop, valueAstFromCssTree);
+	let cssTreeDecl = CSSTree.lexer.matchProperty(prop, valueAstFromCssTree) as MatchResult;
 
 	if (cssTreeDecl.error?.message === 'Matching for a tree with var() is not supported') {
 		value = value.replaceAll(
 			/(var\([^)]+\))/g,
 			(_, $1) => ' '.repeat($1.length - 1) + '1',
 		);
-		cssTreeDecl = CSSTree.lexer.matchProperty(prop, value);
+		cssTreeDecl = CSSTree.lexer.matchProperty(prop, value) as MatchResult;
 	}
 
 	const values = valueAst.nodes.filter(
 		(node) => node.type === 'string' || node.type === 'function' || node.type === 'word',
 	);
 
-	// @ts-ignore -- CSSTree's `matched` is typed loosely; it can be `null` per its own API
 	const props = cssTreeDecl.matched;
 	if (props === null) {
 		return undefined;
@@ -76,13 +92,6 @@ function _getValueType(
 
 	return values.map((value, i) => {
 		const valueType = valueTypes[i];
-
-		if (valueType === undefined && value.type === 'word' && value.value.startsWith('$')) {
-			return {
-				value: value,
-				valueType: '$SASS_VARIABLE',
-			};
-		}
 
 		return {
 			value,

@@ -1,0 +1,9 @@
+{
+	"plugins": [
+		"@d-zero/stylelint-rules"
+	],
+	"rules": {
+		"@d-zero/component": true,
+		"@d-zero/component-root-disallowed-properties": true
+	}
+}

@@ -18,6 +18,9 @@ function n(filePath) {
 	return path.relative(process.cwd(), filePath).replaceAll(path.sep, '/');
 }
 
+// ESLint・Markuplint・Stylelint は `node` で直接起動する。`npx` などのラッパーを通すと、その警告が出力に
+// 混ざることがある。`yarn` は、ルートの直接の依存ではないツールを起動できない
+
 /**
  * @param {string} filepath
  * @returns {Promise<{ exitCode: number, lines: string[] }>}
@@ -57,8 +60,8 @@ async function eslint(filepath, rule) {
 	const directory = path.dirname(filepath);
 	const configFilePath = path.join(directory, 'eslint.config.js');
 	const { stdout, stderr } = await execa(
-		'npx',
-		['eslint', filepath, '--config', configFilePath],
+		process.execPath,
+		['node_modules/eslint/bin/eslint.js', filepath, '--config', configFilePath],
 		{
 			reject: false,
 		},
@@ -231,9 +234,9 @@ describe('markuplint', () => {
 	 */
 	const runMarkuplintJson = async (file, { config, args = [], env } = {}) => {
 		const { stdout, exitCode } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'markuplint',
+				'node_modules/markuplint/bin/markuplint.mjs',
 				file,
 				'--format',
 				'json',
@@ -626,9 +629,9 @@ describe('markuplint', () => {
 	test('--no-allow-warnings makes a file with only warnings fail the run', async () => {
 		const runWithDefaultFormat = (args) =>
 			execa(
-				'npx',
+				process.execPath,
 				[
-					'markuplint',
+					'node_modules/markuplint/bin/markuplint.mjs',
 					'test/fixtures/markuplint/restored-coverage.html',
 					'-c',
 					'packages/@d-zero/markuplint-config/base.js',
@@ -725,9 +728,9 @@ describe('stylelint', () => {
 	 */
 	async function stylelint(filePath, configFilePath) {
 		const { stdout, stderr } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'stylelint',
+				'node_modules/stylelint/bin/stylelint.mjs',
 				filePath,
 				configFilePath ? ['-c', configFilePath] : [],
 				'-f',
@@ -770,86 +773,84 @@ describe('stylelint', () => {
 
 	test('Class Name', async () => {
 		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/class-name.scss'),
+			path.normalize('test/fixtures/stylelint/class-name.css'),
 		);
 
 		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/class-name.scss:1:1 クラス名は「l-」「p-」「c-」のいずれかから始めてください: .component (selector-class-pattern)',
-			'test/fixtures/stylelint/class-name.scss:6:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__element (selector-nested-pattern)',
-			'test/fixtures/stylelint/class-name.scss:10:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__invalid__element-name (selector-nested-pattern)',
-			'test/fixtures/stylelint/class-name.scss:14:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__foo😁bar (selector-nested-pattern)',
-			'test/fixtures/stylelint/class-name.scss:18:2 コンポーネントのスタイル定義の中で別のコンポーネントを定義してはいけません: .c-component2 (selector-nested-pattern)',
-			'test/fixtures/stylelint/class-name.scss:23:1 スタイル定義でIDセレクタは使わないでください (selector-max-id)',
+			'test/fixtures/stylelint/class-name.css:1:1 クラス名は「l-」「p-」「c-」のいずれかから始めてください: .component (selector-class-pattern)',
+			'test/fixtures/stylelint/class-name.css:6:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__element (selector-nested-pattern)',
+			'test/fixtures/stylelint/class-name.css:10:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__invalid__element-name (selector-nested-pattern)',
+			'test/fixtures/stylelint/class-name.css:14:2 Stylelint v17以降「&」を使ったセレクタの文字列結合に対応しなくなったため、「&」の使用を禁止します: &__foo😁bar (selector-nested-pattern)',
+			'test/fixtures/stylelint/class-name.css:18:2 コンポーネントのスタイル定義の中で別のコンポーネントを定義してはいけません: .c-component2 (selector-nested-pattern)',
+			'test/fixtures/stylelint/class-name.css:23:1 スタイル定義でIDセレクタは使わないでください (selector-max-id)',
 		]);
 	});
 
 	test('Value', async () => {
 		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/values.scss'),
+			path.normalize('test/fixtures/stylelint/values.css'),
 		);
 
 		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/values.scss:8:13 Disallowed value "$size" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/values.scss:9:13 Disallowed value "$base-line-height" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/values.scss:15:15 Unexpected value "10.5%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:16:15 Unexpected value "101%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:17:15 Unexpected value "199%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:18:15 Unexpected value "200%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:19:15 Unexpected value "999%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:20:15 Unexpected value "1000%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:21:34 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:22:31 Unexpected value "1vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/values.scss:22:32 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/values.css:6:15 Unexpected value "10.5%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:7:15 Unexpected value "101%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:8:15 Unexpected value "199%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:9:15 Unexpected value "200%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:10:15 Unexpected value "999%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:11:15 Unexpected value "1000%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:12:34 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/values.css:13:31 Unexpected value "1vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/values.css:13:32 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
 		]);
 	});
 
 	test('Value and Unit', async () => {
 		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/unit.scss'),
+			path.normalize('test/fixtures/stylelint/unit.css'),
 			path.normalize('test/fixtures/stylelint/.stylelintrc.unit.json'),
 		);
 
 		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/unit.scss:12:13 Disallowed value "3em" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:13:13 Disallowed value "1.2em" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:14:13 Disallowed value "0.5em" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:15:13 Disallowed value "4vw" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:15:14 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:20:17 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:23:26 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:26:40 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:32:13 Disallowed value "16px" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:34:13 Disallowed value "16ex" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:34:15 `ex`は使用しないでください。代わりに`em, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:35:13 Disallowed value "16pt" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:35:15 `pt`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:36:13 Disallowed value "16cm" for property "font-size" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:36:15 `cm`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:45:15 Expected "400" to be "normal" (font-weight-notation)',
-			'test/fixtures/stylelint/unit.scss:57:16 Disallowed unit (length-zero-no-unit)',
-			'test/fixtures/stylelint/unit.scss:63:21 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:64:21 `vh`は使用しないでください。代わりに`svh, dvh, lvh`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:67:15 Unexpected value "5%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:68:15 Unexpected value "50%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:69:14 Unexpected value "33.3%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:72:34 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:74:36 Unexpected value "54.2vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:74:40 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:75:23 Unexpected value "2vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:75:24 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:76:23 Unexpected value "50vh" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:76:25 `vh`は使用しないでください。代わりに`svh, dvh, lvh`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:77:19 Unexpected value "105%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:78:19 Unexpected value "120%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:79:19 Unexpected value "200%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:80:19 Unexpected value "1000%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:81:17 Unexpected value "105%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:83:17 `ex`は使用しないでください。代わりに`em, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:84:17 `pt`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:85:17 `cm`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
-			'test/fixtures/stylelint/unit.scss:95:8 Disallowed value "0 2 calc(100% / 3)" for property "flex" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:98:13 Disallowed value "2" for property "flex-grow" (declaration-property-value-allowed-list)',
-			'test/fixtures/stylelint/unit.scss:101:15 Disallowed value "2" for property "flex-shrink" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:12:13 Disallowed value "3em" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:13:13 Disallowed value "1.2em" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:14:13 Disallowed value "0.5em" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:15:13 Disallowed value "4vw" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:15:14 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:20:17 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:23:26 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:26:40 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:32:13 Disallowed value "16px" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:34:13 Disallowed value "16ex" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:34:15 `ex`は使用しないでください。代わりに`em, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:35:13 Disallowed value "16pt" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:35:15 `pt`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:36:13 Disallowed value "16cm" for property "font-size" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:36:15 `cm`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:45:15 Expected "400" to be "normal" (font-weight-notation)',
+			'test/fixtures/stylelint/unit.css:57:16 Disallowed unit (length-zero-no-unit)',
+			'test/fixtures/stylelint/unit.css:63:21 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:64:21 `vh`は使用しないでください。代わりに`svh, dvh, lvh`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:67:15 Unexpected value "5%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:68:15 Unexpected value "50%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:69:14 Unexpected value "33.3%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:72:34 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:74:36 Unexpected value "54.2vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:74:40 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:75:23 Unexpected value "2vw" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:75:24 `vw`は使用しないでください。代わりに`svw, dvw, lvw`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:76:23 Unexpected value "50vh" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:76:25 `vh`は使用しないでください。代わりに`svh, dvh, lvh`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:77:19 Unexpected value "105%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:78:19 Unexpected value "120%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:79:19 Unexpected value "200%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:80:19 Unexpected value "1000%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:81:17 Unexpected value "105%" for type "length-percentage" (@d-zero/declaration-value-type-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:83:17 `ex`は使用しないでください。代わりに`em, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:84:17 `pt`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:85:17 `cm`は使用しないでください。代わりに`px, rem`を検討してください。 (unit-disallowed-list)',
+			'test/fixtures/stylelint/unit.css:95:8 Disallowed value "0 2 calc(100% / 3)" for property "flex" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:98:13 Disallowed value "2" for property "flex-grow" (declaration-property-value-allowed-list)',
+			'test/fixtures/stylelint/unit.css:101:15 Disallowed value "2" for property "flex-shrink" (declaration-property-value-allowed-list)',
 		]);
 	});
 
@@ -865,60 +866,49 @@ describe('stylelint', () => {
 		]);
 	});
 
-	test('Component (SCSS)', async () => {
-		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/_c-component.scss'),
-			path.normalize('test/fixtures/stylelint/.stylelintrc.component.json'),
-		);
-
-		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/_c-component.scss:8:1 クラス名がファイル名と一致しません (@d-zero/component)',
-		]);
-	});
-
 	test('Transform Properties', async () => {
 		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/transform.scss'),
+			path.normalize('test/fixtures/stylelint/transform.css'),
 			path.normalize('test/fixtures/stylelint/.stylelintrc.transform.json'),
 		);
 
 		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/transform.scss:3:2 Use individual transform properties instead of "transform: translate(10px, 20px)". Consider: translate: 10px, 20px (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:4:2 Use individual transform properties instead of "transform: rotate(45deg)". Consider: rotate: 45deg (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:5:2 Use individual transform properties instead of "transform: scale(1.5)". Consider: scale: 1.5 (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:6:2 Use individual transform properties instead of "transform: translateX(100px)". Consider: translate: 100px (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:7:2 Use individual transform properties instead of "transform: rotateY(90deg)". Consider: rotate: 90deg (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:8:2 Use individual transform properties instead of "transform: scaleX(2)". Consider: scale: 2 (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:29:2 Use individual transform properties instead of "transform: translate(var(--x), var(--y))". Consider: translate: var(--x), var(--y) (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:30:2 Use individual transform properties instead of "transform: rotate(calc(45deg + 10deg))". Consider: rotate: calc(45deg + 10deg) (@d-zero/prefer-individual-transform-properties)',
-			'test/fixtures/stylelint/transform.scss:31:2 Use individual transform properties instead of "transform: scale(calc(1 + 0.5))". Consider: scale: calc(1 + 0.5) (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:3:2 Use individual transform properties instead of "transform: translate(10px, 20px)". Consider: translate: 10px, 20px (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:4:2 Use individual transform properties instead of "transform: rotate(45deg)". Consider: rotate: 45deg (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:5:2 Use individual transform properties instead of "transform: scale(1.5)". Consider: scale: 1.5 (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:6:2 Use individual transform properties instead of "transform: translateX(100px)". Consider: translate: 100px (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:7:2 Use individual transform properties instead of "transform: rotateY(90deg)". Consider: rotate: 90deg (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:8:2 Use individual transform properties instead of "transform: scaleX(2)". Consider: scale: 2 (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:29:2 Use individual transform properties instead of "transform: translate(var(--x), var(--y))". Consider: translate: var(--x), var(--y) (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:30:2 Use individual transform properties instead of "transform: rotate(calc(45deg + 10deg))". Consider: rotate: calc(45deg + 10deg) (@d-zero/prefer-individual-transform-properties)',
+			'test/fixtures/stylelint/transform.css:31:2 Use individual transform properties instead of "transform: scale(calc(1 + 0.5))". Consider: scale: calc(1 + 0.5) (@d-zero/prefer-individual-transform-properties)',
 		]);
 	});
 
 	test('Shorthand Logical Properties', async () => {
 		const violations = await stylelint(
-			path.normalize('test/fixtures/stylelint/shorthand-logical.scss'),
+			path.normalize('test/fixtures/stylelint/shorthand-logical.css'),
 		);
 
 		expect(violations).toStrictEqual([
-			'test/fixtures/stylelint/shorthand-logical.scss:15:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:16:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:17:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:19:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:20:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:21:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:23:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:24:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:25:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:27:2 Unexpected shorthand property "border-style" with multiple values. Consider using logical properties: border-block-style, border-inline-style (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:28:2 Unexpected shorthand property "border-color" with multiple values. Consider using logical properties: border-block-color, border-inline-color (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:30:2 Unexpected shorthand property "scroll-padding" with multiple values. Consider using logical properties: scroll-padding-block, scroll-padding-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:31:2 Unexpected shorthand property "scroll-margin" with multiple values. Consider using logical properties: scroll-margin-block, scroll-margin-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:33:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:34:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:35:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:38:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
-			'test/fixtures/stylelint/shorthand-logical.scss:39:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:15:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:16:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:17:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:19:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:20:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:21:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:23:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:24:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:25:2 Unexpected shorthand property "border-width" with multiple values. Consider using logical properties: border-block-width, border-inline-width (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:27:2 Unexpected shorthand property "border-style" with multiple values. Consider using logical properties: border-block-style, border-inline-style (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:28:2 Unexpected shorthand property "border-color" with multiple values. Consider using logical properties: border-block-color, border-inline-color (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:30:2 Unexpected shorthand property "scroll-padding" with multiple values. Consider using logical properties: scroll-padding-block, scroll-padding-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:31:2 Unexpected shorthand property "scroll-margin" with multiple values. Consider using logical properties: scroll-margin-block, scroll-margin-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:33:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:34:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:35:2 Unexpected shorthand property "border-radius" with multiple values. Consider using logical properties: border-start-start-radius, border-start-end-radius, border-end-start-radius, border-end-end-radius (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:38:2 Unexpected shorthand property "padding" with multiple values. Consider using logical properties: padding-block, padding-inline (@d-zero/shorthand-property-use-logical)',
+			'test/fixtures/stylelint/shorthand-logical.css:39:2 Unexpected shorthand property "margin" with multiple values. Consider using logical properties: margin-block, margin-inline (@d-zero/shorthand-property-use-logical)',
 		]);
 	});
 
@@ -931,5 +921,60 @@ describe('stylelint', () => {
 			'test/fixtures/stylelint/comment-spacing.css:5:1 Expected empty line before comment (comment-empty-line-before)',
 			'test/fixtures/stylelint/comment-spacing.css:9:1 Expected empty line before rule (rule-empty-line-before)',
 		]);
+	});
+
+	test('Recommended rules that catch CSS a browser would discard', async () => {
+		const violations = await stylelint(
+			path.normalize('test/fixtures/stylelint/recommended-invalid.css'),
+		);
+		expect(violations).toStrictEqual([
+			'test/fixtures/stylelint/recommended-invalid.css:1:1 Invalid "@charset" rule, expected double quotes around the encoding label (at-charset-rule-no-invalid)',
+			'test/fixtures/stylelint/recommended-invalid.css:4:20 Invalid value "1px + 2", a number and a dimension or percentage cannot be added (value-no-invalid)',
+			'test/fixtures/stylelint/recommended-invalid.css:7:12 Deprecated selector "acronym" (selector-no-deprecated)',
+			'test/fixtures/stylelint/recommended-invalid.css:11:1 Invalid selector ".c-invalid:not(::before)", pseudo-elements are invalid within ":not()" (selector-no-invalid)',
+			'test/fixtures/stylelint/recommended-invalid.css:15:1 Unmatchable selector ".c-invalid div:checked", ":checked" never matches "div" elements (selector-no-unmatchable)',
+		]);
+	});
+
+	test('Recommended rules accept the valid counterparts', async () => {
+		const violations = await stylelint(
+			path.normalize('test/fixtures/stylelint/recommended-valid.css'),
+		);
+
+		expect(violations).toStrictEqual([]);
+	});
+
+	test('Component rules check selector lists and grouping at-rules', async () => {
+		const violations = await stylelint(
+			path.normalize('test/fixtures/stylelint/c-scope.css'),
+			path.normalize('test/fixtures/stylelint/.stylelintrc.component-scope.json'),
+		);
+
+		expect(violations).toStrictEqual([
+			'test/fixtures/stylelint/c-scope.css:1:1 クラス名がファイル名と一致しないか、コンポーネント命名規則（c-scope__）で始まっていません (@d-zero/component)',
+			'test/fixtures/stylelint/c-scope.css:8:3 コンポーネントルートで "inline-size" プロパティは禁止されています (@d-zero/component-root-disallowed-properties)',
+		]);
+	});
+
+	test('Sass syntax left in a CSS file is reported', async () => {
+		const violations = await stylelint(
+			path.normalize('test/fixtures/stylelint/sass-leftover.css'),
+		);
+
+		expect(violations).toStrictEqual([
+			'test/fixtures/stylelint/sass-leftover.css:1:1 Sass の書き方 "$gap" は使えません (@d-zero/no-sass-syntax)',
+			'test/fixtures/stylelint/sass-leftover.css:4:7 Sass の書き方 "$gap" は使えません (@d-zero/no-sass-syntax)',
+			'test/fixtures/stylelint/sass-leftover.css:5:27 Sass の書き方 "#{" は使えません (@d-zero/no-sass-syntax)',
+			'test/fixtures/stylelint/sass-leftover.css:8:1 Sass の書き方 "%c-placeholder" は使えません (@d-zero/no-sass-syntax)',
+		]);
+	});
+
+	test('Sass syntax is reported as a CSS syntax error', async () => {
+		const violations = await stylelint(
+			path.normalize('test/fixtures/stylelint/sass-syntax.scss'),
+		);
+
+		expect(violations).toHaveLength(1);
+		expect(violations[0]).toContain('(CssSyntaxError)');
 	});
 });

@@ -20,7 +20,6 @@ module.exports = {
 		'declaration-block-no-duplicate-properties': true,
 		'declaration-block-no-redundant-longhand-properties': true,
 		'declaration-block-no-shorthand-property-overrides': true,
-		'declaration-block-single-line-max-declarations': 80,
 		'declaration-no-important': true,
 		'declaration-property-value-disallowed-list': null,
 		'declaration-property-value-allowed-list': null,
@@ -86,10 +85,11 @@ module.exports = {
 		'csstools/use-logical': 'always',
 
 		// Plugin @d-zero/stylelint-rules
+		'@d-zero/no-sass-syntax': true,
 		'@d-zero/prefer-individual-transform-properties': true,
 		'@d-zero/shorthand-property-use-logical': true,
 
-		// Overwrite stylelint-config-standard
+		// Overwrite stylelint-config-recommended
 		'custom-media-pattern': null,
 		'custom-property-pattern': null,
 		'selector-class-pattern': null,

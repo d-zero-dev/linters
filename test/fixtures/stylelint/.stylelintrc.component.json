@@ -1,22 +1,6 @@
 {
-	"extends": ["@d-zero/stylelint-config/scss"],
 	"plugins": ["@d-zero/stylelint-rules"],
-	"overrides": [
-		{
-			"files": ["c-component.css"],
-			"rules": {
-				"@d-zero/component": {
-					"allowMultipleSelectors": false
-				}
-			}
-		},
-		{
-			"files": ["_c-component.scss"],
-			"rules": {
-				"@d-zero/component": {
-					"allowMultipleSelectors": true
-				}
-			}
-		}
-	]
+	"rules": {
+		"@d-zero/component": true
+	}
 }
