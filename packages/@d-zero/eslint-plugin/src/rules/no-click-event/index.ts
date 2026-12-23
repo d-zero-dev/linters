@@ -103,7 +103,7 @@ export default createRule({
 		const defineTemplateBodyVisitor = context.sourceCode.parserServices
 			?.defineTemplateBodyVisitor as
 			| ((
-					templateVisitor: Rule.RuleListener,
+					templateVisitor: Record<string, (node: AST.VAttribute) => void>,
 					scriptVisitor?: Rule.RuleListener,
 			  ) => Rule.RuleListener)
 			| undefined;
