@@ -1,6 +1,6 @@
 # `@d-zero/pug-lint-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/pug-lint-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/pug-lint-config
 
 ## 使い方
 
-`.pug-lintrc`を作成し、[`extends`](https://github.com/pugjs/pug-lint?tab=readme-ov-file#extends)機能を使って読み込みます。
+`.pug-lintrc`を作成し、[`extends`](https://github.com/pugjs/pug-lint?tab=readme-ov-file#extends)で`@d-zero/pug-lint-config`を読み込みます。
 
 ```json
 {
