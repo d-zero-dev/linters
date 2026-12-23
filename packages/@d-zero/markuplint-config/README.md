@@ -8,7 +8,7 @@ D-ZERO用のMarkuplint設定です。アクセシブルで保守性の高いHTML
 npm install -D @d-zero/markuplint-config
 ```
 
-Node.js 24 以上が必要です（Markuplint v5 の要件）。
+Node.js 26 以上が必要です。
 
 PugやJSXのパーサーは任意の依存（optional peerDependencies）です。使う場合だけ、後述の手順で追加してください。HTMLだけのプロジェクトにTypeScript関連の依存を入れないためです。
 

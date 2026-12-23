@@ -35,7 +35,7 @@ export default {
 		{
 			selector: 'html',
 			rules: {
-				// <html prefix="og: http://ogp.me/ns#">
+				// <html prefix="og: https://ogp.me/ns#">
 				// 移行ガイドは allowAttrs を no-disallowed-attr と no-invalid-attr-value にも振り分けるとするが、仕様に無い prefix を報告するのは no-unknown-attr だけなので、ここにだけ書く
 				'no-unknown-attr': {
 					options: {
