@@ -1,11 +1,10 @@
 import oxlintConfig from '@d-zero/oxlint-config';
 import js from '@eslint/js';
-import comments from 'eslint-plugin-eslint-comments';
+import comments from '@eslint-community/eslint-plugin-eslint-comments';
 import { flatConfigs as importX } from 'eslint-plugin-import-x';
 import { configs as jsdocConfigs } from 'eslint-plugin-jsdoc';
 import oxlintPlugin from 'eslint-plugin-oxlint';
 import * as regexpPlugin from 'eslint-plugin-regexp';
-import sortClassMembers from 'eslint-plugin-sort-class-members';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 
@@ -17,6 +16,13 @@ import { restrictedSyntax } from './restricted-syntax.js';
 export const base = [
 	{
 		ignores: ['**/*.{ts,mts,cts,tsx}'],
+	},
+	{
+		linterOptions: {
+			// A comment that suppresses a rule only Oxlint checks looks unused to ESLint, and
+			// `--fix` would remove it even though Oxlint needs it
+			reportUnusedDisableDirectives: 'off',
+		},
 	},
 	{
 		...js.configs.recommended,
@@ -35,7 +41,6 @@ export const base = [
 			// suppressions, so keep these off even though both linters enable them by default.
 			'unicorn/no-null': 0,
 			'unicorn/prefer-ternary': 0,
-			'unicorn/prevent-abbreviations': 0,
 			'unicorn/no-nested-ternary': 0,
 			'unicorn/consistent-destructuring': 0,
 			'unicorn/no-array-callback-reference': 0,
@@ -44,6 +49,37 @@ export const base = [
 			'unicorn/consistent-function-scoping': 0,
 			'unicorn/no-anonymous-default-export': 0,
 			'unicorn/prefer-string-raw': 0,
+			// Abbreviations that the frontend guidelines tell projects to use
+			// https://guidelines.d-zero.co.jp/naming/abbreviation.html
+			'unicorn/name-replacements': [
+				2,
+				{
+					replacements: {
+						btn: false,
+						fn: false,
+						obj: false,
+						prev: false,
+						src: false,
+						temp: false,
+						util: false,
+						utils: false,
+					},
+				},
+			],
+			// The order of class members is left to each project
+			'unicorn/consistent-class-member-order': 0,
+			// These remove the asterisks at the start of JSDoc lines. TypeScript then drops the
+			// indentation of the lines, so the examples in editor hovers lose theirs, and ESLint
+			// does not check TypeScript files, whose comments would keep the asterisks
+			'unicorn/no-asterisk-prefix-in-documentation-comments': 0,
+			'unicorn/single-line-block-comment-style': 0,
+			// Reports `this` in event handlers, which jQuery and `addEventListener` set to the element
+			'unicorn/no-this-outside-of-class': 0,
+			// Asks for `Iterator.zip()`, which Node.js 26 does not have
+			'unicorn/prefer-iterator-zip': 0,
+			// Reports the full-width space (U+3000), which is ordinary in Japanese text, and `--fix`
+			// replaces it with an escape. The rule has no option to allow a character
+			'unicorn/prefer-escaped-irregular-whitespace': 0,
 		},
 	},
 	{
@@ -101,124 +137,6 @@ export const base = [
 		},
 	},
 	{
-		plugins: {
-			comments,
-			'sort-class-members': sortClassMembers,
-		},
-		rules: {
-			'sort-class-members/sort-class-members': [
-				1,
-				{
-					order: [
-						'[public-properties]',
-						'[public-readonly-properties]',
-						'[public-properties-function]',
-						'[private-properties]',
-						'[private-properties-function]',
-						'[accessor-pairs]',
-						'[getters]',
-						'[setters]',
-						'constructor',
-						'[public-methods]',
-						'[private-methods]',
-						'[protedted-methods]',
-						'[static-properties]',
-						'[static-methods]',
-						'[everything-else]',
-					],
-					groups: {
-						'public-properties': [
-							{
-								type: 'property',
-								kind: 'nonAccessor',
-								static: false,
-								private: false,
-								override: false,
-								readonly: false,
-								sort: 'alphabetical',
-							},
-						],
-						'public-readonly-properties': [
-							{
-								type: 'property',
-								kind: 'nonAccessor',
-								static: false,
-								private: false,
-								override: false,
-								readonly: true,
-								sort: 'alphabetical',
-							},
-						],
-						'public-properties-function': [
-							{
-								type: 'property',
-								propertyType: 'ArrowFunctionExpression',
-								kind: 'nonAccessor',
-								static: false,
-								private: false,
-								accessibility: 'public',
-								override: false,
-								sort: 'alphabetical',
-							},
-						],
-						'private-properties': [
-							{
-								type: 'property',
-								kind: 'nonAccessor',
-								static: false,
-								private: true,
-								override: false,
-								sort: 'alphabetical',
-							},
-						],
-						'private-properties-function': [
-							{
-								type: 'property',
-								propertyType: 'ArrowFunctionExpression',
-								kind: 'nonAccessor',
-								static: false,
-								private: true,
-								accessibility: 'public',
-								override: false,
-								sort: 'alphabetical',
-							},
-						],
-						'public-methods': [
-							{
-								type: 'method',
-								kind: 'nonAccessor',
-								static: false,
-								private: false,
-								override: false,
-								sort: 'alphabetical',
-							},
-						],
-						'private-methods': [
-							{
-								name: '/#.+/',
-								type: 'method',
-								kind: 'nonAccessor',
-								static: false,
-								private: true,
-								override: false,
-								sort: 'alphabetical',
-							},
-						],
-						'protedted-methods': [
-							{
-								name: '/_.+/',
-								type: 'method',
-								static: false,
-								sort: 'alphabetical',
-							},
-						],
-					},
-					accessorPairPositioning: 'getThenSet',
-				},
-			],
-		},
-	},
-	{
 		languageOptions: {
 			ecmaVersion: 'latest',
 			globals: {
@@ -231,4 +149,18 @@ export const base = [
 	// its config object so the two configs can't drift out of sync. `import-x/*` overlaps are
 	// handled manually above (see the comment there).
 	...oxlintPlugin.buildFromOxlintConfig(oxlintConfig),
+	{
+		rules: {
+			// Oxlint still has these under the names they had before eslint-plugin-unicorn renamed
+			// them, so `buildFromOxlintConfig` turns off the old names only.
+			// `unicorn/prefer-dom-node-dataset` in Oxlint
+			'unicorn/dom-node-dataset': 0,
+			// `unicorn/no-array-for-each` in Oxlint
+			'unicorn/no-for-each': 0,
+			// Both are `unicorn/no-hex-escape` in Oxlint, which asks for `\u001B` where these ask
+			// for `\u{1B}` or the character itself
+			'unicorn/prefer-literal-ascii': 0,
+			'unicorn/prefer-unicode-code-point-escapes': 0,
+		},
+	},
 ];
