@@ -1154,7 +1154,7 @@ __metadata:
     "@markuplint/jsx-parser": "npm:5.11.0"
     "@markuplint/pug-parser": "npm:5.11.0"
     "@markuplint/react-spec": "npm:5.11.0"
-    markuplint: "npm:5.7.0"
+    markuplint: "npm:5.11.0"
   peerDependencies:
     "@markuplint/jsx-parser": ">=5.5.0 <6.0.0"
     "@markuplint/pug-parser": ">=5.5.0 <6.0.0"
@@ -1926,38 +1926,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/config-presets@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/config-presets@npm:5.7.0"
-  checksum: 10c0/1e64a6075e6bc3f5f31c1fff312f9a2be9fc5e52362cc338a57514d4acbf8ec2f9bd5f1609101f01dc5596a5a0cbd7f397361580b23f7dae581aaf0c99a439a1
+"@markuplint/config-presets@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/config-presets@npm:5.11.0"
+  checksum: 10c0/52a76285f252b7e31d51e6eea02331ce2c888c2c9d7962defcc092b20010ef5812505db12b9a28439b273f261e0a19e2f82e7d41d53d5da9b743338dd17ad44c
   languageName: node
   linkType: hard
 
-"@markuplint/file-resolver@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/file-resolver@npm:5.7.0"
+"@markuplint/file-resolver@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/file-resolver@npm:5.11.0"
   dependencies:
-    "@markuplint/html-parser": "npm:5.7.0"
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/ml-config": "npm:5.7.0"
-    "@markuplint/ml-core": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/parser-utils": "npm:5.7.0"
-    "@markuplint/selector": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
+    "@markuplint/html-parser": "npm:5.11.0"
+    "@markuplint/ml-ast": "npm:5.10.0"
+    "@markuplint/ml-config": "npm:5.11.0"
+    "@markuplint/ml-core": "npm:5.11.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/parser-utils": "npm:5.11.0"
+    "@markuplint/selector": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
     cosmiconfig: "npm:^10.0.1"
     debug: "npm:^4.4.3"
-    glob: "npm:^14.0.6"
-    ignore: "npm:^7.0.16"
+    glob: "npm:^14.0.9"
+    ignore: "npm:^7.0.17"
     import-meta-resolve: "npm:^4.2.0"
     jsonc: "npm:^3.0.0"
-    minimatch: "npm:^11.0.9"
+    minimatch: "npm:^11.0.12"
   peerDependencies:
     "@markuplint/pretenders": ^5.4.0
   peerDependenciesMeta:
     "@markuplint/pretenders":
       optional: true
-  checksum: 10c0/5ff31b06a17c256816cf2a0fc449bd90c2b196ee37f27de279b2bbeb447c9d835d8844f7e8539ccde86e02b3039e62a1b9467d89324f3bc7fff6a4ce9bb1e20f
+  checksum: 10c0/ea98c003dc66d5b444e6345cd13cbfdfebfb1e682e9056a2c06be65cc4f810de92fb309f881c257c71b0186e0e2e88d9419b2929da6ed460524547894a6001bb
   languageName: node
   linkType: hard
 
@@ -1973,31 +1973,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/html-parser@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/html-parser@npm:5.7.0"
+"@markuplint/html-spec@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/html-spec@npm:5.11.0"
   dependencies:
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/parser-utils": "npm:5.7.0"
-    parse5: "npm:~8.1.1"
-    type-fest: "npm:^6.0.3"
-  checksum: 10c0/ab78f374b5a39b80acd9741c04153f1cb88a29c94294b9867e14b5fa33274104e2597800763ba78c1796b2c99a91406408d9440ee2048e71180354fba674c9cf
+    "@markuplint/ml-spec": "npm:5.11.0"
+  checksum: 10c0/ef60f49abf5303ad5aa3e6833346ae55141d4c4379d00ef10b2ceeb58c467a4e6883c6e9300acc7f83b31e5df0cc31e20f23def05989a5f9eabfb9bd6a7e0e70
   languageName: node
   linkType: hard
 
-"@markuplint/html-spec@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/html-spec@npm:5.7.0"
-  dependencies:
-    "@markuplint/ml-spec": "npm:5.7.0"
-  checksum: 10c0/8b0de5776d8fe791823edc875f05873aa2e3266adcac622970907ab28f086496fd0eb2ee7b11d9fb227191feacb9c3b6b4a8e408a7e1cee7335197136e34f2ee
-  languageName: node
-  linkType: hard
-
-"@markuplint/i18n@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/i18n@npm:5.7.0"
-  checksum: 10c0/6b52f880633316fc830f4934989a3b77361bd67631ac39dc3b64d6d562e66b219ec1fa31ed8a99e0c1988434e3f36cfa78bc916f461a5daf79b5e7086e648cc8
+"@markuplint/i18n@npm:5.10.0":
+  version: 5.10.0
+  resolution: "@markuplint/i18n@npm:5.10.0"
+  checksum: 10c0/19a6b477456576ca60de3be2744ea6969d5b01cc11c56beb93192d7f9157d9b3c5daa87f0b8ee2691bbec29cfc277462a2fc39a6af2b977d4354468d4514fa13
   languageName: node
   linkType: hard
 
@@ -2021,48 +2009,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/ml-ast@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/ml-ast@npm:5.7.0"
-  checksum: 10c0/d023d747294665c4f2648b0b85e8deacdaafd6760e4e4a338f55e731f076366bdafe0951364f8f670fabecd4997b3d9120a0001ee8e15a02d1a1a8ec0f2cedc7
-  languageName: node
-  linkType: hard
-
-"@markuplint/ml-config@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/ml-config@npm:5.7.0"
+"@markuplint/ml-config@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/ml-config@npm:5.11.0"
   dependencies:
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/selector": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
+    "@markuplint/ml-ast": "npm:5.10.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/selector": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
     "@types/mustache": "npm:^4.2.6"
     is-plain-object: "npm:^5.1.0"
     mustache: "npm:^4.2.0"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/e6ec6ff9563fb48bb33e69c676192d8673b8c8391c61afbaf0ec4211b07de9fe7a85f12eee963e9566c422a31f89a594057cd489e4de3bd908bd7bd4f977144c
+  checksum: 10c0/41e0861ca698b616c9340e02188000bea69d5c866f3320da9e00f256868c7aa885b04309b72f0bc068e4a12e534a3e68f974f86750e24d6a1aa8594fbd52ccc4
   languageName: node
   linkType: hard
 
-"@markuplint/ml-core@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/ml-core@npm:5.7.0"
+"@markuplint/ml-core@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/ml-core@npm:5.11.0"
   dependencies:
-    "@markuplint/config-presets": "npm:5.7.0"
-    "@markuplint/html-parser": "npm:5.7.0"
-    "@markuplint/html-spec": "npm:5.7.0"
-    "@markuplint/i18n": "npm:5.7.0"
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/ml-config": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/parser-utils": "npm:5.7.0"
-    "@markuplint/selector": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
+    "@markuplint/config-presets": "npm:5.11.0"
+    "@markuplint/html-parser": "npm:5.11.0"
+    "@markuplint/html-spec": "npm:5.11.0"
+    "@markuplint/i18n": "npm:5.10.0"
+    "@markuplint/ml-ast": "npm:5.10.0"
+    "@markuplint/ml-config": "npm:5.11.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/parser-utils": "npm:5.11.0"
+    "@markuplint/selector": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
     "@types/debug": "npm:^4.1.13"
     debug: "npm:^4.4.3"
     is-plain-object: "npm:^5.1.0"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/8c8255e849ed0dee68a0c2a186d973b48897cbc1e2f63cdffe46c657d4d3358896a9766a4751bdcaf79b457799b01070bcc268ff24ce136035915aac510e9060
+  checksum: 10c0/d78a5ebabb2dc2329c726b917b68cc70c4d8bd4995a5a337c0e70664cf6e1d23f02c5e38fcedd354609bfed8aeea1622d49b3cb78c263fd60f5da04c7337835f
   languageName: node
   linkType: hard
 
@@ -2079,19 +2060,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/ml-spec@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/ml-spec@npm:5.7.0"
-  dependencies:
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
-    "@markuplint/types": "npm:5.7.0"
-    is-plain-object: "npm:^5.1.0"
-    type-fest: "npm:^6.0.3"
-  checksum: 10c0/62925bd8b9947b8be902580dd0418a64fee667aa612eba5c881fca67e7ec90d9fcda1a37e5b17bc6dcb9815409aea9069795f23dbb47c2205aca94ebfd2e5a2d
-  languageName: node
-  linkType: hard
-
 "@markuplint/parser-utils@npm:5.11.0":
   version: 5.11.0
   resolution: "@markuplint/parser-utils@npm:5.11.0"
@@ -2104,21 +2072,6 @@ __metadata:
     espree: "npm:^11.2.0"
     type-fest: "npm:^6.0.3"
   checksum: 10c0/a6cffd99b72dfe40d2f73efdd896dad65c57738aabe5ed6d3e492ab1e09225303afab7b2e4bdb6436490892952ecd19e3848a2366102ed13da5332ca352ea482
-  languageName: node
-  linkType: hard
-
-"@markuplint/parser-utils@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/parser-utils@npm:5.7.0"
-  dependencies:
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
-    "@markuplint/types": "npm:5.7.0"
-    debug: "npm:^4.4.3"
-    espree: "npm:^11.2.0"
-    type-fest: "npm:^6.0.3"
-  checksum: 10c0/baad6400cd0399c86fc905b74acde3031af4e1ae7833208d8164809a463d91839211558242bcff16f647b8ddca4762ae634e04ed817f2a9238dd9a6cfbefcbaa
   languageName: node
   linkType: hard
 
@@ -2144,49 +2097,40 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/rules@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/rules@npm:5.7.0"
+"@markuplint/rules@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/rules@npm:5.11.0"
   dependencies:
-    "@markuplint/html-spec": "npm:5.7.0"
-    "@markuplint/ml-config": "npm:5.7.0"
-    "@markuplint/ml-core": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/selector": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
-    "@markuplint/types": "npm:5.7.0"
-    "@mdn/browser-compat-data": "npm:^8.1.10"
+    "@markuplint/html-spec": "npm:5.11.0"
+    "@markuplint/ml-config": "npm:5.11.0"
+    "@markuplint/ml-core": "npm:5.11.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/selector": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
+    "@markuplint/types": "npm:5.11.0"
+    "@mdn/browser-compat-data": "npm:^8.1.13"
     "@types/debug": "npm:^4.1.13"
     ansi-colors: "npm:^4.1.3"
     browserslist: "npm:^4.29.6"
     chrono-node: "npm:^2.10.3"
     debug: "npm:^4.4.3"
-    image-size: "npm:^2.1.0"
+    image-size: "npm:^2.3.0"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/b9e865927764dc03728eecad32903612c4be42556583a3b14547b3f240ac08f0c3dafeaf14f6ead8cb550470c8ef7e3381b566c33c44b67cfcf9f7d9bd109ec5
+  checksum: 10c0/bdd0fd06913afa4160fb582e0b51185254f767ef228fa3c96e62eb7b750fb1eeb363cb6e5872dadf7cf6c39422a8d97c4d381e63015537866325c84ad6a0160d
   languageName: node
   linkType: hard
 
-"@markuplint/selector@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/selector@npm:5.7.0"
+"@markuplint/selector@npm:5.11.0":
+  version: 5.11.0
+  resolution: "@markuplint/selector@npm:5.11.0"
   dependencies:
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
     "@types/debug": "npm:^4.1.13"
     debug: "npm:^4.4.3"
     postcss-selector-parser: "npm:^7.2.1"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/168a3dee656a058f2485b8de06cc249d5c0e70c38ebce1e3f1a822a032bd2aaf19dc03d8d8b9dcb251b67ce7c6cd18e5276543aad8920187866faf3f82500720
-  languageName: node
-  linkType: hard
-
-"@markuplint/shared@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/shared@npm:5.7.0"
-  dependencies:
-    html-entities: "npm:^2.6.0"
-  checksum: 10c0/23276e34f2263fcaef20d9f1ee7a95536de7643306a3789e768de86d2459f9f8fc3d19971e90799d52e620d5cbc4629d7fcc4f903eb53611e65583446a571d26
+  checksum: 10c0/c9e9de4aee34858db5b80653ef235b81c08ce54fd16fbf8560fc3ec5a8ec5a471bdd4a63d3db291a606ede5d32126ba661fad9ace4e83576f793ec2b74aa4081
   languageName: node
   linkType: hard
 
@@ -2217,25 +2161,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@markuplint/types@npm:5.7.0":
-  version: 5.7.0
-  resolution: "@markuplint/types@npm:5.7.0"
-  dependencies:
-    "@markuplint/shared": "npm:5.7.0"
-    "@types/css-tree": "npm:^3.2.0"
-    "@types/debug": "npm:^4.1.13"
-    bcp-47: "npm:^2.1.2"
-    css-tree: "npm:^3.2.1"
-    debug: "npm:^4.4.3"
-    language-subtag-registry: "npm:^0.4.2"
-    leven: "npm:^4.1.0"
-    type-fest: "npm:^6.0.3"
-    whatwg-mimetype: "npm:^5.0.0"
-  checksum: 10c0/86c451ee8f769fb60d6854eec65f79182064bdb255c73806117d69ae7cf2e678c77825a30fc4b8a06f1e1f30b05a3614c0977f16d385f11ba0b74ab57c58ff83
-  languageName: node
-  linkType: hard
-
-"@mdn/browser-compat-data@npm:^8.1.10":
+"@mdn/browser-compat-data@npm:^8.1.13":
   version: 8.1.14
   resolution: "@mdn/browser-compat-data@npm:8.1.14"
   checksum: 10c0/8f6b47104c95754fec632a269102540d44f3c182bb0370b76e9cec1fbccabd88c66f0d834e16c6ebd08055b335d2ac332109560936338f5d907cc82526555531
@@ -4774,7 +4700,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chokidar@npm:^6.0.0":
+"chokidar@npm:^6.0.1":
   version: 6.0.1
   resolution: "chokidar@npm:6.0.1"
   dependencies:
@@ -6808,7 +6734,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^14.0.3, glob@npm:^14.0.5, glob@npm:^14.0.6":
+"glob@npm:^14.0.3, glob@npm:^14.0.5, glob@npm:^14.0.9":
   version: 14.0.9
   resolution: "glob@npm:14.0.9"
   dependencies:
@@ -7188,14 +7114,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore@npm:^7.0.14, ignore@npm:^7.0.16":
+"ignore@npm:^7.0.14, ignore@npm:^7.0.17":
   version: 7.0.18
   resolution: "ignore@npm:7.0.18"
   checksum: 10c0/7aaf2c46f9cc1f5324025e649dddb523c831ed7b0d24c7559b46e6c44cd950b411d362d443cdc6834987bb0a6574ef44c4bee23b587d55b698cbc69ea37dcfb7
   languageName: node
   linkType: hard
 
-"image-size@npm:^2.1.0":
+"image-size@npm:^2.3.0":
   version: 2.4.0
   resolution: "image-size@npm:2.4.0"
   bin:
@@ -8251,23 +8177,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markuplint@npm:5.7.0":
-  version: 5.7.0
-  resolution: "markuplint@npm:5.7.0"
+"markuplint@npm:5.11.0":
+  version: 5.11.0
+  resolution: "markuplint@npm:5.11.0"
   dependencies:
     "@markuplint/cli-utils": "npm:5.3.0"
-    "@markuplint/file-resolver": "npm:5.7.0"
-    "@markuplint/html-parser": "npm:5.7.0"
-    "@markuplint/html-spec": "npm:5.7.0"
-    "@markuplint/i18n": "npm:5.7.0"
-    "@markuplint/ml-ast": "npm:5.7.0"
-    "@markuplint/ml-config": "npm:5.7.0"
-    "@markuplint/ml-core": "npm:5.7.0"
-    "@markuplint/ml-spec": "npm:5.7.0"
-    "@markuplint/rules": "npm:5.7.0"
-    "@markuplint/shared": "npm:5.7.0"
+    "@markuplint/file-resolver": "npm:5.11.0"
+    "@markuplint/html-parser": "npm:5.11.0"
+    "@markuplint/html-spec": "npm:5.11.0"
+    "@markuplint/i18n": "npm:5.10.0"
+    "@markuplint/ml-ast": "npm:5.10.0"
+    "@markuplint/ml-config": "npm:5.11.0"
+    "@markuplint/ml-core": "npm:5.11.0"
+    "@markuplint/ml-spec": "npm:5.11.0"
+    "@markuplint/rules": "npm:5.11.0"
+    "@markuplint/shared": "npm:5.9.0"
     "@types/debug": "npm:^4.1.13"
-    chokidar: "npm:^6.0.0"
+    chokidar: "npm:^6.0.1"
     debug: "npm:^4.4.3"
     meow: "npm:^14.1.0"
     os-locale: "npm:^8.0.0"
@@ -8296,7 +8222,7 @@ __metadata:
       optional: true
   bin:
     markuplint: bin/markuplint.mjs
-  checksum: 10c0/82a8edc9bfe11bcb5f25f9cf3cf2b2a5530b5684ee173a7fdda5ec77d5df74d44639a5b76111a4e480b82120b86d7a4af38eb3d2ec9949b062ed148ff0b74b50
+  checksum: 10c0/d35c67693a422ecde12ee0455d0e188d67165bec5f4ff84249b87c908a5797d8c39c342f1606a13bada9e0fa367d3ef1f53233ea7b3362570bb453f613241183
   languageName: node
   linkType: hard
 
@@ -8387,13 +8313,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.2, minimatch@npm:^11.0.8, minimatch@npm:^11.0.9, minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
-  version: 11.0.18
-  resolution: "minimatch@npm:11.0.18"
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.12, minimatch@npm:^11.0.2, minimatch@npm:^11.0.8, minimatch@npm:^11.0.9, minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
+  version: 11.0.19
+  resolution: "minimatch@npm:11.0.19"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10c0/ecd51b736199420249ff07501e6675922ea80a99b9d7afc914d02c50eadbfe50516b0b5271c194c452446175a8aa0c3cdf67d6cececbbfd2f5d226d0c5956572
+  checksum: 10c0/1af3f2a65a4cf938ce5b27c93c7dbcdf9ad8725031486809b2313af0ec0c1ea50e3bae3f0b48b61b670eb9c1d5807975f8e6f86194a45f00d8eba6042fe9e76d
   languageName: node
   linkType: hard
 
