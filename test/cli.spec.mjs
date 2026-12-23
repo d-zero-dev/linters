@@ -15,13 +15,16 @@ function n(filePath) {
 	return path.relative(process.cwd(), filePath).replaceAll(path.sep, '/');
 }
 
+// ESLint・Markuplint・Stylelint は `node` で直接起動する。`npx` などのラッパーを通すと、その警告が出力に
+// 混ざることがある
+
 describe('ESLint', () => {
 	const eslint = async (filepath, rule) => {
 		const dir = path.dirname(filepath);
 		const config = path.join(dir, 'eslint.config.js');
 		const { stdout, stderr } = await execa(
-			'npx',
-			['eslint', filepath, '--config', config],
+			process.execPath,
+			['node_modules/eslint/bin/eslint.js', filepath, '--config', config],
 			{
 				reject: false,
 			},
@@ -105,9 +108,9 @@ describe('ESLint', () => {
 describe('markuplint', () => {
 	const markuplint = async (file, config) => {
 		const { stdout } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'markuplint',
+				'node_modules/markuplint/bin/markuplint.mjs',
 				file,
 				'--format',
 				'json',
@@ -232,9 +235,9 @@ describe('stylelint', () => {
 	 */
 	async function stylelint(filePath, configFilePath) {
 		const { stdout, stderr } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'stylelint',
+				'node_modules/stylelint/bin/stylelint.mjs',
 				filePath,
 				configFilePath ? ['-c', configFilePath] : [],
 				'-f',
