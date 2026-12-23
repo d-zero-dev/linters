@@ -91,8 +91,8 @@
 			"rangeStrategy": "auto"
 		},
 		{
-			"description": "Group postcss with stylelint to avoid lockfile split across their shared postcss dependency",
-			"matchPackageNames": ["postcss", "stylelint"],
+			"description": "Group postcss with stylelint to avoid lockfile split across their shared postcss dependency. stylelint-config-recommended joins them because its peer range names one stylelint major",
+			"matchPackageNames": ["postcss", "stylelint", "stylelint-config-recommended"],
 			"groupName": "postcss and stylelint"
 		},
 		{
