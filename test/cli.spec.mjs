@@ -4,6 +4,7 @@ import oxlintPlugin from '@d-zero/oxlint-plugin';
 import { execa } from 'execa';
 import { vi, describe, test, expect } from 'vitest';
 
+import eslintConfig from '../packages/@d-zero/eslint-config/index.js';
 import oxlintPluginPackage from '../packages/@d-zero/oxlint-plugin/package.json' with { type: 'json' };
 
 vi.setConfig({
@@ -41,13 +42,16 @@ async function oxlint(filepath) {
 }
 
 /**
- * @param {string} configFilePath
  * @returns {Promise<Record<string, unknown>>}
  */
-async function printOxlintConfig(configFilePath) {
-	const { stdout } = await execa('yarn', ['oxlint', '--print-config', configFilePath], {
-		reject: false,
-	});
+async function printOxlintConfig() {
+	const { stdout } = await execa(
+		'yarn',
+		['oxlint', '--print-config', 'oxlint.config.mts'],
+		{
+			reject: false,
+		},
+	);
 	return JSON.parse(stdout);
 }
 
@@ -77,6 +81,34 @@ async function eslint(filepath, rule) {
 		.map((line) => line.replaceAll(/\s+/g, ' ').trim());
 }
 
+/**
+ * Lists every violation. Use this to check that something is not reported: `eslint` above keeps
+ * only the lines of one rule, so it misses the same violation reported by another rule or under a
+ * name that upstream has changed.
+ * @param {string} filepath
+ * @returns {Promise<string[]>}
+ */
+async function eslintAll(filepath) {
+	const { stdout } = await execa(
+		process.execPath,
+		[
+			'node_modules/eslint/bin/eslint.js',
+			filepath,
+			'--config',
+			path.join(path.dirname(filepath), 'eslint.config.js'),
+			'--format',
+			'json',
+		],
+		{
+			reject: false,
+		},
+	);
+	const [{ messages }] = JSON.parse(stdout);
+	return messages.map(
+		({ line, column, ruleId, message }) => `${line}:${column} ${ruleId ?? message}`,
+	);
+}
+
 describe('Oxlint', () => {
 	test('plugin metadata uses the published package version', () => {
 		expect(oxlintPlugin.meta.version).toBe(oxlintPluginPackage.version);
@@ -103,12 +135,12 @@ describe('Oxlint', () => {
 
 	describe('oxlint-config', () => {
 		test('promotes the correctness category to error (deny)', async () => {
-			const config = await printOxlintConfig('oxlint.config.mts');
+			const config = await printOxlintConfig();
 			expect(config.categories.correctness).toBe('deny');
 		});
 
 		test('sets severity-sensitive rules to deny', async () => {
-			const config = await printOxlintConfig('oxlint.config.mts');
+			const config = await printOxlintConfig();
 			expect(config.rules['no-var']).toBe('deny');
 			expect(config.rules['prefer-const']).toBe('deny');
 			expect(config.rules['prefer-rest-params']).toBe('deny');
@@ -118,7 +150,7 @@ describe('Oxlint', () => {
 		});
 
 		test('sets severity-sensitive rules to warn', async () => {
-			const config = await printOxlintConfig('oxlint.config.mts');
+			const config = await printOxlintConfig();
 			expect(config.rules['no-console']).toBe('warn');
 			expect(config.rules['typescript/no-explicit-any']).toBe('warn');
 			expect(config.rules['jsdoc/require-param']).toBe('warn');
@@ -140,36 +172,13 @@ describe('Prettier', () => {
 });
 
 describe('ESLint', () => {
-	test('sort-class-members', async () => {
-		const result = await eslint(
-			'test/fixtures/eslint/sort-class-members.js',
-			'sort-class-members/sort-class-members',
+	// The fixtures and the lint of this repository import the package by its name. A version in
+	// the root package.json that differs from the workspace makes that name resolve to the
+	// published package, and these tests then pass without running the config in this repository
+	test('the fixtures load the config in this repository, not the published package', () => {
+		expect(import.meta.resolve('@d-zero/eslint-config')).toBe(
+			new URL('../packages/@d-zero/eslint-config/index.js', import.meta.url).href,
 		);
-		expect(result).toStrictEqual([
-			'8:2 warning Expected getter getter to come before constructor sort-class-members/sort-class-members',
-			'13:2 warning Expected static property staticMember to come before property member sort-class-members/sort-class-members',
-			'24:2 warning Expected accessor pair b to come before property #a sort-class-members/sort-class-members',
-			'24:2 warning Expected accessor pair b to come before property c1 sort-class-members/sort-class-members',
-			'24:2 warning Expected accessor pair b to come before property c2 sort-class-members/sort-class-members',
-			'24:2 warning Expected accessor pair b to come before property b2 sort-class-members/sort-class-members',
-			'24:2 warning Expected accessor pair b to come before property b1 sort-class-members/sort-class-members',
-			'28:2 warning Expected getter a to come before property #a sort-class-members/sort-class-members',
-			'28:2 warning Expected getter a to come before property c1 sort-class-members/sort-class-members',
-			'28:2 warning Expected getter a to come before property c2 sort-class-members/sort-class-members',
-			'28:2 warning Expected getter a to come before property b2 sort-class-members/sort-class-members',
-			'28:2 warning Expected getter a to come before property b1 sort-class-members/sort-class-members',
-			'32:2 warning Expected getter b to come immediately before setter b sort-class-members/sort-class-members',
-			'36:2 warning Expected constructor to come before property #a sort-class-members/sort-class-members',
-			'36:2 warning Expected constructor to come before property c1 sort-class-members/sort-class-members',
-			'36:2 warning Expected constructor to come before property c2 sort-class-members/sort-class-members',
-			'36:2 warning Expected constructor to come before property b2 sort-class-members/sort-class-members',
-			'36:2 warning Expected constructor to come before property b1 sort-class-members/sort-class-members',
-			'37:2 warning Expected method _method to come before property #a sort-class-members/sort-class-members',
-			'37:2 warning Expected method _method to come before property c1 sort-class-members/sort-class-members',
-			'37:2 warning Expected method _method to come before property c2 sort-class-members/sort-class-members',
-			'37:2 warning Expected method _method to come before property b2 sort-class-members/sort-class-members',
-			'37:2 warning Expected method _method to come before property b1 sort-class-members/sort-class-members',
-		]);
 	});
 
 	test('Disallow DOMContentLoaded', async () => {
@@ -212,6 +221,126 @@ describe('ESLint', () => {
 		]);
 	});
 
+	test('the order of class members is not checked', async () => {
+		const result = await eslintAll('test/fixtures/eslint/class-member-order.js');
+		expect(result).toStrictEqual([]);
+	});
+
+	test('a full-width space in Japanese text is allowed', async () => {
+		const result = await eslintAll('test/fixtures/eslint/full-width-space.js');
+		expect(result).toStrictEqual([]);
+	});
+
+	test('JSDoc blocks keep their asterisks, which must be aligned', async () => {
+		const result = await eslintAll('test/fixtures/eslint/jsdoc-asterisk.js');
+		expect(result).toStrictEqual(['16:1 jsdoc/check-alignment']);
+	});
+
+	test('preserve-caught-error', async () => {
+		const result = await eslint(
+			'test/fixtures/eslint/eslint-10.js',
+			'preserve-caught-error',
+		);
+		expect(result).toStrictEqual([
+			'9:3 error There is no `cause` attached to the symptom error being thrown preserve-caught-error',
+		]);
+	});
+
+	test('no-useless-assignment', async () => {
+		const result = await eslint(
+			'test/fixtures/eslint/eslint-10.js',
+			'no-useless-assignment',
+		);
+		expect(result).toStrictEqual([
+			"17:6 error The value assigned to 'value' is not used in subsequent statements no-useless-assignment",
+		]);
+	});
+
+	test('violations that Oxlint reports under an older rule name are not reported again', async () => {
+		const fixture = 'test/fixtures/eslint/oxlint-renamed-rules.js';
+		expect(await eslintAll(fixture)).toStrictEqual([
+			// Asks for a named constant, which Oxlint does not
+			'9:23 unicorn/no-magic-escape-sequences',
+			'9:34 unicorn/no-magic-escape-sequences',
+		]);
+
+		const { lines } = await oxlint(fixture);
+		expect(lines).toStrictEqual([
+			expect.stringMatching(/:3:7: .+\[Error\/unicorn\(no-array-for-each\)\]$/),
+			expect.stringMatching(/:7:\d+: .+\[Error\/unicorn\(prefer-dom-node-dataset\)\]$/),
+			expect.stringMatching(/:9:22: .+\[Error\/unicorn\(no-hex-escape\)\]$/),
+			expect.stringMatching(/:9:33: .+\[Error\/unicorn\(no-hex-escape\)\]$/),
+		]);
+	});
+
+	// A rule added to this list was renamed or replaced in eslint-plugin-unicorn. Turn off its
+	// replacement in packages/@d-zero/eslint-config/base.js if both report the same violation
+	test('the unicorn rules that Oxlint has only under an older name are known', async () => {
+		const { rules } = await printOxlintConfig();
+		const { unicorn } = eslintConfig.configs.base.find(
+			(config) => config.plugins?.unicorn,
+		).plugins;
+		const outdated = Object.keys(rules).filter((id) => {
+			const [scope, name] = id.split('/', 2);
+			const rule = unicorn.rules[name];
+			return scope === 'unicorn' && (rule === undefined || rule.meta.deprecated);
+		});
+		expect(outdated.toSorted((a, b) => a.localeCompare(b))).toStrictEqual([
+			'unicorn/no-array-for-each',
+			'unicorn/no-hex-escape',
+			'unicorn/prefer-dom-node-dataset',
+		]);
+	});
+
+	test('a loop over parallel arrays is not told to use `Iterator.zip()`, which Node.js 26 lacks', async () => {
+		const result = await eslintAll('test/fixtures/eslint/parallel-arrays.js');
+		expect(result).toStrictEqual([]);
+	});
+
+	test('`this` in the event handlers of jQuery and the DOM is allowed', async () => {
+		const result = await eslintAll('test/fixtures/eslint/this-in-event-handler.js');
+		expect(result).toStrictEqual([]);
+	});
+
+	test('an `eslint-disable` comment for a rule that only Oxlint checks is not reported as unused', async () => {
+		const fixture = 'test/fixtures/eslint/oxlint-disable-comment.js';
+		expect(await eslintAll(fixture)).toStrictEqual([]);
+
+		const { lines } = await oxlint(fixture);
+		expect(lines).toStrictEqual([]);
+	});
+
+	test('name-replacements allows the abbreviations of the frontend guidelines', async () => {
+		const variables = await eslintAll('test/fixtures/eslint/abbreviations.js');
+		expect(variables).toStrictEqual(['10:14 unicorn/name-replacements']);
+
+		const allowedFileName = await eslintAll('test/fixtures/eslint/utils.js');
+		expect(allowedFileName).toStrictEqual([]);
+
+		const fileName = await eslintAll('test/fixtures/eslint/props.js');
+		expect(fileName).toStrictEqual(['1:1 unicorn/name-replacements']);
+	});
+
+	test('the recommended rules of unicorn that the migration guide names are on', async () => {
+		const result = await eslintAll('test/fixtures/eslint/unicorn-recommended.js');
+		expect(result).toStrictEqual([
+			'1:14 unicorn/consistent-boolean-name',
+			'3:24 unicorn/prefer-promise-try',
+			'7:21 unicorn/prefer-https',
+			'9:1 unicorn/no-process-exit',
+		]);
+	});
+
+	test('the rules of eslint-comments are available under the `comments/` prefix', async () => {
+		const result = await eslint(
+			'test/fixtures/eslint/eslint-comments.js',
+			'comments/no-unlimited-disable',
+		);
+		expect(result).toStrictEqual([
+			"2:0 error Unexpected unlimited 'eslint-disable-line' comment. Specify some rule names to disable comments/no-unlimited-disable",
+		]);
+	});
+
 	test('no-extraneous-dependencies', async () => {
 		const result = await eslint(
 			'test/fixtures/eslint/no-extraneous-dependencies.js',
@@ -232,7 +361,10 @@ describe('markuplint', () => {
 	 * @param {Record<string, string>} [options.env] Extra environment variables
 	 * @returns {Promise<{ exitCode: number, violations: Record<string, unknown>[] }>} The exit code and the parsed JSON report
 	 */
-	const runMarkuplintJson = async (file, { config, args = [], env } = {}) => {
+	const runMarkuplintJson = async (
+		file,
+		{ config, args: extraArguments = [], env } = {},
+	) => {
 		const { stdout, exitCode } = await execa(
 			process.execPath,
 			[
@@ -243,7 +375,7 @@ describe('markuplint', () => {
 				'--locale',
 				'en',
 				config ? ['-c', config] : [],
-				args,
+				extraArguments,
 			].flat(),
 			{
 				reject: false,
@@ -299,7 +431,9 @@ describe('markuplint', () => {
 			'test/fixtures/markuplint/test.html:23:3 Require accessible name',
 			'test/fixtures/markuplint/test.html:25:3 Require accessible name',
 			// Behavior change: D-ZERO 独自の nodeRule が名前付きルールになり、プリセットのルールの後に報告されるため、出力順が変わった
-			'test/fixtures/markuplint/test.html:1:1 Require the "h1" element',
+			// Behavior change: markuplint 5.11 は見出しの欠落を「level 1 の見出し」と表現する
+			'test/fixtures/markuplint/test.html:1:1 Require a heading of level 1',
+			// 'test/fixtures/markuplint/test.html:1:1 Require the "h1" element', // previous
 			// 'test/fixtures/markuplint/test.html:1:1 Require the "h1" element', // previous（a 要素の href の行の後にあった）
 			'test/fixtures/markuplint/test.html:23:3 The "img" element expects the "alt" attribute',
 			'test/fixtures/markuplint/test.html:24:3 The "a" element expects the "href" attribute',
@@ -531,6 +665,18 @@ describe('markuplint', () => {
 		]);
 	});
 
+	test('An aria-level that differs from the level of the heading element is reported', async () => {
+		const { violations } = await markuplintDetails(
+			'test/fixtures/markuplint/heading-levels-match-aria.html',
+			{
+				config: 'packages/@d-zero/markuplint-config/base.js',
+			},
+		);
+		expect(violations).toStrictEqual([
+			'test/fixtures/markuplint/heading-levels-match-aria.html:9:3 a11y/heading-levels-match-aria warning',
+		]);
+	});
+
 	test('Compat preset reports features the browserslist targets lack, except the attributes D-ZERO rules require', async () => {
 		const { violations } = await markuplintDetails(
 			'test/fixtures/markuplint/compat/unsupported.html',
@@ -627,7 +773,7 @@ describe('markuplint', () => {
 
 	// Runs with the default output format as @d-zero/lint-staged-config does
 	test('--no-allow-warnings makes a file with only warnings fail the run', async () => {
-		const runWithDefaultFormat = (args) =>
+		const runWithDefaultFormat = (arguments_) =>
 			execa(
 				process.execPath,
 				[
@@ -635,7 +781,7 @@ describe('markuplint', () => {
 					'test/fixtures/markuplint/restored-coverage.html',
 					'-c',
 					'packages/@d-zero/markuplint-config/base.js',
-					...args,
+					...arguments_,
 				],
 				{ reject: false },
 			);
@@ -678,10 +824,10 @@ describe('markuplint', () => {
 				},
 			);
 			const reportedNames = new Set(
-				violations.map((v) => v.split(' ')[1]).filter((v) => v.startsWith('d-zero/')),
+				violations.map((v) => v.split(' ', 2)[1]).filter((v) => v.startsWith('d-zero/')),
 			);
-			expect([...reportedNames].toSorted()).toStrictEqual(
-				dZeroRuleNames.filter((n) => n !== name).toSorted(),
+			expect([...reportedNames].toSorted((a, b) => a.localeCompare(b))).toStrictEqual(
+				dZeroRuleNames.filter((n) => n !== name).toSorted((a, b) => a.localeCompare(b)),
 			);
 		},
 	);
@@ -712,17 +858,18 @@ describe('markuplint', () => {
 			},
 		);
 		const reportedNames = new Set(
-			violations.map((v) => v.split(' ')[1]).filter((v) => v.startsWith('d-zero/')),
+			violations.map((v) => v.split(' ', 2)[1]).filter((v) => v.startsWith('d-zero/')),
 		);
-		expect([...reportedNames].toSorted()).toStrictEqual(
-			dZeroRuleNames.filter((n) => n !== 'd-zero/button-require-command').toSorted(),
+		expect([...reportedNames].toSorted((a, b) => a.localeCompare(b))).toStrictEqual(
+			dZeroRuleNames
+				.filter((n) => n !== 'd-zero/button-require-command')
+				.toSorted((a, b) => a.localeCompare(b)),
 		);
 	});
 });
 
 describe('stylelint', () => {
 	/**
-	 *
 	 * @param filePath
 	 * @param configFilePath
 	 */
@@ -745,7 +892,7 @@ describe('stylelint', () => {
 			},
 		);
 
-		const json = stderr.split('error Command failed')[0] ?? stdout;
+		const json = stderr.split('error Command failed', 1)[0] ?? stdout;
 		let violations;
 		try {
 			violations = JSON.parse(json);

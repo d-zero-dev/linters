@@ -20,12 +20,12 @@
 		"access": "public"
 	},
 	"devDependencies": {
-		"eslint": "9.39.5"
+		"eslint": "10.17.0"
 	},
 	"peerDependencies": {
 		"oxlint": ">=1.0.0"
 	},
 	"engines": {
-		"node": ">=22.0.0"
+		"node": ">=26.0.0"
 	}
 }

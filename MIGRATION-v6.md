@@ -1,8 +1,12 @@
 # v6 移行ガイド
 
+## Node.js 26
+
+すべての`@d-zero/*`パッケージで、Node.js 26 以上が必要です。プロジェクトの Node.js の指定（`package.json`の`volta`など）を26以上に上げてください。
+
 ## Oxlint の導入と ESLint との役割分担
 
-v6 では lint の主軸を Oxlint に切り替えます。Oxlint に実装がない領域（regexp、jsdoc の主要チェック、`import-x/no-extraneous-dependencies`、`no-restricted-syntax`）は、`@d-zero/eslint-config`で ESLint により検査します。
+v6 では lint の主軸を Oxlint に切り替えます。Oxlint に実装がない領域は、`@d-zero/eslint-config`で ESLint により検査します（[ESLint の併用](#eslint-の併用)）。
 
 1. `@d-zero/oxlint-config`と`@d-zero/oxlint-plugin`を開発依存に追加します。
 2. `oxlint.config.mts`（TypeScript を使わないプロジェクトでは`oxlint.config.mjs`でも可）から共有設定を読み込みます。
@@ -25,7 +29,7 @@ export default {
 
 ### ESLint の併用
 
-`@d-zero/eslint-config`は Oxlint に実装がない領域（regexp・jsdoc の主要チェック・`import-x/no-extraneous-dependencies`・`import-x/order`・`sort-class-members`・`no-dupe-args`/`no-octal`/`no-redeclare`/`no-undef`）だけを検査します。TypeScript ファイルは対象外です（Oxlint が検査します）。
+`@d-zero/eslint-config`は Oxlint に実装がない領域（regexp・jsdoc の主要チェック・`eslint-plugin-unicorn`の recommended のうち Oxlint にないルール・`import-x/no-extraneous-dependencies`・`import-x/order`・`no-restricted-syntax`・`no-dupe-args`/`no-octal`/`no-redeclare`/`no-undef`/`no-useless-assignment`/`preserve-caught-error`）だけを検査します。TypeScript ファイルは対象外です（Oxlint が検査します）。
 
 ```js
 import dz from '@d-zero/eslint-config';
@@ -40,6 +44,61 @@ import dz from '@d-zero/eslint-config';
 
 export default [...dz.configs.frontend];
 ```
+
+#### 違反を抑制するコメント
+
+Oxlint が検査するルールの`eslint-disable`コメントは、`oxlint-disable`に書き換えてください。`eslint-disable`のままでも Oxlint は従いますが、`eslint-plugin-unicorn`から消えた旧名（`unicorn/no-array-for-each`など）を書いていると、ESLint が「ルールの定義がない」というエラーを出します。
+
+```js
+// oxlint-disable-next-line no-console
+console.log('');
+```
+
+ESLint は、Oxlint だけが検査するルールの抑制コメントを「使われていない」とみなします。`--fix`で消えないように、`@d-zero/eslint-config`は使われていない抑制コメントの報告を止めています。
+
+## ESLint 10
+
+`@d-zero/eslint-config`は ESLint 10 と`eslint-plugin-unicorn` 81 を使います。ESLint 自体の変更は[上流の移行ガイド](https://eslint.org/docs/latest/use/migrate-to-10.0.0)を参照してください。このパッケージを使う側に関わる変更は次のとおりです。
+
+- **ESLint 10 の recommended に入った`no-useless-assignment`と`preserve-caught-error`が有効になります**。`catch`した例外から別の例外を投げるときは、`new Error(message, { cause: error })`のように`cause`を渡してください
+- **`eslint-plugin-unicorn`の recommended に入った200以上のルールが有効になります**（Oxlint が検査するものは除きます）。多くは`eslint --fix`で直せます。指摘が多いルールや、v5 と扱いが変わるルールは次のとおりです
+  - `unicorn/name-replacements`: `args`や`dir`のような略語を、変数名とファイル名に使わない。`props.js`のようなファイル名もエラーになり、`eslint --fix`では直りません。ファイル名を検査しないときは、`checkFilenames`オプションを`false`にしてください。[フロントエンドガイドラインが定める略語](https://guidelines.d-zero.co.jp/naming/abbreviation.html)（`btn`や`prev`など）は使えます。v5 で無効にしていた`unicorn/prevent-abbreviations`の後継で、v6 では有効です
+  - `unicorn/consistent-boolean-name`: 真偽値の名前を`is`や`has`などで始める
+  - `unicorn/no-magic-escape-sequences`: 文字列に直接書いた`\u001B`のようなエスケープを、名前付きの定数にする
+  - `unicorn/no-process-exit`: `process.exit()`を使わない。v5 では無効でした
+- **`eslint --fix`が動作を変えることがあります**。直したあとの差分を確認してください
+  - `unicorn/prefer-https`: `http://`で始まる URL を`https://`に変えます。接続先が HTTPS に対応していることを確かめてください
+  - `unicorn/prefer-promise-try`、`unicorn/prefer-dom-node-html-methods`、`unicorn/prefer-group-by`: `Promise.try()`、`getHTML()`、`Object.groupBy()`に書き換えます。[フロントエンドガイドラインの対応ブラウザ](https://guidelines.d-zero.co.jp/browsers.html)より古いブラウザに対応するプロジェクトでは、無効にしてください
+- **`eslint-plugin-unicorn`の recommended のうち、次のルールは無効です**
+  - `unicorn/no-this-outside-of-class`: jQuery や`addEventListener`のイベントハンドラーで使う`this`もエラーにするため
+  - `unicorn/no-asterisk-prefix-in-documentation-comments`と`unicorn/single-line-block-comment-style`: JSDoc の行頭の`*`を消し、エディターのホバー表示で字下げが失われるため
+  - `unicorn/consistent-class-member-order`: クラスのメンバーの順を検査しないため
+  - `unicorn/prefer-escaped-irregular-whitespace`: 日本語の文章で使う全角スペースもエラーにし、`eslint --fix`でエスケープに書き換えるため
+  - `unicorn/prefer-iterator-zip`: `Iterator.zip()`が Node.js 26 にないため
+- **クラスのメンバーの順を検査しなくなりました**。`sort-class-members`は廃止しました。`eslint --fix`がフィールドを並べ替え、ほかのフィールドを使う初期化が壊れることがあったためです。自分の設定で`sort-class-members/sort-class-members`を指定している場合は、削除するか、`eslint-plugin-sort-class-members`を開発依存と設定に追加してください
+- **`eslint-plugin-eslint-comments`を`@eslint-community/eslint-plugin-eslint-comments` 4 に置き換えました**。ルール名の接頭辞は`comments/`のままです
+
+合わないルールは、自分の設定で個別に無効にしてください。
+
+```js
+import dz from '@d-zero/eslint-config';
+
+export default [
+	...dz.configs.base,
+	{
+		rules: {
+			'unicorn/name-replacements': 0,
+		},
+	},
+];
+```
+
+## commitlint
+
+`@d-zero/commitlint-config`は、`package.json`の`config.cz-customizable.config`に書いたパスを、`cz-customizable`と同じくプロジェクトの`package.json`の場所から読み込みます。
+
+- **`./cz.config.cjs`のような相対パスの設定が効くようになりました**。これまでは読み込まれず、独自の type が無視されていました。設定にない type のコミットは、v6 からエラーになります
+- **設定を読み込めないときはエラーになります**。これまでは設定がないものとして扱っていました
 
 ## Formatter
 
@@ -75,13 +134,13 @@ Markuplint はパーサーが設定されていない拡張子のファイルを
 
 `@d-zero/markuplint-config`は Markuplint v5 を使います。Markuplint 自体の変更は[上流の移行ガイド](https://markuplint.dev/docs/migration/v4-to-v5)を参照してください。このパッケージを使う側に関わる変更は次のとおりです。
 
-- **Node.js 24 以上が必要です**。Markuplint v5 の要件で、このパッケージが対象です（Stylelint 系の範囲は[次の節](#stylelint-18-と-sass-対応の廃止)、ほかの`@d-zero/*`は Node.js 22 以上）
 - **Pug は既定の設定から外れました**。`.pug`を検査するには`@d-zero/markuplint-config/pug`を extends し、`@markuplint/pug-parser`を開発依存に追加してください。追加しないと`.pug`は黙って飛ばされます
 - **JSX/TSX 用の`@d-zero/markuplint-config/jsx`を追加しました**。`@markuplint/jsx-parser`と`@markuplint/react-spec`を開発依存に追加して extends します。TypeScript 7 のプロジェクトでは追加の設定が要ります（[README](./packages/@d-zero/markuplint-config/README.md#jsx--react)）
 - **D-ZERO 独自ルールは`d-zero/`で始まる名前付きルールになりました**。違反の出力にこの名前が表示され、`rules`で`"d-zero/button-require-command": false`のように個別に無効化できます。出力順も変わります
 - **`markuplint:compat`を追加しました**。browserslist の設定があるプロジェクトでは、対象ブラウザーが対応していない機能を警告します
 - **`no-ineffective-attr`と`no-duplicate-dt`は引き続き有効です**（Markuplint v5 のプリセットからは外れました）
 - **`require-h1`などの severity が`error`から`warning`に下がりました**（[一覧](https://markuplint.dev/docs/migration/v4-to-v5/rules/rule-names#severity-changes)）
+- **`heading-levels-match-aria`が加わりました**。`<h2 aria-level="3">`のように、見出しのレベルと`aria-level`が食い違うと警告します（Markuplint 5.8 以降のプリセットのルールです）
 - **`markuplint -c <file>`は指定したファイルだけを読みます**。v4 は`.markuplintrc`も合わせて読んでいました
 
 設定で旧ルール名を使っている場合は書き換えてください。Markuplint v5 の間は旧名も動きますが、非推奨の警告が出ます。旧名は Markuplint の次のメジャーバージョン（Markuplint v6）で削除されます。
@@ -99,7 +158,6 @@ Markuplint はパーサーが設定されていない拡張子のファイルを
 
 `@d-zero/stylelint-config`と`@d-zero/stylelint-rules`は Stylelint 18 を使います。Stylelint 自体の変更は[上流の移行ガイド](https://github.com/stylelint/stylelint/blob/18.2.0/docs/migration-guide/to-18.md)を参照してください。このパッケージを使う側に関わる変更は次のとおりです。
 
-- **対応する Node.js は`^22.22.2 || ^24.15.0 || >=26.0.0`です**。Stylelint 18 の要件で、上の2パッケージが対象です
 - **Sass（`.scss`/`.sass`）の対応を廃止しました**。Stylelint に`.scss`を渡すと CSS として解析します。`@mixin`などの Sass の at-rule、セレクタや at-rule の条件に書いた`#{}`、`//`コメントは、構文エラーか違反（`no-invalid-double-slash-comments`など）になります。`$`変数の宣言と参照、括弧・文字列・カスタムプロパティの中の`#{}`、`%`で始まるプレースホルダーセレクタは、`@d-zero/no-sass-syntax`が指摘します。`gap: #{$gap};`のようにそれ以外の場所に書いた`#{}`は構文エラーになり、そのファイルのほかの検査は行われません。一方、`@d-zero/lint-staged-config`は`.scss`を対象にしないので、コミット時には`.scss`を検査しません
 - **次のものを削除しました**: `@d-zero/stylelint-config/scss`、`postcss-scss`と`stylelint-scss`への依存、`@d-zero/csstree-scss-syntax`パッケージ、`@d-zero/lint-staged-config`の`scss`の対応付け、`@d-zero/component`の`allowMultipleSelectors`オプション（指定しても無視します）、`@d-zero/component`と`@d-zero/component-root-disallowed-properties`の`_`付きパーシャル名の扱い、`@d-zero/cspell-config`の CSS 用の単語リスト（フォント名など）を`.scss`に適用する指定
 - **`@d-zero/component`は、拡張子によらず`.css`と同じ判定をします**。`.css`以外でも、複数のルールと`ファイル名__`で始まるクラス名を許可します

@@ -109,7 +109,7 @@ export default function lintStagedConfigGenerator(
 					}
 				}
 
-				if (targetFiles.length <= 0) {
+				if (targetFiles.length === 0) {
 					continue;
 				}
 

@@ -10,7 +10,8 @@
 		"directory": "packages/@d-zero/commitlint-config"
 	},
 	"files": [
-		"*.js"
+		"*.js",
+		"!*.spec.js"
 	],
 	"type": "module",
 	"exports": {
@@ -25,6 +26,6 @@
 		"@d-zero/cz-config": "6.0.0-alpha.4"
 	},
 	"engines": {
-		"node": ">=22.0.0"
+		"node": ">=26.0.0"
 	}
 }
