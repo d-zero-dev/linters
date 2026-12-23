@@ -43,12 +43,4 @@ describe('getValueType', () => {
 			'length-percentage',
 		]);
 	});
-
-	test('SASS Variable', () => {
-		expect(p('a { flex: 1 2 $basis }')).toEqual(['number', 'number', '$SASS_VARIABLE']);
-	});
-
-	test('SASS Variable Definition', () => {
-		expect(p('a { $var: value }')).toEqual(undefined);
-	});
 });

@@ -445,7 +445,7 @@ describe('component-root-disallowed-properties', () => {
 					// @ts-ignore
 					results: [{ warnings, parseErrors }],
 				} = await lint({
-					codeFilename: '_c-content-main.scss',
+					codeFilename: 'c-content-main.css',
 					code: '.c-content-main { width: 100px; }',
 					config: config({}),
 				});
@@ -459,12 +459,12 @@ describe('component-root-disallowed-properties', () => {
 
 	describe('コンポーネントルート以外ではエラーが出ないこと', () => {
 		describe('コンポーネントの子要素', () => {
-			test('SCSS: __element で禁止プロパティが使用されていてもエラーが出ない', async () => {
+			test('__element で禁止プロパティが使用されていてもエラーが出ない', async () => {
 				const {
 					// @ts-ignore
 					results: [{ warnings, parseErrors }],
 				} = await lint({
-					codeFilename: '_c-component.scss',
+					codeFilename: 'c-component.css',
 					code: `.c-component {
 						color: red;
 					}
@@ -501,32 +501,12 @@ describe('component-root-disallowed-properties', () => {
 		});
 
 		describe('ネストされたルール', () => {
-			test('SCSS: 子要素（__element）内で禁止プロパティが使用されていてもエラーが出ない', async () => {
+			test('疑似クラス（:hover）内で禁止プロパティが使用されている場合はエラーが出る', async () => {
 				const {
 					// @ts-ignore
 					results: [{ warnings, parseErrors }],
 				} = await lint({
-					codeFilename: '_c-component.scss',
-					code: `.c-component {
-						color: red;
-						&__element {
-							width: 100px;
-							margin: 10px;
-						}
-					}`,
-					config: config({}),
-				});
-
-				expect(parseErrors).toHaveLength(0);
-				expect(warnings).toHaveLength(0);
-			});
-
-			test('SCSS: 疑似クラス（:hover）内で禁止プロパティが使用されている場合はエラーが出る', async () => {
-				const {
-					// @ts-ignore
-					results: [{ warnings, parseErrors }],
-				} = await lint({
-					codeFilename: '_c-component.scss',
+					codeFilename: 'c-component.css',
 					code: `.c-component {
 						color: red;
 						&:hover {
@@ -747,6 +727,152 @@ describe('component-root-disallowed-properties', () => {
 				expect(parseErrors).toHaveLength(0);
 				expect(warnings).toHaveLength(0);
 			});
+		});
+	});
+
+	describe('セレクタ一覧', () => {
+		test.each(['.button, .card', '.card, .button'])(
+			'`%s` はルートを含むので、禁止プロパティを一度だけ指摘する',
+			async (selector) => {
+				const {
+					// @ts-ignore
+					results: [{ warnings }],
+				} = await lint({
+					codeFilename: 'button.css',
+					code: `${selector} { width: 100px; }`,
+					config: config({}),
+				});
+
+				expect(warnings).toHaveLength(1);
+			},
+		);
+	});
+
+	describe('at-rule の中', () => {
+		test.each([
+			'@media (width >= 768px) { .button { width: 100px; } }',
+			'@supports (display: grid) { .button { width: 100px; } }',
+			'@container (width >= 400px) { .button { width: 100px; } }',
+			'@layer components { .button { width: 100px; } }',
+			'@starting-style { .button { width: 100px; } }',
+			'.button { @media (width >= 768px) { width: 100px; } }',
+			'.button { @media (width >= 768px) { &:hover { width: 100px; } } }',
+			'.button { &:hover { @media (width >= 768px) { width: 100px; } } }',
+		])('ルートへの指定は指摘する: %s', async (code) => {
+			const {
+				// @ts-ignore
+				results: [{ warnings }],
+			} = await lint({
+				codeFilename: 'button.css',
+				code,
+				config: config({}),
+			});
+
+			expect(warnings).toHaveLength(1);
+		});
+
+		test.each([
+			'@media (width >= 768px) { .button__text { width: 100px; } }',
+			'.button { @media (width >= 768px) { &::before { width: 100px; } } }',
+			'@scope (.card) { .button { width: 100px; } }',
+		])('ルートへの指定でなければ指摘しない: %s', async (code) => {
+			const {
+				// @ts-ignore
+				results: [{ warnings }],
+			} = await lint({
+				codeFilename: 'button.css',
+				code,
+				config: config({}),
+			});
+
+			expect(warnings).toHaveLength(0);
+		});
+	});
+
+	describe('セレクタの指定先', () => {
+		test.each([
+			'.button .button__title { width: 100px; }',
+			'.button > .button__title { width: 100px; }',
+			'.button:has(.button__icon) .button__title { width: 100px; }',
+			'.button::before { position: absolute; }',
+			'.button:before { position: absolute; }',
+			'.button__icon, .button::before { width: 1em; }',
+			'.button { & .button__title:hover { width: 100px; } }',
+			'.button { .button__title:hover { width: 100px; } }',
+			'.button { &:hover .button__title { width: 100px; } }',
+			'.button { &:before { width: 100px; } }',
+			'.button__wrapper { & .button__text { width: 100px; } }',
+			'.button__text { &.is-active { width: 100px; } }',
+			'.button { &__text { width: 100px; } }',
+			'.button { &-title { width: 100px; } }',
+			':where(.button) .button__title { width: 100px; }',
+			':is(.button__text, .button__icon) { width: 100px; }',
+			'.button { :where(& .button__title) { width: 100px; } }',
+			'.button { :where(&:hover)::before { width: 100px; } }',
+			'.button { :not(&) { width: 100px; } }',
+		])('子要素や疑似要素への指定は指摘しない: %s', async (code) => {
+			const {
+				// @ts-ignore
+				results: [{ warnings }],
+			} = await lint({
+				codeFilename: 'button.css',
+				code,
+				config: config({}),
+			});
+
+			expect(warnings).toHaveLength(0);
+		});
+
+		test.each([
+			'.l-main .button { width: 100px; }',
+			'.button:hover { width: 100px; }',
+			'.button { .l-main &:hover { width: 100px; } }',
+			'.button { &:has(.button__icon) { width: 100px; } }',
+			'.button { &:hover, &::before { width: 100px; } }',
+			'.button { &.is-active { width: 100px; } }',
+			'.button { &[aria-expanded="true"] { width: 100px; } }',
+			'.button { & { width: 100px; } }',
+			'.button__wrapper { & .button { width: 100px; } }',
+			'.button__wrapper { @media print { .button { width: 100px; } } }',
+			'.button { div& { width: 100px; } }',
+			':where(.button) { width: 100px; }',
+			'.button { :where(&:hover) { width: 100px; } }',
+			'.button { :is(&.is-active, &[open]) { width: 100px; } }',
+			'.button__wrapper { :IS(.l-main .button, .card) { width: 100px; } }',
+		])('ルートへの指定は指摘する: %s', async (code) => {
+			const {
+				// @ts-ignore
+				results: [{ warnings }],
+			} = await lint({
+				codeFilename: 'button.css',
+				code,
+				config: config({}),
+			});
+
+			expect(warnings).toHaveLength(1);
+		});
+	});
+
+	describe('解析できないセレクタ', () => {
+		test.each([
+			{ code: '// header\n.button { width: 100px; }', expected: 0 },
+			{ code: '.button {\n\t// note\n\t.button__text { width: 100px; }\n}', expected: 0 },
+			{
+				code: '.button {\n\twidth: 100px;\n\t// note\n\t&:hover { color: red; }\n}',
+				expected: 1,
+			},
+		])('例外を投げず、解析エラーとして報告する: %j', async ({ code, expected }) => {
+			const {
+				// @ts-ignore
+				results: [{ parseErrors, warnings }],
+			} = await lint({
+				codeFilename: 'button.css',
+				code,
+				config: config({}),
+			});
+
+			expect(parseErrors).toHaveLength(1);
+			expect(warnings).toHaveLength(expected);
 		});
 	});
 });

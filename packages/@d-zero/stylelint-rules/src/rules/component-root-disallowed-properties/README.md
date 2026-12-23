@@ -6,10 +6,13 @@
 
 **コンポーネントルートで禁止されているプロパティの使用をチェックします**
 
-- ファイル名と完全一致するクラス名を持つルール（コンポーネントルート）のみをチェック対象とします
+- コンポーネントルートを指定するルールのみをチェック対象とします。セレクタの指定先（最後の結合子より後ろ）が、ファイル名と完全一致するクラス名を持つか、コンポーネントルートを指す`&`の場合です。`.l-main .button`はチェックし、`.button .button__text`はチェックしません
 - コンポーネントの子要素（`__element`など）や、その他のルールではチェックしません
-- 疑似クラス（`:hover`など）を含むルール内の禁止プロパティもチェック対象とします
-- 疑似要素（`::before`など）を含むルール内の禁止プロパティはチェック対象外です
+- 状態を付けた指定（`:hover`、`.is-active`、属性セレクタ）も、入れ子で書いた指定（`&.is-active`、`.button__wrapper { & .button {} }`）もチェックします
+- 指定先が疑似要素（`::before`、`:before`など）のセレクタはチェック対象外です
+- セレクタ一覧は、どれか1つがコンポーネントルートを指せばチェックします
+- `:is()`と`:where()`は、引数のどれかがコンポーネントルートを指せばチェックします
+- `@media`・`@supports`・`@container`・`@layer`・`@starting-style`の中と、コンポーネントルートに入れ子で書いたこれらの中もチェックします。`@scope`と`@keyframes`の中はチェックしません
 
 ## 禁止プロパティ
 
@@ -36,7 +39,7 @@
 
 ### 配置関連
 
-- `position: absolute`
+- `position: absolute`, `position: fixed`, `position: sticky`
 - `justify-self`, `align-self`, `place-self`
 
 ### Flex関連
@@ -90,26 +93,20 @@
 }
 ```
 
-```scss
-/* _c-component.scss */
-
-/* ❌ NG: コンポーネントルートで width は禁止 */
-.c-component {
-	width: 100px;
-}
-
-/* ✅ OK: ネストされた子要素では禁止プロパティを使用可能 */
-.c-component {
-	&__element {
-		width: 100px;
-		margin: 10px;
-	}
-}
+```css
+/* c-component.css */
 
 /* ❌ NG: 疑似クラス内で禁止プロパティは禁止 */
 .c-component {
 	&:hover {
 		position: absolute;
+		width: 100px;
+	}
+}
+
+/* ❌ NG: 入れ子で状態を指定しても禁止 */
+.c-component {
+	&.is-active {
 		width: 100px;
 	}
 }

@@ -1,11 +1,17 @@
-import type { Rule } from 'postcss';
-import type { Selector } from 'postcss-selector-parser';
+import type { Container, Rule } from 'postcss';
+import type { Node, Selector } from 'postcss-selector-parser';
+import type { PostcssResult } from 'stylelint';
 
 import path from 'node:path';
 
 import selectorParser from 'postcss-selector-parser';
 import stylelint from 'stylelint';
 
+import {
+	isAnyOfPseudoClass,
+	isGroupingAtRule,
+	parseSelectors,
+} from '../../utils/component-selectors.js';
 import { createRule } from '../../utils/create-rule.js';
 
 // 禁止プロパティのリスト
@@ -82,70 +88,50 @@ function isDisallowedPropertyValue(prop: string, value: string): boolean {
 }
 
 /**
- * ルールがコンポーネントルートかどうかを判定
+ * セレクタの指定先（最後の結合子より後ろ）が `matches` のノードを持ち、疑似要素でないかを判定。
+ * `:is()` と `:where()` は、引数のどれかの指定先が当てはまればよい
+ * @param selector
+ * @param matches
+ */
+function isSubject(selector: Selector, matches: (node: Node) => boolean): boolean {
+	const lastCombinator = selector.nodes
+		.map((node) => node.type)
+		.lastIndexOf('combinator');
+	const subject = selector.nodes.slice(lastCombinator + 1);
+	return (
+		subject.some(
+			(node) =>
+				matches(node) ||
+				(isAnyOfPseudoClass(node) &&
+					node.nodes.some((argument) => isSubject(argument, matches))),
+		) && !subject.some((node) => selectorParser.isPseudoElement(node))
+	);
+}
+
+/**
+ * ルールがコンポーネントルートを指定しているかを判定
  * @param rule
  * @param basename
+ * @param isParentRoot - 親のルールがコンポーネントルートを指定しているか（`&` の指す先）
+ * @param result - 解析できないセレクタの報告先
  */
-function isComponentRoot(rule: Rule, basename: string): boolean {
-	const ruleSelectors: Selector[] = [];
-	selectorParser((parsedRoot) => {
-		for (const node of parsedRoot.nodes) {
-			ruleSelectors.push(node);
-		}
-	}).processSync(rule.selector);
-
-	const [ruleFirstSelector] = ruleSelectors;
-	if (!ruleFirstSelector) {
-		return false;
-	}
-
-	for (const node of ruleFirstSelector.nodes) {
-		if (node.type === 'class') {
-			const className = node.value;
-
-			// ファイル名と完全一致するクラス名のみがコンポーネントルート
-			// CSSファイルの場合は __ で始まるクラスは子要素なので除外
-			if (className === basename) {
-				return true;
-			}
-		}
-	}
-
-	return false;
-}
-
-/**
- * ルールのセレクタに疑似クラスが含まれているか判定
- * @param rule
- */
-function hasPseudoClass(rule: Rule): boolean {
-	let hasPseudo = false;
-	selectorParser((parsedRoot) => {
-		parsedRoot.walkPseudos((pseudo) => {
-			// 疑似クラスは : で始まる（疑似要素は :: で始まる）
-			if (pseudo.value.startsWith(':')) {
-				hasPseudo = true;
-			}
-		});
-	}).processSync(rule.selector);
-	return hasPseudo;
-}
-
-/**
- * ルールのセレクタに疑似要素が含まれているか判定
- * @param rule
- */
-function hasPseudoElement(rule: Rule): boolean {
-	let hasPseudo = false;
-	selectorParser((parsedRoot) => {
-		parsedRoot.walkPseudos((pseudo) => {
-			// 疑似要素は :: で始まる
-			if (pseudo.value.startsWith('::')) {
-				hasPseudo = true;
-			}
-		});
-	}).processSync(rule.selector);
-	return hasPseudo;
+function isComponentRoot(
+	rule: Rule,
+	basename: string,
+	isParentRoot: boolean,
+	result: PostcssResult,
+): boolean {
+	// セレクタ一覧のどれかの指定先がルートなら、ルートを指定している
+	// __ を含むクラスは子要素なので、ファイル名との完全一致だけを見る
+	return (parseSelectors(rule, result) ?? []).some((selector) =>
+		isSubject(
+			selector,
+			(node) =>
+				(node.type === 'class' && node.value === basename) ||
+				// `&__text` や `&-title` は別のクラス名を組み立てる書き方で、`&` の指す要素ではない
+				(isParentRoot && node.type === 'nesting' && node.next()?.type !== 'tag'),
+		),
+	);
 }
 
 type Options = Record<string, never>;
@@ -162,22 +148,21 @@ export default createRule<Options>({
 				return;
 			}
 
-			const ext = path.extname(fileName);
-			const originalBasename = path.basename(fileName, ext);
-
-			const basename = ['.scss', '.sass'].includes(ext)
-				? originalBasename.replace(/^_/, '')
-				: originalBasename;
-
-			const rules = root.nodes.filter((node): node is Rule => node.type === 'rule');
+			const basename = path.basename(fileName, path.extname(fileName));
 
 			/**
-			 * ルール内の宣言をチェックする関数
-			 * @param rule
+			 * コンポーネントルートを指定する宣言をチェックする関数
+			 * @param container
+			 * @param isRoot - 直下の宣言と `&` がコンポーネントルートを指定するか
 			 */
-			const checkDeclarations = (rule: Rule) => {
-				for (const node of rule.nodes) {
-					if (node.type === 'decl') {
+			const checkDeclarations = (container: Container, isRoot: boolean) => {
+				for (const node of container.nodes ?? []) {
+					// ルートでないルールの中にも `.wrapper { & .button {} }` のようにルートを指定できる
+					if (node.type === 'rule') {
+						checkDeclarations(node, isComponentRoot(node, basename, isRoot, result));
+					} else if (isGroupingAtRule(node)) {
+						checkDeclarations(node, isRoot);
+					} else if (isRoot && node.type === 'decl') {
 						const prop = node.prop;
 						const value = node.value;
 
@@ -202,30 +187,11 @@ export default createRule<Options>({
 								node,
 							});
 						}
-					} else if (node.type === 'rule') {
-						// ネストされたルールをチェック
-						// 疑似要素を含むルールはチェック対象から除外
-						if (hasPseudoElement(node)) {
-							continue;
-						}
-						// 疑似クラスを含むルールはチェック対象
-						if (hasPseudoClass(node)) {
-							checkDeclarations(node);
-						}
 					}
 				}
 			};
 
-			// 各ルールをチェック
-			for (const rule of rules) {
-				// コンポーネントルートかどうかを判定
-				if (!isComponentRoot(rule, basename)) {
-					continue;
-				}
-
-				// コンポーネントルート内の直接の子ノード（宣言）と疑似クラスを含むネストされたルールをチェック
-				checkDeclarations(rule);
-			}
+			checkDeclarations(root, false);
 		};
 	},
 });
