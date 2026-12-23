@@ -3005,82 +3005,82 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@secretlint/config-creator@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/config-creator@npm:14.1.0"
+"@secretlint/config-creator@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/config-creator@npm:15.1.0"
   dependencies:
-    "@secretlint/core": "npm:14.1.0"
-    "@secretlint/types": "npm:14.1.0"
-  checksum: 10c0/9f39edb401198818ef26c915e24fbacafef0ea1a6bf3ad74528660a72a3a6161fa2c75ab2524c16df2663dc1ba3319025305fd31216a0e13fd0094bfdb04489f
+    "@secretlint/core": "npm:15.1.0"
+    "@secretlint/types": "npm:15.1.0"
+  checksum: 10c0/1f74e3eb7d77bc3a4ab5bc833fc2423ea402d5d20f056bef3c40637d7bffa1a59f905a996d1fd14e7b9093ace0ff7aca0a59e30b46d1565f100ceb237a6f17c5
   languageName: node
   linkType: hard
 
-"@secretlint/config-loader@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/config-loader@npm:14.1.0"
+"@secretlint/config-loader@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/config-loader@npm:15.1.0"
   dependencies:
-    "@secretlint/core": "npm:14.1.0"
-    "@secretlint/profiler": "npm:14.1.0"
-    "@secretlint/resolver": "npm:14.1.0"
-    "@secretlint/types": "npm:14.1.0"
+    "@secretlint/core": "npm:15.1.0"
+    "@secretlint/profiler": "npm:15.1.0"
+    "@secretlint/resolver": "npm:15.1.0"
+    "@secretlint/types": "npm:15.1.0"
     debug: "npm:^4.4.3"
-    rc-config-loader: "npm:^4.2.0"
-  checksum: 10c0/9d6d2f4d4665650a0e45a7033a7f0eefb62c9975dcc44e1e0f8c924117aa26fe374a9508e8178b54f090e81e399a23f771542e069600d6128a4b46f924d5a1d0
+    rc-config-loader: "npm:^5.0.1"
+  checksum: 10c0/fd73428616ad5884d871b8e4ccb657292c46d667b91f90511758c4520674fdbcc9542f3b3d3556e0910828bf238f49ff8ae76033af3cc40cc680d3ef27ff07ab
   languageName: node
   linkType: hard
 
-"@secretlint/core@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/core@npm:14.1.0"
+"@secretlint/core@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/core@npm:15.1.0"
   dependencies:
-    "@secretlint/profiler": "npm:14.1.0"
-    "@secretlint/types": "npm:14.1.0"
+    "@secretlint/profiler": "npm:15.1.0"
+    "@secretlint/types": "npm:15.1.0"
     "@textlint/regexp-string-matcher": "npm:^2.0.3"
     debug: "npm:^4.4.3"
     picomatch: "npm:^4.0.7"
     structured-source: "npm:^4.0.0"
-  checksum: 10c0/ec5e3f0a7363e723d565ef7a029a065a80868a15fcffee59e25d726fd81c3ac14e5b22d63dc644e5eae8328591a6609bc2f6ae88d6f55deca66fcffa60d97f6b
+  checksum: 10c0/90527350d2d7db13f2def5e80ec204d0307c7b860d9d42d3237850b5b5ab963f5b534cff3864aa7fc1e71cd8c4edc66d8ed2513bbb2e14efa52e87f73f214e45
   languageName: node
   linkType: hard
 
-"@secretlint/formatter@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/formatter@npm:14.1.0"
+"@secretlint/formatter@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/formatter@npm:15.1.0"
   dependencies:
-    "@secretlint/resolver": "npm:14.1.0"
-    "@secretlint/types": "npm:14.1.0"
+    "@secretlint/resolver": "npm:15.1.0"
+    "@secretlint/types": "npm:15.1.0"
     debug: "npm:^4.4.3"
     js-yaml: "npm:^5.5.0"
-  checksum: 10c0/59f1e78772205f14b61029d03e6ff12063fb42789201537f3fbdc0765e0a4c8c85e444840d9840689aba4e5e5f1ea4bed17c2f3ae6831f12fbcba3947a117eee
+  checksum: 10c0/df049759b34e995e880ab2324233a9d3c3bee773b86983c588757c94764be985876a32bc3f56cba33a0b2f9ac2de5b95f45f969b3cbcc4e874a0a9a4563f9c70
   languageName: node
   linkType: hard
 
-"@secretlint/node@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/node@npm:14.1.0"
+"@secretlint/node@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/node@npm:15.1.0"
   dependencies:
-    "@secretlint/config-loader": "npm:14.1.0"
-    "@secretlint/core": "npm:14.1.0"
-    "@secretlint/formatter": "npm:14.1.0"
-    "@secretlint/profiler": "npm:14.1.0"
-    "@secretlint/source-creator": "npm:14.1.0"
-    "@secretlint/types": "npm:14.1.0"
+    "@secretlint/config-loader": "npm:15.1.0"
+    "@secretlint/core": "npm:15.1.0"
+    "@secretlint/formatter": "npm:15.1.0"
+    "@secretlint/profiler": "npm:15.1.0"
+    "@secretlint/source-creator": "npm:15.1.0"
+    "@secretlint/types": "npm:15.1.0"
     debug: "npm:^4.4.3"
-  checksum: 10c0/67daae99d48d550a100c86c92bc42d03a8b33d903ca2da205afaea326e841a0a8dece66499b6a419633a9a5f4a83a0ebfc22d7aea245572c09e22f0d2d2c5c8e
+  checksum: 10c0/e9ad6953bfe2945031406601a0903dd564a9c6cec8d0ba3304ce9872aad7003b975a49848b7b2fca60221105b2a1c3f11582a77c5cdd68b6461eb40254cb3a4c
   languageName: node
   linkType: hard
 
-"@secretlint/profiler@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/profiler@npm:14.1.0"
-  checksum: 10c0/cc147e9ac4a6ff9d58f8dc2b04f4059ac7dbce117d350daf5aedfda91115286412b2bd4041a28f2f302f819a4f11367607a316296b9328cd7f9d693b14718e59
+"@secretlint/profiler@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/profiler@npm:15.1.0"
+  checksum: 10c0/3796b7cd250f0775a2a362a9df6f2a5b044f8fb6e0eff224e00e7debd1ada82bebc7f4d3a5211a4cbdf6d9a85748785ef365c25cb768d973b4e531f36d8edfcc
   languageName: node
   linkType: hard
 
-"@secretlint/resolver@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/resolver@npm:14.1.0"
-  checksum: 10c0/1097c67997aa9fac27e2584b12d498fb9cb79723e3d1e3a716dc136c7a0343732369c33c738e196693cf853a4d580171a575815fc0ae2bc57697e9f28d3b5ab8
+"@secretlint/resolver@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/resolver@npm:15.1.0"
+  checksum: 10c0/67b4a92b727a8133aa2eea912a8c12289a1db2a7885056961a4385a3d91ec6d67f99af3cb2a1a383dd27081112e13e1990a7211aa3e29e9ed47cd9c52ff10261
   languageName: node
   linkType: hard
 
@@ -3091,29 +3091,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@secretlint/source-creator@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/source-creator@npm:14.1.0"
+"@secretlint/source-creator@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/source-creator@npm:15.1.0"
   dependencies:
-    "@secretlint/types": "npm:14.1.0"
+    "@secretlint/types": "npm:15.1.0"
     istextorbinary: "npm:^9.5.0"
-  checksum: 10c0/77f5bf3611dc3a065eef8613e9612ccdf9d29505089d83ca16ea0318204545e13068240018253fd890dceb017a180ac499c9bf967342f5da7ca813f9ecd69ae0
+  checksum: 10c0/9473e001a08ac38fa8fe5433b235bdbf650a0e5b0634ddcd149c074fa2c8fda40e8666fb2d2e33415b2fbb35419b5796440332fe8207ca1c2ad67e99eeb121c1
   languageName: node
   linkType: hard
 
-"@secretlint/types@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/types@npm:14.1.0"
-  checksum: 10c0/ab63ef9a17ba46dd7dfbfcb27ef77378e0032543232501ea4e741b899ed5f626cd721c33b0248340a494569d1ce591b66a4942154cd6ec6ecf92fb251bc75716
+"@secretlint/types@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/types@npm:15.1.0"
+  checksum: 10c0/d4bb841b8f8682f82be2ffbba8c674837c1138d1379a93f176a56e59322b0b2e55c8551f480ef65ca31972e7859dac615ae289edb6b154f4114bcc7fe4fc6755
   languageName: node
   linkType: hard
 
-"@secretlint/walker@npm:14.1.0":
-  version: 14.1.0
-  resolution: "@secretlint/walker@npm:14.1.0"
-  dependencies:
-    picomatch: "npm:^4.0.7"
-  checksum: 10c0/449988afacf377fc28db057fee4667285a5f7045a9ad66f8f9597a7753733c4b67c3de9d82f9923fe5bf1a8825f2d82660a4da4a087259cf766d79d354e797d6
+"@secretlint/walker@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@secretlint/walker@npm:15.1.0"
+  checksum: 10c0/226187733b767f5cfcfe2e0a08bf5169d709237c49f9df2e94be28ed2b334d47a9c0ba82dfa3ba0fa761cb7c2180b15fa60419bbb590f1e19bdd12a82f0a5439
   languageName: node
   linkType: hard
 
@@ -7662,7 +7660,7 @@ __metadata:
     oxlint: "npm:1.98.0"
     prettier: "npm:3.10.3"
     prettier-plugin-astro: "npm:1.1.2"
-    secretlint: "npm:14.1.0"
+    secretlint: "npm:15.1.0"
     typescript: "npm:6.0.3"
     vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
@@ -9359,6 +9357,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"rc-config-loader@npm:^5.0.1":
+  version: 5.0.1
+  resolution: "rc-config-loader@npm:5.0.1"
+  dependencies:
+    debug: "npm:^4.4.3"
+    js-yaml: "npm:^5.5.0"
+    json5: "npm:^2.2.3"
+  checksum: 10c0/12c4943415ea55d82ddb5c309d10a76f79a2ab3bdce9056b2b112d136170f18b98243e58a9f755d1cd1dd565fbf57bd836afa656bbc7559cdc67bb7508c1ccc6
+  languageName: node
+  linkType: hard
+
 "read-cmd-shim@npm:^7.0.0":
   version: 7.0.1
   resolution: "read-cmd-shim@npm:7.0.1"
@@ -9747,20 +9756,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"secretlint@npm:14.1.0":
-  version: 14.1.0
-  resolution: "secretlint@npm:14.1.0"
+"secretlint@npm:15.1.0":
+  version: 15.1.0
+  resolution: "secretlint@npm:15.1.0"
   dependencies:
-    "@secretlint/config-creator": "npm:14.1.0"
-    "@secretlint/formatter": "npm:14.1.0"
-    "@secretlint/node": "npm:14.1.0"
-    "@secretlint/profiler": "npm:14.1.0"
-    "@secretlint/resolver": "npm:14.1.0"
-    "@secretlint/walker": "npm:14.1.0"
+    "@secretlint/config-creator": "npm:15.1.0"
+    "@secretlint/formatter": "npm:15.1.0"
+    "@secretlint/node": "npm:15.1.0"
+    "@secretlint/profiler": "npm:15.1.0"
+    "@secretlint/resolver": "npm:15.1.0"
+    "@secretlint/walker": "npm:15.1.0"
     debug: "npm:^4.4.3"
   bin:
     secretlint: bin/secretlint.js
-  checksum: 10c0/a2b5052296f147f67d7a9dc90938adba1e789430bb7f64e6c22f8118b8c477d808846d21d93cb5c2615faa104248f174e10e932357da3379f2cd647c109c622c
+  checksum: 10c0/401e94d0adb59124ca845bc0c5c550b09c3a7e9bffeaf071e38af35ef12e91441f38b6c1e255132e97c9e8b84de9cf36b46c75f3595da66b88881ccc1a9fea5f
   languageName: node
   linkType: hard
 
