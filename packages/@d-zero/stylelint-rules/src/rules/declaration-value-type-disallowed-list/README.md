@@ -1,12 +1,12 @@
 # @d-zero/declaration-value-type-disallowed-list
 
-Specify a list of allowed values according to type within declarations.
+Specify a list of disallowed values according to type within declarations.
 
 <!-- prettier-ignore -->
 ```css
 a { flex: 0 1 100px; }
 /**           ↑
- * These value and "<length>" as its type */
+ * This value has "<length-percentage>" as its type */
 ```
 
 The **type** is derived by [CSSTree](https://csstree.github.io/docs/syntax/#report&title=Types&q=ZGljdC5bdHlwZT0iVHlwZSJd) and is limited to those registered with it.
@@ -15,14 +15,16 @@ The **type** is derived by [CSSTree](https://csstree.github.io/docs/syntax/#repo
 
 `object`: `{ "type-name": ["array", "of", "value", "pattern"] | { "patterns": ["array", "of", "value", "pattern"], "ignoreProperties": ["array", "of", "property"] } }`
 
+To match with a regular expression, enclose a type name, a pattern, or a property in slashes. Otherwise, it must match exactly.
+
 Given:
 
 ```json
 {
 	"length": ["/[0-9]+px/"],
-	"/^length|parcentage$/": ["100vw"],
+	"/^length|percentage$/": ["100vw"],
 	"number": {
-		"patterns": ["[0-9]+", "0"],
+		"patterns": ["/[0-9]+/"],
 		"ignoreProperties": ["line-height"]
 	}
 }
