@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { describe, test, expect } from 'vitest';
 
-import lintStagedConfigGenerator from './index.js';
+import lintStagedConfigGenerator, { defaultMapping } from './index.js';
 
 /**
  *
@@ -29,6 +29,17 @@ describe('lintStagedConfigGenerator', () => {
 			'oxfmt --write "./README.md"',
 			'textlint "./README.md"',
 			'cspell --no-must-find-files --show-suggestions "./README.md"',
+		]);
+	});
+
+	test.each([
+		['a"b.md', `"./a"'"'"b.md"`],
+		[`it's "new".md`, `"./it's "'"'"new"'"'".md"`],
+	])('passes a file name with a double quote as one argument: %s', (name, argument) => {
+		const config = lintStagedConfigGenerator(undefined, { md: ['cspell'] });
+		const commands = toRelativePath(...config([resolve(name)]));
+		expect(commands).toStrictEqual([
+			`cspell --no-must-find-files --show-suggestions ${argument}`,
 		]);
 	});
 
@@ -81,6 +92,29 @@ describe('lintStagedConfigGenerator', () => {
 			'oxfmt --write "./src/style.css"',
 			'cspell --no-must-find-files --show-suggestions "./src/style.css"',
 		]);
+	});
+
+	test('defaultMapping can be spread to add an extension', () => {
+		const config = lintStagedConfigGenerator(undefined, {
+			...defaultMapping,
+			php: ['prettier'],
+		});
+		const commands = toRelativePath(
+			...config([resolve('index.php'), resolve('style.css')]),
+		);
+
+		expect(commands).toStrictEqual([
+			'stylelint --fix "./style.css"',
+			'oxfmt --write "./style.css"',
+			'cspell --no-must-find-files --show-suggestions "./style.css"',
+			'prettier --write "./index.php"',
+		]);
+	});
+
+	test('scss is not mapped to any command', () => {
+		const config = lintStagedConfigGenerator();
+		const commands = config([resolve('src', 'style.scss')]);
+		expect(commands).toStrictEqual([]);
 	});
 
 	test('html extension mapping uses markuplint and oxfmt', () => {

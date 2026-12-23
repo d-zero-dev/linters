@@ -12,7 +12,6 @@ export type TargetFileExtension =
 	| 'mjs'
 	| 'mts'
 	| 'pug'
-	| 'scss'
 	| 'svelte'
 	| 'ts'
 	| 'tsx'
@@ -20,6 +19,16 @@ export type TargetFileExtension =
 	| 'yaml'
 	| 'yml';
 
+/**
+ * The name of a tool that can be run on staged files. Each name stands for a fixed command line,
+ * such as `stylelint` for `stylelint --fix`
+ * @example
+ * ```ts
+ * import type { CommandType } from '@d-zero/lint-staged-config';
+ *
+ * const commands: CommandType[] = ['prettier', 'cspell'];
+ * ```
+ */
 export type CommandType =
 	| 'cspell'
 	| 'eslint'
@@ -31,8 +40,24 @@ export type CommandType =
 	| 'stylelint'
 	| 'textlint';
 
+/**
+ * Maps a file extension, without the dot, to the tools to run on files that have it. Pass one to
+ * the generator to replace the default mapping
+ * @example
+ * ```ts
+ * import type { CommandMappings } from '@d-zero/lint-staged-config';
+ * import generate, { defaultMapping } from '@d-zero/lint-staged-config';
+ *
+ * const mapping: CommandMappings = { ...defaultMapping, txt: ['textlint', 'cspell'] };
+ *
+ * export default generate(undefined, mapping);
+ * ```
+ */
+// The generator matches whatever keys it is given, so the listed extensions only drive
+// completion and others can be added
 export type CommandMappings = Readonly<
-	Partial<Record<TargetFileExtension, CommandType[]>>
+	Partial<Record<TargetFileExtension, CommandType[]>> &
+		Record<string, CommandType[] | undefined>
 >;
 
 /**

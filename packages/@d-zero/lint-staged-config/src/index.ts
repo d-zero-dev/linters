@@ -5,6 +5,9 @@ import path from 'node:path';
 import { commands } from './commands.js';
 import { defaultMapping } from './default-mapping.js';
 
+export { defaultMapping } from './default-mapping.js';
+export type { CommandMappings, CommandType } from './types.js';
+
 export interface DirectoryOptions {
 	/**
 	 * ファイルを検索するディレクトリ
@@ -20,10 +23,29 @@ export interface DirectoryOptions {
 export type IgnoreMap = Partial<Record<CommandType, string | string[]>>;
 
 /**
- *
+ * Wraps a file name so that lint-staged passes it to the command as one argument
+ * @param file
+ */
+function quote(file: string): string {
+	// lint-staged はコマンドを string-argv で分解する。エスケープは無いが、空白を挟まずに並ぶ引用区間は
+	// 1つの引数につながるので、`"` だけを `'…'` に入れて差し込む
+	return `"${file.replaceAll('"', `"'"'"`)}"`;
+}
+
+/**
+ * Creates a lint-staged command mapper that runs, for each staged file, the linters and
+ * formatters mapped to its extension
  * @param dirOptions - The directory to search, or an options object
  * @param mapping - The extension-to-command mapping to use instead of the default
  * @returns A lint-staged command mapper
+ * @example
+ * ```js
+ * // lint-staged.config.mjs
+ * import lintStagedConfigGenerator from '@d-zero/lint-staged-config';
+ *
+ * // `src` の下のファイルだけを対象にする
+ * export default lintStagedConfigGenerator('src');
+ * ```
  */
 export default function lintStagedConfigGenerator(
 	dirOptions?: string | DirectoryOptions,
@@ -49,7 +71,7 @@ export default function lintStagedConfigGenerator(
 		mapping = mapping ?? defaultMapping;
 
 		for (const [ext, commandTypes] of Object.entries(mapping)) {
-			for (const commandType of commandTypes) {
+			for (const commandType of commandTypes ?? []) {
 				const shell = commands[commandType];
 
 				if (!shell) {
@@ -91,7 +113,7 @@ export default function lintStagedConfigGenerator(
 					continue;
 				}
 
-				commandList.push(shell + ' ' + targetFiles.map((f) => `"${f}"`).join(' '));
+				commandList.push(shell + ' ' + targetFiles.map((f) => quote(f)).join(' '));
 			}
 		}
 
