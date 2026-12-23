@@ -1,28 +1,28 @@
-# ディーゼロ 開発環境 リンター&amp;フォーマッター
+# ディーゼロ開発環境のリンター・フォーマッター
 
 ## パッケージ
 
-### Linter & Formatter 設定
+### リンターとフォーマッターの設定
 
-| パッケージ名                                                           | 内容                                                          |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`@d-zero/cspell-config`](./packages/%40d-zero/cspell-config/)         | [_CSpell_](https://cspell.org/)の設定ファイル                 |
-| [`@d-zero/eslint-config`](./packages/%40d-zero/eslint-config/)         | [_ESLint_](https://eslint.org/)の設定ファイル                 |
-| [`@d-zero/markuplint-config`](./packages/%40d-zero/markuplint-config/) | [_Markuplint_](https://markuplint.dev/)の設定ファイル         |
-| [`@d-zero/prettier-config`](./packages/%40d-zero/prettier-config/)     | [_Prettier_](https://prettier.io/)の設定ファイル              |
-| [`@d-zero/pug-lint-config`](./packages/%40d-zero/pug-lint-config/)     | [_pug-lint_](https://github.com/pugjs/pug-lint)の設定ファイル |
-| [`@d-zero/stylelint-config`](./packages/%40d-zero/stylelint-config/)   | [_Stylelint_](https://stylelint.io/)の設定ファイル            |
-| [`@d-zero/textlint-config`](./packages/%40d-zero/textlint-config/)     | [_textlint_](https://textlint.github.io/)の設定ファイル       |
+| パッケージ名                                                           | 内容                                                        |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`@d-zero/cspell-config`](./packages/%40d-zero/cspell-config/)         | [CSpell](https://cspell.org/)の設定ファイル                 |
+| [`@d-zero/eslint-config`](./packages/%40d-zero/eslint-config/)         | [ESLint](https://eslint.org/)の設定ファイル                 |
+| [`@d-zero/markuplint-config`](./packages/%40d-zero/markuplint-config/) | [Markuplint](https://markuplint.dev/)の設定ファイル         |
+| [`@d-zero/prettier-config`](./packages/%40d-zero/prettier-config/)     | [Prettier](https://prettier.io/)の設定ファイル              |
+| [`@d-zero/pug-lint-config`](./packages/%40d-zero/pug-lint-config/)     | [pug-lint](https://github.com/pugjs/pug-lint)の設定ファイル |
+| [`@d-zero/stylelint-config`](./packages/%40d-zero/stylelint-config/)   | [Stylelint](https://stylelint.io/)の設定ファイル            |
+| [`@d-zero/textlint-config`](./packages/%40d-zero/textlint-config/)     | [textlint](https://textlint.github.io/)の設定ファイル       |
 
-### ツール & ユーティリティ
+### ツールとユーティリティ
 
-| パッケージ名                                                             | 内容                                                                             |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| [`@d-zero/lint-staged-config`](./packages/%40d-zero/lint-staged-config/) | [_lint-staged_](https://github.com/okonet/lint-staged)の設定ファイル             |
-| [`@d-zero/commitlint-config`](./packages/%40d-zero/commitlint-config/)   | [_commitlint_](https://commitlint.js.org/)の設定ファイル                         |
-| [`@d-zero/cz-config`](./packages/%40d-zero/cz-config/)                   | [_cz-customizable_](https://github.com/leoforfree/cz-customizable)の設定ファイル |
+| パッケージ名                                                             | 内容                                                                           |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [`@d-zero/lint-staged-config`](./packages/%40d-zero/lint-staged-config/) | [lint-staged](https://github.com/okonet/lint-staged)の設定ファイル             |
+| [`@d-zero/commitlint-config`](./packages/%40d-zero/commitlint-config/)   | [commitlint](https://commitlint.js.org/)の設定ファイル                         |
+| [`@d-zero/cz-config`](./packages/%40d-zero/cz-config/)                   | [cz-customizable](https://github.com/leoforfree/cz-customizable)の設定ファイル |
 
-### カスタムルール & プラグイン
+### カスタムルールとプラグイン
 
 | パッケージ名                                                               | 内容                                                                                                                                                                                                            |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,21 +34,20 @@
 
 ## メンテナンス環境
 
-- [Volta](https://volta.sh/)によって管理しています。
-  - [Node.js](https://nodejs.org/)のバージョンは[`package.json`](./package.json)に記載しています。
-  - [npm](https://docs.npmjs.com/)のバージョンは[`package.json`](./package.json)に記載しています。
-  - このバージョンは[Renovate](https://www.mend.io/renovate/)によってアップデートされます。
-- [Commitizen](https://github.com/commitizen/cz-cli)を利用してコミットメッセージを作ります。メッセージは[_commitlint_](https://commitlint.js.org/)によってチェックされます。
+- [Node.js](https://nodejs.org/)と[Yarn](https://yarnpkg.com/)のバージョンは、[Volta](https://volta.sh/)で管理しています。
+  - どちらのバージョンも[`package.json`](./package.json)に記載しています。
+  - これらのバージョンは[Renovate](https://www.mend.io/renovate/)によってアップデートされます。
+- [Commitizen](https://github.com/commitizen/cz-cli)を利用してコミットメッセージを作ります。メッセージは[commitlint](https://commitlint.js.org/)によってチェックされます。
 - [actionlint](https://github.com/rhysd/actionlint)によってGitHub Actionsの設定ファイルを検証しています。
 
-### メンテ用コマンド
+### メンテナンス用コマンド
 
-| コマンド        | 内容                                                                                   |
-| --------------- | -------------------------------------------------------------------------------------- |
-| `npm run build` | 各パッケージのビルドを行います                                                         |
-| `npm run lint`  | リポジトリ内のファイルのリント・自動フォーマット・型チェック・スペルチェックを行います |
-| `npm run test`  | テスト（*Vitest*を実行します）                                                         |
-| `npm run co`    | Gitコミットを*Commitizen*経由で実行します                                              |
+| コマンド     | 内容                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| `yarn build` | 各パッケージをビルドします                                                               |
+| `yarn lint`  | リポジトリ内のファイルのリント、自動フォーマット、型チェック、スペルチェックを実行します |
+| `yarn test`  | Vitestでテストを実行します                                                               |
+| `yarn co`    | CommitizenでGitのコミットを作成します                                                    |
 
 ---
 
@@ -64,18 +63,18 @@
 
 [Dependabot alerts](https://github.com/d-zero-dev/linters/security/dependabot)の一覧から対象のパッケージと深刻度を確認します。
 
-脆弱性のあるパッケージが、どのパッケージに依存しているかは次のコマンドで発見できます。
+脆弱性のあるパッケージがどのパッケージから依存されているかは、次のコマンドで確認できます。
 
 ```sh
-npm explain <package_name>
+yarn why <package_name>
 ```
 
-依存関係を確認後、対応方法を検討し、必要があれば対象のパッケージをアップデートしてください。
+依存関係を確認してから対応方法を検討し、必要があれば対象のパッケージをアップデートしてください。
 
-もしくは、次のことに関係ある場合「**Dismiss alert**」から該当のものを選択して解決としてください。
+次のどれかに当てはまる場合は、「**Dismiss alert**」から当てはまる理由を選んで、アラートを閉じてください。
 
-- A fix has already been started (既に修正しようとしている)
-- No bandwidth to fix this (修正の余裕なし)
-- Risk is tolerable to this project (リスクが許容範囲)
-- This alert is inaccurate or incorrect (不正確なアラート)
-- Vulnerable code is not actually used (脆弱のあるコードが実際に使用されることはない)
+- A fix has already been started（すでに修正を始めている）
+- No bandwidth to fix this（修正する余裕がない）
+- Risk is tolerable to this project（リスクが許容範囲に収まる）
+- This alert is inaccurate or incorrect（アラートが不正確）
+- Vulnerable code is not actually used（脆弱性のあるコードが実際には使用されない）
