@@ -1,6 +1,6 @@
 # `@d-zero/textlint-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/textlint-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/textlint-config
 
 ## 使い方
 
-`.textlintrc.js`を作成し、設定を読み込みエクスポートします。
+`.textlintrc.js`を作成し、設定を読み込んでエクスポートします。
 
 ```js
 module.exports = {
@@ -24,7 +24,7 @@ module.exports = {
 module.exports = {
 	...require('@d-zero/textlint-config'),
 	rules: {
-		// 例: `no-todo`ルールを無効化
+		// 例: `no-todo`ルールを無効にする
 		'no-todo': false,
 	},
 };

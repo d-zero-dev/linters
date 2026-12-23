@@ -25,4 +25,8 @@ Add the following to your `.stylelintrc` file:
 
 ## Rules
 
+- [`@d-zero/component`](./src/rules/component/)
+- [`@d-zero/component-root-disallowed-properties`](./src/rules/component-root-disallowed-properties/)
 - [`@d-zero/declaration-value-type-disallowed-list`](./src/rules/declaration-value-type-disallowed-list/)
+- [`@d-zero/prefer-individual-transform-properties`](./src/rules/prefer-individual-transform-properties/)
+- [`@d-zero/shorthand-property-use-logical`](./src/rules/shorthand-property-use-logical/)

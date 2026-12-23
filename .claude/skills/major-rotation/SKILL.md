@@ -1,87 +1,88 @@
 ---
 name: major-rotation
-description: 系列の移行（次メジャーの開始、次メジャーの正式版化、旧系列の終了）。系列定義・Renovate・CI・SECURITY.md・文書・GitHub の設定をまとめて切り替える
-when_to_use: 系列移行の Issue（rotation・end of support）を渡されたとき、またはユーザーが次メジャーの開始を指示したとき
+description: 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）。系列定義ファイル、Renovate、CI、SECURITY.md、文書、GitHubの設定をまとめて変更する
+when_to_use: 系列の移行のIssue（rotation、end of support）を渡されたとき、またはユーザーが次メジャー系列の開始を指示したとき
 disable-model-invocation: true
 ---
 
-系列の正は `.github/release-lines.json`。この手順は、まずファイルを変え、`release-automation lines-check` が指す食い違いを直していく。
+系列は`.github/release-lines.json`（系列定義ファイル）で定義している。最初にこのファイルを変更し、`release-automation lines-check`が報告する不一致を修正する。
 
-リポジトリ外への書き込み（ブランチの作成・ロック、Ruleset、Environment、dist-tag、Issue の Close）は、対象と内容を示してユーザーの承認を得てから行う。
+リポジトリの外への書き込み（ブランチの作成とロック、Ruleset、Environment、dist-tag、Issueのクローズ）は、対象と内容を提示し、ユーザーの承認を得てから実行する。
 
-# 1. どの移行かを決める
+# 1. 移行の種類の確認
 
-| 契機                                                      | 移行                    |
-| --------------------------------------------------------- | ----------------------- |
-| ユーザーが次メジャーの開始を指示した                      | A. 次メジャーの開始     |
-| ユーザーが次メジャーの正式版化を指示した                  | B. 次メジャーの正式版化 |
-| rotation Issue（`Rotate the release lines after vX.0.0`） | C. 正式版の公開後の整理 |
-| end of support Issue（`End of support for vN on ...`）    | D. 旧系列の終了         |
+| 契機                                                       | 移行                              |
+| ---------------------------------------------------------- | --------------------------------- |
+| ユーザーが次メジャー系列の開始を指示した                   | A. 次メジャー系列の開始           |
+| ユーザーが次メジャー系列の正式版への移行を指示した         | B. 次メジャー系列の正式版への移行 |
+| rotationのIssue（`Rotate the release lines after vX.0.0`） | C. 正式版の公開後の整理           |
+| end of supportのIssue（`End of support for vN on ...`）    | D. 旧系列の終了                   |
 
-1つずつ確認する：対象のメジャー番号、移行の種類。
+対象のメジャーバージョンと移行の種類を、1つずつユーザーに確認する。
 
 # 2. 移行ごとの変更
 
-## A. 次メジャーの開始
+## A. 次メジャー系列の開始
 
-前提：`dev` が正式版（`release-automation classify` で現行系列が `[stable]`）。プレリリース中なら始められないことをユーザーに伝えて止まる。
+前提：`dev`が正式版であること（`release-automation classify`で、現行系列が`[stable]`と出力される）。プレリリース中の場合は、開始できないことをユーザーに報告して停止する。
 
-1. `dev` の先頭から `v<次>` ブランチを作る
-2. 系列定義に `{ "branch": "v<次>", "role": "next" }` を足す
-3. 手順3の一覧を直す
-4. `v<次>` に Ruleset を作る（`/repo-setup` の references/rulesets.md の「次メジャー系列・旧系列のブランチ」）
-5. 最初の Release PR は `v<次>` の `package.json`／`lerna.json` を `<次>.0.0-alpha.0` にした PR の後、手動起動で作る
+1. `dev`の最新のコミットから`v<次>`ブランチを作成する
+2. 系列定義ファイルに`{ "branch": "v<次>", "role": "next" }`を追加する
+3. 「3. 系列名を記載している場所」に挙げた場所を修正する
+4. `v<次>`のRulesetを作成する（`/repo-setup`の`references/rulesets.md`の「次メジャー系列のブランチ」を参照）
+5. `v<次>`の`package.json`と`lerna.json`のバージョンを`<次>.0.0-alpha.0`にするPRをマージした後、最初のRelease PRを手動起動で作成する
 
-## B. 次メジャーの正式版化
+## B. 次メジャー系列の正式版への移行
 
-前提：`v<次>` が rc まで進んでいる。
+前提：`v<次>`がrcになっていること。
 
-1. 現行の最新の正式版タグから `v<現行>` ブランチを作る：`git push origin v<現行の最新タグ>^{commit}:refs/heads/v<現行>`
-2. 系列定義を変える：`dev` は現行のまま、`v<現行>` を `previous` で足し、`v<次>` を外す
-3. `v<次>` を `dev` にマージする PR を作る（`dev` のバージョンが `<次>.0.0-rc.n` になる）。系列定義の変更も同じ PR に入れる
-4. 手順3の一覧を直す
-5. マージ後、`Release PR` を `promote=stable` で手動起動する（`npm-publish` スキル）。この Release PR は、正式版になる旧系列の定期 lock file maintenance を止める Renovate のルールを含む
-6. `v<次>` ブランチをロックする（消さない）
+1. 現行系列の最新の正式版のタグから`v<現行>`ブランチを作成する：`git push origin v<現行の最新タグ>^{commit}:refs/heads/v<現行>`
+2. 系列定義ファイルを変更する。`dev`は現行系列のままにし、`v<現行>`を`previous`として追加し、`v<次>`を削除する
+3. `v<次>`を`dev`にマージするPRを作成する（`dev`のバージョンが`<次>.0.0-rc.n`になる）。系列定義ファイルの変更も同じPRに含める
+4. 「3. 系列名を記載している場所」に挙げた場所を修正する
+5. マージした後、`Release PR`ワークフローを`promote=stable`で手動起動する（`npm-publish`スキルを参照）。このRelease PRには、旧系列の定期的なlock file maintenanceを停止するRenovateのルールが含まれる
+6. `v<次>`ブランチをロックする（削除しない）
 
 ## C. 正式版の公開後の整理
 
-Issue に書かれた公開結果と lock file maintenance の停止を確かめ、次を行う：
+Issueに記載された公開の結果と、lock file maintenanceが停止していることを確認し、次を実行する。
 
-1. 系列定義の旧系列に `successorStable` は書かない（`v<次>.0.0` のタグから読める）
-2. `SECURITY.md` の旧系列の行にサポート終了日を書く（`release-automation classify` が出す日付）
-3. npm の dist-tag：旧系列の次の公開で `v<旧>` が付くことを確かめる。`latest` が新しいメジャーを指していることを確かめる
-4. 手順3の一覧のうち残っているものを直す
+1. `SECURITY.md`の旧系列の行に、サポートの終了日を記載する（`release-automation classify`が出力する日付）
+2. npmのdist-tagを確認する。旧系列の次の公開で`v<旧>`が付くことと、`latest`が新しいメジャーバージョンを指していることを確認する
+3. 「3. 系列名を記載している場所」に挙げた場所のうち、残っているものを修正する
+
+後継のメジャーの正式版の公開日は`v<次>.0.0`のタグから取得できるので、系列定義ファイルの旧系列に`successorStable`（公開日を指定するプロパティ）を記載しない。
 
 ## D. 旧系列の終了
 
-**終了日より前に、終了の効力を持つ PR のマージと設定変更をしない**。PR は準備してよい。
+**終了日より前に、系列を終了させるPRのマージや設定の変更をしない**。PRの準備はしてよい。
 
-終了日以降に：
+終了日以降に、終了する系列について次を実行する。
 
-1. 系列定義から系列を外す
-2. Renovate の `baseBranchPatterns` と旧系列のルールから外す
-3. ワークフローの `branches:` から外す
-4. `SECURITY.md` の行を「End of life」にする
-5. ブランチをロックする（消さない。タグも残す）
-6. その系列の `release-blocker`・audit Issue を、終了したことを書いて Close する
+1. 系列定義ファイルから系列を削除する
+2. Renovateの`baseBranchPatterns`と、旧系列のルールから、系列のブランチを削除する
+3. ワークフローの`branches:`から、系列のブランチを削除する
+4. `SECURITY.md`の系列の行を「End of life」に変更する
+5. 系列のブランチをロックする（ブランチもタグも削除しない）
+6. 系列の`release-blocker`のIssueと、脆弱性の監査のIssue（`Vulnerable dependencies on v<旧>`）に、系列が終了したことを記載してクローズする
 
-# 3. 系列名を書いている場所
+# 3. 系列名を記載している場所
 
 - `.github/release-lines.json`
 - `.github/renovate.json`（`baseBranchPatterns`、旧系列のルール）
-- `.github/workflows/*.yml` の `branches:`（`test.yml`、`full-ci.yml`、`verify-release-pr.yml`、`publish.yml`）
+- `.github/workflows/*.yml`の`branches:`（`test.yml`、`full-ci.yml`、`verify-release-pr.yml`、`publish.yml`）
 - `SECURITY.md`
-- `CLAUDE.md` の「ブランチ構成」と、各スキル（`git`・`pr`・`merged`・`impl`・`npm-publish`）のブランチ名の記述
-- GitHub の Ruleset と Environment の Deployment branches
+- `CLAUDE.md`の「ブランチ構成」と、各スキル（`git`、`pr`、`merged`、`impl`、`npm-publish`）のブランチ名の記述
+- GitHubのRulesetと、EnvironmentのDeployment branches
 
-`release-automation lines-check` で最初の4つを検査できる。残りは目で確かめる。
+最初の4つは`release-automation lines-check`で検査できる。残りは個別に確認する。
 
 # 4. 検証
 
-- [ ] `release-automation classify` がエラー0件で、系列が意図どおり
-- [ ] `release-automation lines-check` がエラー0件
-- [ ] 各系列のブランチへの PR で `ci-ok`・`full-ci-ok` が動く
-- [ ] Nightly の次の実行で、全系列の Full CI が起動するか再利用される
-- [ ] Renovate の次の実行で、Dependency Dashboard の対象ブランチが系列と一致する
+- [ ] `release-automation classify`のエラーが0件で、系列が意図どおりになっている
+- [ ] `release-automation lines-check`のエラーが0件
+- [ ] 各系列のブランチへのPRで、`ci-ok`と`full-ci-ok`が実行される
+- [ ] 次回のNightlyで、全系列のFull CIが起動するか、結果が再利用される
+- [ ] 次回のRenovateの実行で、Dependency Dashboardの対象のブランチが系列と一致する
 
-全部が満たされるまで Issue を Close しない。
+すべて満たすまで、Issueをクローズしない。
