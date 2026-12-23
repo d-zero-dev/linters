@@ -1,12 +1,18 @@
 {
 	"import": ["@d-zero/cspell-config"],
-	"ignorePaths": ["**/.[!.]*/**", "**/CODEOWNERS"],
+	// The leading slash anchors the hidden-directory pattern to the repository root. Without it
+	// a checkout that itself lives under a hidden directory (`.claude/worktrees/`) has every
+	// file ignored
+	"ignorePaths": ["/**/.[!.]*/**", "**/CODEOWNERS"],
 	"words": [
 		//
 		"unspaced",
 
 		//
 		"splide",
+
+		// PostCSS node types
+		"atrule",
 
 		// ESLint plugin
 		"dzero",
