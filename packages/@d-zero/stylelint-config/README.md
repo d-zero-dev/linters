@@ -1,5 +1,7 @@
 # `@d-zero/stylelint-config`
 
+Sass（`.scss`/`.sass`）には対応していません。
+
 ## 個別インストール
 
 ```sh
@@ -39,16 +41,11 @@ npm install -D @d-zero/stylelint-config
 | `@d-zero/stylelint-config/name`   | 命名規則         |
 | `@d-zero/stylelint-config/order`  | プロパティの順番 |
 | `@d-zero/stylelint-config/values` | プロパティ値     |
-| `@d-zero/stylelint-config/scss`   | SCSS関連         |
 
 `@d-zero/stylelint-config`はすべてのルールを含んでいるので、一部のルールのみを利用する場合は、それぞれ種類別のものを利用します。
 
 ```json
 {
-	"extends": [
-		"@d-zero/stylelint-config/scss",
-		"@d-zero/stylelint-config/base",
-		"@d-zero/stylelint-config/values"
-	]
+	"extends": ["@d-zero/stylelint-config/base", "@d-zero/stylelint-config/values"]
 }
 ```

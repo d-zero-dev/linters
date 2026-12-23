@@ -3,19 +3,10 @@ module.exports = {
 	plugins: ['stylelint-order'],
 	rules: {
 		'order/order': [
-			'dollar-variables',
 			'custom-properties',
 			{
 				type: 'at-rule',
 				name: 'custom-media',
-			},
-			{
-				type: 'at-rule',
-				name: 'extend',
-			},
-			{
-				type: 'at-rule',
-				name: 'mixin',
 			},
 			'declarations',
 			{

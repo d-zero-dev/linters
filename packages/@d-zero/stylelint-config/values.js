@@ -109,7 +109,6 @@ module.exports = {
 		'declaration-property-value-allowed-list': {
 			'font-size': [
 				'inherit',
-				/^\$[a-z][a-z0-9]*-font-size(?:-[a-z0-9]+)?$/,
 				'1em',
 				/^calc\(\s*(?:(?:\d*\.)?\d+|var\(\s*--[a-z][a-z0-9_-]+\s*\))\s*\/\s*(?:(?:\d*\.)?\d+|var\(\s*--[a-z][a-z0-9_-]+\s*\))\s*\*\s*(?:1em|1rem|100vw)\s*\)$/,
 				/^(?:\d*\.)?\d+rem/,
@@ -174,12 +173,7 @@ module.exports = {
 				severity: 'warning',
 			},
 		],
-		'value-keyword-case': [
-			'lower',
-			{
-				ignoreProperties: [/^\$font-family-/],
-			},
-		],
+		'value-keyword-case': 'lower',
 
 		'@d-zero/declaration-value-type-disallowed-list': {
 			'/^length|percentage$/': {

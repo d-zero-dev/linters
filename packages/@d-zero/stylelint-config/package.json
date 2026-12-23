@@ -19,7 +19,6 @@
 		"./base": "./base.js",
 		"./name": "./name.js",
 		"./order": "./order.js",
-		"./scss": "./scss.js",
 		"./values": "./values.js"
 	},
 	"publishConfig": {
@@ -27,15 +26,13 @@
 	},
 	"dependencies": {
 		"@d-zero/stylelint-rules": "6.0.0-alpha.4",
-		"postcss-scss": "4.0.9",
-		"stylelint": "17.16.0",
+		"stylelint": "18.2.0",
 		"stylelint-config-recess-order": "7.10.2",
-		"stylelint-config-standard": "40.0.0",
+		"stylelint-config-recommended": "19.1.0",
 		"stylelint-order": "9.0.0",
-		"stylelint-scss": "7.5.0",
 		"stylelint-use-logical": "3.0.0"
 	},
 	"engines": {
-		"node": ">=22.0.0"
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
 	}
 }
