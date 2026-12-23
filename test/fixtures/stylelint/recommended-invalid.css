@@ -1,0 +1,17 @@
+@charset 'utf-8';
+
+.c-invalid {
+	inline-size: calc(1px + 2);
+}
+
+.c-invalid acronym {
+	color: inherit;
+}
+
+.c-invalid:not(::before) {
+	color: inherit;
+}
+
+.c-invalid div:checked {
+	color: inherit;
+}

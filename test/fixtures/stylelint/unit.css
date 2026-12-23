@@ -1,0 +1,104 @@
+/* stylelint-disable declaration-block-no-duplicate-properties, declaration-block-no-shorthand-property-overrides, comment-empty-line-before */
+
+.font-size {
+	/*
+	 * 🎨 font-sizeのルール
+	 *
+	 * 単位は `em` `rem` `vw` を使用する */
+	font-size: 1em; /* ✅ */
+	font-size: 1.6rem; /* ✅ */
+	/* ただし `em` `vw` の場合は何を基準にしているのかを明示的に `calc()` を使って指定する
+	 * ※ `calc()` は算出が可能な場合はPostCSSのプラグインによって実数に変換される */
+	font-size: 3em; /* ❌ */
+	font-size: 1.2em; /* ❌ */
+	font-size: 0.5em; /* ❌ */
+	font-size: 4vw; /* ❌ */
+	font-size: calc(
+		14 / 16 * 1em
+	); /* ✅ 親要素が16pxだったときに14pxになる相対値を表わす 「.875em」に変換される */
+	font-size: calc(
+		36 / 320 * 100vw
+	); /* ✅ ビューポートが320pxだったときに35pxになるvw値を表わす 「11.25vw」に変換される */
+	font-size: calc(
+		36 / var(--width) * 100vw
+	); /* ✅ ビューポートが変数--widthだったときに35pxになるvw値を表わす 値は--widthの内容によって変化する */
+	font-size: calc(
+		var(--font-size) / var(--width) * 100vw
+	); /* ✅ ビューポートが変数--widthだったときに$font-sizeになるvw値を表わす 値は--widthと--font-sizeの内容によって変化する */
+	/*
+	 * このルールは次の設定による
+	 * - unit-disallowed-list
+	 * 絶対値になる単位は使用しない */
+	font-size: 16px; /* ❌ */
+	/* その他の単位も混乱を避けるため使用しない */
+	font-size: 16ex; /* ❌ */
+	font-size: 16pt; /* ❌ */
+	font-size: 16cm; /* ❌ */
+}
+
+.font-weight {
+	/*
+	 * 🎨 フォントウェイトのルール
+	 *
+	 * `400` `700` の場合はそれぞれ `normal` `bold` キーワードにする
+	 */
+	font-weight: 400; /* ❌ */
+	font-weight: bold; /* ✅ */
+	font-weight: 500; /* ✅ `400` `700` 以外はキーワードはないので数値のままでよい */
+}
+
+.dimension {
+	/*
+	 * 🎨 幅・高さのルール
+	 *
+	 * 値の型が`<length>` `<length-percentage>`のルール（`font-size`を除く）
+	 *
+	 * ゼロは単位を付けない */
+	inline-size: 0px; /* ❌ */
+	inline-size: 0; /* ✅ */
+	/* 単位は `px` `%` `em` `rem` `*v*`  を使用する */
+	inline-size: 100px; /* ✅ */
+	block-size: 5em; /* ✅ */
+	max-inline-size: 50rem; /* ✅ */
+	max-block-size: 100vw; /* ✅ */
+	min-block-size: 100vh; /* ✅ */
+	flex-basis: 100%; /* ✅ */
+	/* ただし `%` `*w*` の場合は何を基準にしているのかを明示的に `calc()` を使って指定する */
+	inline-size: 5%; /* ❌ */
+	inline-size: 50%; /* ❌ */
+	flex-basis: 33.3%; /* ❌ */
+	flex-basis: calc(100% / 3); /* ✅ 明示的な三等分 「33.33333%」に変換されます */
+	/* ✅ ビューポートが320pxだったときに160pxになるvw値を表わす 「50vw」に変換される */
+	block-size: calc(160 / 320 * 100vw);
+	/* `100%` `100vw` `100vh` 以外の基準は意図がわかりにくいので避ける */
+	max-inline-size: calc(160 / 320 * 54.2vw); /* ❌ */
+	min-block-size: calc(2vw / 2); /* ❌ */
+	min-block-size: calc(50vh / 2); /* ❌ */
+	flex-basis: calc(105% / 3); /* ❌ */
+	flex-basis: calc(120% / 3); /* ❌ */
+	flex-basis: calc(200% / 3); /* ❌ */
+	flex-basis: calc(1000% / 3); /* ❌ */
+	flex: 0 1 calc(105% / 3); /* ❌ */
+	/* その他の単位は混乱を避けるため使用しない */
+	inline-size: 16ex; /* ❌ */
+	inline-size: 16pt; /* ❌ */
+	inline-size: 16cm; /* ❌ */
+
+	/*
+	 * 🎨 flexのルール
+	 *
+	 * growとshrinkは0か1を指定する
+	 * basisは「幅・高さのルール」に準じる
+	 */
+	flex: 0 0 calc(100% / 3); /* ✅ */
+	flex: 0 1 calc(100% / 3); /* ✅ */
+	flex: 0 2 calc(100% / 3); /* ❌ */
+	flex-grow: 0; /* ✅ */
+	flex-grow: 1; /* ✅ */
+	flex-grow: 2; /* ❌ */
+	flex-shrink: 0; /* ✅ */
+	flex-shrink: 1; /* ✅ */
+	flex-shrink: 2; /* ❌ */
+}
+
+/* stylelint-enable declaration-block-no-duplicate-properties, declaration-block-no-shorthand-property-overrides, comment-empty-line-before */

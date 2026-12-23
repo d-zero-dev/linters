@@ -1,0 +1,17 @@
+@charset "utf-8";
+
+.c-valid {
+	inline-size: calc(1px + 2px);
+}
+
+.c-valid abbr {
+	color: inherit;
+}
+
+.c-valid:not([hidden]) {
+	color: inherit;
+}
+
+.c-valid input:checked {
+	color: inherit;
+}
