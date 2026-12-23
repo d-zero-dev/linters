@@ -1,6 +1,6 @@
 # `@d-zero/prettier-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/prettier-config @prettier/plugin-pug
@@ -10,7 +10,7 @@ npm install -D @d-zero/prettier-config @prettier/plugin-pug
 
 ## 使い方
 
-`.prettierrc.mjs`を作成し、設定を読み込みエクスポートします。
+`.prettierrc.mjs`を作成し、設定を読み込んでエクスポートします。
 
 ```js
 import config from '@d-zero/prettier-config';
@@ -25,18 +25,18 @@ export default config;
 import config from '@d-zero/prettier-config';
 export default {
 	...config,
-	// 例: タブをスペースに変換しない
+	// 例: インデントにタブではなくスペースを使用する
 	useTabs: false,
 };
 ```
 
 ## 種類別プリセット
 
-| パッケージパス                 | 用途                       |
-| ------------------------------ | -------------------------- |
-| `@d-zero/prettier-config`      | フルセット（ベース + Pug） |
-| `@d-zero/prettier-config/base` | 基本セット（Pugなし）      |
-| `@d-zero/prettier-config/pug`  | Pug関連設定のみ            |
+| パッケージパス                 | 用途                    |
+| ------------------------------ | ----------------------- |
+| `@d-zero/prettier-config`      | フルセット（基本とPug） |
+| `@d-zero/prettier-config/base` | 基本セット（Pugなし）   |
+| `@d-zero/prettier-config/pug`  | Pug関連設定のみ         |
 
 `@d-zero/prettier-config`はすべての設定を含んでいるので、一部の設定のみを利用する場合は、それぞれ種類別のものを利用します。
 
@@ -46,9 +46,9 @@ import pugConfig from '@d-zero/prettier-config/pug';
 
 export default {
 	...baseConfig,
-	// 既存の設定を上書き
+	// 既存の設定を上書きする
 	printWidth: 120,
-	// Pug設定を追加
+	// Pugの設定を追加する
 	...pugConfig,
 };
 ```
