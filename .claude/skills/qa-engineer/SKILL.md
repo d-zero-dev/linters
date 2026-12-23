@@ -145,7 +145,7 @@ assert result == 42
 - 共有設定を実際に読み込ませて対象ファイルを lint し、結果（エラー・警告・自動修正後の内容）をアサートするテスト
 - 設定駆動の機能: 設定値を供給し振る舞いの差異をアサートするテスト
 
-このリポジトリでは、`csstree-scss-syntax` → `stylelint-rules` → `stylelint-config`、`eslint-plugin` → `eslint-config`、`cz-config` → `commitlint-config` の境界をまたぐ変更がこれにあたる。ルール単体の spec が通っていても、設定パッケージがそのルールを有効にして期待どおりの重大度で報告するか、利用側リポジトリで `yarn lint` が通るかまでは検証できていない。
+このリポジトリでは、`stylelint-rules` → `stylelint-config`、`eslint-plugin` → `eslint-config`、`cz-config` → `commitlint-config` の境界をまたぐ変更がこれにあたる。ルール単体の spec が通っていても、設定パッケージがそのルールを有効にして期待どおりの重大度で報告するか、利用側リポジトリで `yarn lint` が通るかまでは検証できていない。
 
 ## レビュープロセス
 

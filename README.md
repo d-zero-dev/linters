@@ -25,12 +25,11 @@
 
 ### カスタムルール & プラグイン
 
-| パッケージ名                                                               | 内容                                                                                                                                                                                                            |
-| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`@d-zero/oxlint-plugin`](./packages/%40d-zero/oxlint-plugin/)             | [`@d-zero/oxlint-config`](./packages/%40d-zero/oxlint-config/)で利用するディーゼロ独自のOxlintルール                                                                                                            |
-| [`@d-zero/eslint-plugin`](./packages/%40d-zero/eslint-plugin/)             | [`@d-zero/eslint-config`](./packages/%40d-zero/eslint-config/)で利用するディーゼロ独自のESLintルール                                                                                                            |
-| [`@d-zero/stylelint-rules`](./packages/%40d-zero/stylelint-rules/)         | [`@d-zero/stylelint-config`](./packages/%40d-zero/stylelint-config/)に設定されているディーゼロ独自のStylelintルール                                                                                             |
-| [`@d-zero/csstree-scss-syntax`](./packages/%40d-zero/csstree-scss-syntax/) | [`@d-zero/stylelint-rules`](./packages/%40d-zero/stylelint-rules/)内で使用されている[CSSTree](https://github.com/csstree/csstree)用の[SCSS](https://sass-lang.com/documentation/syntax/#scss)パーサープラグイン |
+| パッケージ名                                                       | 内容                                                                                                                |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| [`@d-zero/oxlint-plugin`](./packages/%40d-zero/oxlint-plugin/)     | [`@d-zero/oxlint-config`](./packages/%40d-zero/oxlint-config/)で利用するディーゼロ独自のOxlintルール                |
+| [`@d-zero/eslint-plugin`](./packages/%40d-zero/eslint-plugin/)     | [`@d-zero/eslint-config`](./packages/%40d-zero/eslint-config/)で利用するディーゼロ独自のESLintルール                |
+| [`@d-zero/stylelint-rules`](./packages/%40d-zero/stylelint-rules/) | [`@d-zero/stylelint-config`](./packages/%40d-zero/stylelint-config/)に設定されているディーゼロ独自のStylelintルール |
 
 ---
 
@@ -38,21 +37,21 @@
 
 - [Volta](https://volta.sh/)によって管理しています。
   - [Node.js](https://nodejs.org/)のバージョンは[`package.json`](./package.json)に記載しています。
-  - [npm](https://docs.npmjs.com/)のバージョンは[`package.json`](./package.json)に記載しています。
+  - [Yarn](https://yarnpkg.com/)のバージョンは[`package.json`](./package.json)に記載しています。
   - このバージョンは[Renovate](https://www.mend.io/renovate/)によってアップデートされます。
 - [Commitizen](https://github.com/commitizen/cz-cli)を利用してコミットメッセージを作ります。メッセージは[_commitlint_](https://commitlint.js.org/)によってチェックされます。
 - [actionlint](https://github.com/rhysd/actionlint)によってGitHub Actionsの設定ファイルを検証しています。
-- [TypeScript](https://www.typescriptlang.org/)は7系を使用しています。
+- [TypeScript](https://www.typescriptlang.org/)は6系を使用しています。
 
 ### メンテ用コマンド
 
 | コマンド        | 内容                                                                             |
 | --------------- | -------------------------------------------------------------------------------- |
-| `npm run build` | 各パッケージのビルドを行います                                                   |
+| `yarn build`    | 各パッケージのビルドを行います                                                   |
 | `yarn lint`     | リポジトリ内のファイルを変更せずに、リント・フォーマット・型・スペルを検査します |
 | `yarn lint:fix` | oxlint／oxfmt／Prettier（Pug・Astro）で自動修正します                            |
-| `npm run test`  | テスト（*Vitest*を実行します）                                                   |
-| `npm run co`    | Gitコミットを*Commitizen*経由で実行します                                        |
+| `yarn test`     | テスト（*Vitest*を実行します）                                                   |
+| `yarn co`       | Gitコミットを*Commitizen*経由で実行します                                        |
 
 ---
 
@@ -71,7 +70,7 @@
 脆弱性のあるパッケージが、どのパッケージに依存しているかは次のコマンドで発見できます。
 
 ```sh
-npm explain <package_name>
+yarn why <package_name>
 ```
 
 依存関係を確認後、対応方法を検討し、必要があれば対象のパッケージをアップデートしてください。
