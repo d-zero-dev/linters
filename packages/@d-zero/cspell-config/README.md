@@ -1,6 +1,6 @@
 # `@d-zero/cspell-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/cspell-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/cspell-config
 
 ## 使い方
 
-`cspell.json`を作成し、[`import`](https://cspell.org/configuration/imports/#importing-configuration)機能を使って読み込みます。
+`cspell.json`を作成し、[`import`](https://cspell.org/configuration/imports/#importing-configuration)で`@d-zero/cspell-config`を読み込みます。
 
 ```json
 {
