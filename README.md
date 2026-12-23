@@ -49,7 +49,7 @@
 | --------------- | -------------------------------------------------------------------------------- |
 | `yarn build`    | 各パッケージのビルドを行います                                                   |
 | `yarn lint`     | リポジトリ内のファイルを変更せずに、リント・フォーマット・型・スペルを検査します |
-| `yarn lint:fix` | oxlint／oxfmt／Prettier（Pug・Astro）で自動修正します                            |
+| `yarn lint:fix` | oxlint／ESLint／oxfmt／Prettier（Pug・Astro）で自動修正します                    |
 | `yarn test`     | テスト（*Vitest*を実行します）                                                   |
 | `yarn co`       | Gitコミットを*Commitizen*経由で実行します                                        |
 
