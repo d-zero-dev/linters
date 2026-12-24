@@ -52,8 +52,7 @@
 		"vitest": "4.1.12"
 	},
 	"resolutions": {
-		"baseline-browser-mapping": "^2",
-		"nx/undici": "8.14.1"
+		"baseline-browser-mapping": "^2"
 	},
 	"packageManager": "yarn@4.19.0",
 	"volta": {
