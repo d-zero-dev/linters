@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
+
+### Bug Fixes
+
+* **deps:** update dependency lint-staged to v17.7.0 ([00bf831](https://github.com/d-zero-dev/linters/commit/00bf831c8d3b773cb928a4f87e4ccd302871060b))
+* **deps:** update dependency lint-staged to v17.7.1 ([362b20e](https://github.com/d-zero-dev/linters/commit/362b20eddaf962c6444b7d4bef83fcbb5f97739e))
+* **lint-staged:** export defaultMapping again ([2ad89c7](https://github.com/d-zero-dev/linters/commit/2ad89c714c927d4210b21e3cf1755aff5135d7ba))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 ### Bug Fixes
