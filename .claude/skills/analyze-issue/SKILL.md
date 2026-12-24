@@ -1,6 +1,6 @@
 ---
 name: analyze-issue
-argument-hint: '[Issueの番号]'
+argument-hint: '[Issueの番号か種類]'
 description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（severity）、対象（Area）のラベルを、決まった基準で判断する。「このbugの深刻度は？」「StylelintのIssueを挙げて」「Issueを分類して」のように、Issueの分類、優先度、種類での絞り込みが話題になったときに使用する。create-issueとimplからは必ず呼び出す。`/analyze-issue`だけなら、ラベルが不足している未解決のIssueをまとめて分類する
 ---
 
@@ -20,6 +20,8 @@ description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（
 - 質問（「このbugの深刻度は？」「StylelintのIssueを挙げて」）：次の基準で答える。ラベルを変更したほうがよければ、そう提案する
 - `create-issue`から：下書きの種類、深刻度、対象と、深刻度の根拠を決めて戻る。ラベルは、`create-issue`がIssueの作成と同時に付ける
 - `impl`から：依頼の言葉を種類、深刻度、対象の条件に置き換え、当てはまる未解決のIssueを集めて戻る。ラベルがそろっているIssueは、そのラベルで選ぶ。ラベルが不足しているIssueと、ラベルで表せない条件は、題名と本文を読んで判断する。不足しているラベルと、基準に合わないと分かったラベルは、`impl`が計画に記載し、計画が承認されてから変更する
+
+`create-issue`と`impl`から呼び出された場合は、「手順」の節のうち1だけを実行する。`impl`に渡すIssueは、`gh issue list --state open --limit 200 --json number,title,labels,author`の全件から選ぶ。
 
 # 種類（必ず1つ）
 
@@ -41,7 +43,7 @@ description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（
    - `severity: medium`：気づいて避けられる。例：よくあるCSSを誤って指摘する
    - `severity: low`：見た目や文言だけで、実害がない
 
-起きやすさの根拠は、実案件で起きた記録か、普通の制作物や手順に出てくること。どちらも示せなければ「ほぼ起きない」とする。利用側のリポジトリに避けた跡（ルールを無効にした設定やコメント）がないかも検索する。
+起きやすさの根拠は、実案件で起きた記録か、普通の制作物や手順に出てくること。どちらも示せなければ「ほぼ起きない」とする。避けた跡（ルールを無効にした設定やコメント）がないかも、手元にある利用側のリポジトリと`gh search code`で調べる。
 
 CIとテストの`bug`も同じ順で決める。毎回失敗してPRが止まるなら`severity: high`、回避策が入って止まらなくなったら`severity: medium`、負荷が高いときだけ失敗するなら`severity: low`にする。
 
