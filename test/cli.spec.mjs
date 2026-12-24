@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import oxlintPlugin from '@d-zero/oxlint-plugin';
@@ -171,6 +172,26 @@ describe('Prettier', () => {
 	});
 });
 
+describe('oxfmt', () => {
+	// oxfmt rewrites hexadecimal digits, radix prefixes and exponents to lowercase. A linter that
+	// asks for another case leaves no way to write them
+	test('the number literals it writes are reported by neither ESLint nor Oxlint', async () => {
+		const fixture = 'test/fixtures/eslint/number-literal-case.js';
+		const { stdout } = await execa('yarn', ['oxfmt', '--stdin-filepath', fixture], {
+			input:
+				'export const mask = 0XFF;\nexport const bigMask = 0xFFn;\nexport const binary = 0B11;\nexport const octal = 0O17;\nexport const exponent = 1E3;\n',
+			stripFinalNewline: false,
+		});
+		expect(stdout).toBe(await readFile(fixture, 'utf8'));
+
+		expect(await eslintAll(fixture)).toStrictEqual([]);
+		const { exitCode, lines } = await oxlint(fixture);
+		// The lines are also empty when Oxlint fails to load its config
+		expect(exitCode).toBe(0);
+		expect(lines).toStrictEqual([]);
+	});
+});
+
 describe('ESLint', () => {
 	// The fixtures and the lint of this repository import the package by its name. A version in
 	// the root package.json that differs from the workspace makes that name resolve to the
@@ -306,7 +327,8 @@ describe('ESLint', () => {
 		const fixture = 'test/fixtures/eslint/oxlint-disable-comment.js';
 		expect(await eslintAll(fixture)).toStrictEqual([]);
 
-		const { lines } = await oxlint(fixture);
+		const { exitCode, lines } = await oxlint(fixture);
+		expect(exitCode).toBe(0);
 		expect(lines).toStrictEqual([]);
 	});
 

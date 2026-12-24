@@ -75,6 +75,7 @@ ESLint は、Oxlint だけが検査するルールの抑制コメントを「使
   - `unicorn/consistent-class-member-order`: クラスのメンバーの順を検査しないため
   - `unicorn/prefer-escaped-irregular-whitespace`: 日本語の文章で使う全角スペースもエラーにし、`eslint --fix`でエスケープに書き換えるため
   - `unicorn/prefer-iterator-zip`: `Iterator.zip()`が Node.js 26 にないため
+  - `unicorn/number-literal-case`（`@d-zero/oxlint-config`でも無効）: 既定で16進数の数字の大文字を要求し、oxfmtが小文字に整形した数字をエラーにするため
 - **クラスのメンバーの順を検査しなくなりました**。`sort-class-members`は廃止しました。`eslint --fix`がフィールドを並べ替え、ほかのフィールドを使う初期化が壊れることがあったためです。自分の設定で`sort-class-members/sort-class-members`を指定している場合は、削除するか、`eslint-plugin-sort-class-members`を開発依存と設定に追加してください
 - **`eslint-plugin-eslint-comments`を`@eslint-community/eslint-plugin-eslint-comments` 4 に置き換えました**。ルール名の接頭辞は`comments/`のままです
 

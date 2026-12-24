@@ -91,7 +91,9 @@ export default {
 		'unicorn/no-useless-switch-case': 'error',
 		'unicorn/no-useless-undefined': 'error',
 		'unicorn/no-zero-fractions': 'error',
-		'unicorn/number-literal-case': 'error',
+		// oxfmtは16進数の数字を小文字に整形し、このルールには小文字を指定するオプションがない
+		// https://oxc.rs/docs/guide/usage/linter/rules/unicorn/number-literal-case.html
+		'unicorn/number-literal-case': 'off',
 		'unicorn/numeric-separators-style': 'error',
 		'unicorn/prefer-add-event-listener': 'error',
 		'unicorn/prefer-array-find': 'error',
