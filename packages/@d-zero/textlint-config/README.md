@@ -29,3 +29,21 @@ module.exports = {
 	},
 };
 ```
+
+### 表記の統一
+
+`textlint-rule-prh`が依存に含まれているので、追加でインストールしなくても`prh`ルールを設定できます。
+
+```js
+const config = require('@d-zero/textlint-config');
+
+module.exports = {
+	...config,
+	rules: {
+		...config.rules,
+		prh: {
+			rulePaths: ['./prh.yaml'],
+		},
+	},
+};
+```

@@ -443,3 +443,40 @@ describe('stylelint', () => {
 		]);
 	});
 });
+
+describe('textlint', () => {
+	const textlint = async (filepath) => {
+		const config = path.join(path.dirname(filepath), '.textlintrc.js');
+		const { stdout, stderr } = await execa(
+			process.execPath,
+			[
+				'node_modules/textlint/bin/textlint.js',
+				'--config',
+				config,
+				'--format',
+				'json',
+				filepath,
+			],
+			{
+				reject: false,
+			},
+		);
+
+		if (stderr) {
+			throw new Error(stderr);
+		}
+
+		return JSON.parse(stdout).flatMap(({ messages }) =>
+			messages.map(
+				({ line, column, message, ruleId }) => `${line}:${column} ${message} (${ruleId})`,
+			),
+		);
+	};
+
+	// `prh` は共有設定では使わないが、利用側が追加のインストールなしで設定できる必要がある
+	test('prh', async () => {
+		const violations = await textlint('test/fixtures/textlint/prh.md');
+
+		expect(violations).toStrictEqual(['3:1 問合せ => 問い合わせ (prh)']);
+	});
+});
