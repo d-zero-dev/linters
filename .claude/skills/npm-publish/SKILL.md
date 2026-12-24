@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 - 利用者に影響する変更が未公開のまま3日経過すると、`Release PR`ワークフローが系列ごとにRelease PRを作成する。手動起動の場合は、3日の経過を待たずに作成できる
 - Release PRをマージすると、`Publish`ワークフローがパッケージを公開し、npmに公開されたバージョンとdist-tagを確認する。現行系列では、`main`を`dev`に反映する
-- このリポジトリのレビュー方式は共同開発。必要な数のApproveがあり、Full CIが成功すると、自動でマージされる。必要なApproveは、`main`へのRelease PR（現行系列）では2件、`v6`へのRelease PRでは1件
+- Release PRのマージには、人間のApproveが2件必要（コードオーナーが3人以上のため）。`main`へのRelease PR（現行系列）でも`v6`へのRelease PRでも、2件のApproveがあり、Full CIが成功すると、自動でマージされる。`v6`では、GitHubの設定上は1件でも手動でマージできるが、2件になるまでマージしない
 - 系列は、`dev`（現行系列の5.x。`main`から`latest`として公開する）と`v6`（次メジャー系列。`v6`から`alpha`として公開する）の2つ
 - 公開するパッケージは、「対象パッケージ」の13パッケージ。Lernaのfixedモードなので、バージョンは`lerna.json`の1つで管理する
   - 正式版（`latest`）のリリースでは、前回のリリースから変更のあったパッケージだけが新しいバージョンで公開され、変更のないパッケージは前のバージョンのまま残る。これは正常な動作で、公開の確認で新しいバージョンが見つからなくても異常ではない
@@ -72,14 +72,14 @@ gh pr checks <number> --repo d-zero-dev/linters
 - 前回の公開以降の振る舞いの変更を、`git log --grep='Behavior change' v<前回のバージョン>..origin/<branch>`で検索し、リリース内容として提示する（`git`スキルの「破壊的変更と振る舞いの変更」を参照）
 - `dev`（5.xの正式版）のRelease PRに、破壊的変更のマーカー（`!`、`BREAKING CHANGE:`）が付いたコミットが含まれると、全パッケージが次のメジャー（6.0.0）になる可能性がある。バージョンが6.0.0になっている場合は、Approveを依頼する前にユーザーに提示して停止する（メジャーバージョンを上げるかどうかは人間が決める）
 - Release PRにはpushしない
-- 利用者に影響する変更（`feat`、`fix`、公開パッケージの`dependencies`の変更）の内容が変わると、未承認のRelease PRは自動で更新される。CIやlintの設定など、利用者に影響しない変更だけでは更新されない（判断は`up-to-date`と出力される）。再作成が必要な場合は、そのRelease PRをクローズしてから手動起動する
+- 利用者に影響する変更（`feat`、`fix`、公開パッケージの`dependencies`の変更）の内容か、`@d-zero/release-automation`のバージョンが変わると、未承認のRelease PRは自動で更新される。CIやlintの設定など、利用者に影響しない変更だけでは更新されない（判断は`up-to-date`と出力される）。再作成が必要な場合は、そのRelease PRをクローズしてから手動起動する
 - 承認済みの（Approveが1件でもある）Release PRは凍結される。その後の変更は、次のRelease PRに含まれる
 - `lerna.json`と`CHANGELOG.md`はRelease PRが生成するので、`.prettierignore`で整形の検査の対象外にしている
 
 # 4. マージ
 
-- 人間がApproveすると、Full CIが成功した後に自動でマージされる。ClaudeはApproveもマージもしない
-- `main`へのRelease PRには、2人のApproveが必要。1人目のApproveで凍結される
+- 2人がApproveすると、Full CIが成功した後に自動でマージされる。1人目のApproveで凍結される
+- ClaudeはApproveもマージもしない
 
 # 5. 公開の監視と検証
 
