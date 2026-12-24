@@ -10,6 +10,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update dependency postcss-selector-parser to v7.2.1 ([2ac91d8](https://github.com/d-zero-dev/linters/commit/2ac91d806e402ad2fa34bd37eb36b09aff6db74a))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+**Note:** Version bump only for package @d-zero/stylelint-rules
+
+
+
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 # 6.0.0-alpha.2 (2026-06-24)

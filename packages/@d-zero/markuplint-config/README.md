@@ -1,8 +1,8 @@
 # `@d-zero/markuplint-config`
 
-D-ZERO用のMarkuplint設定です。アクセシブルで保守性の高いHTML実装を促進するためのルールセットを提供します。
+ディーゼロ用のMarkuplintの設定です。アクセシブルで保守しやすいHTMLを書くためのルールを提供します。
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/markuplint-config
@@ -14,7 +14,7 @@ PugやJSXのパーサーは任意の依存（optional peerDependencies）です�
 
 ## 使い方
 
-`.markuplintrc`を作成し、[`extends`](https://markuplint.dev/ja/docs/configuration/properties#extends)機能を使って読み込みます。
+`.markuplintrc`を作成し、[`extends`](https://markuplint.dev/ja/docs/configuration/properties#extends)で`@d-zero/markuplint-config`を読み込みます。
 
 ```json
 {
@@ -30,7 +30,7 @@ Markuplint v4 からの変更は[Markuplint の移行ガイド](https://markupli
 ### 含まれるプリセット
 
 - `markuplint:recommended-static-html`
-- `markuplint:compat`: 対象ブラウザーが対応していない機能（`no-unsupported-browser-features`）と非標準の機能（`no-nonstandard-features`）を警告します。対象ブラウザーはプロジェクトのbrowserslistの設定から決まり、設定が無ければ`no-unsupported-browser-features`は何も検査しません。D-ZERO独自ルールが必須にする`button`要素の`command`/`commandfor`属性は、対象ブラウザーにかかわらず報告しません
+- `markuplint:compat`: 対象ブラウザーが対応していない機能（`no-unsupported-browser-features`）と非標準の機能（`no-nonstandard-features`）を警告します。対象ブラウザーはプロジェクトのbrowserslistの設定から決まり、設定が無ければ`no-unsupported-browser-features`は何も検査しません。ディーゼロ独自のルールが必須にする`button`要素の`command`/`commandfor`属性は、対象ブラウザーにかかわらず報告しません
 - Markuplint v5 のプリセットから外れた`no-ineffective-attr`と`no-duplicate-dt`も引き続き有効です
 
 `markuplint:compat`の警告は、対象ブラウザーで使えない機能を使っていることを示します。`--no-allow-warnings`（`@d-zero/lint-staged-config`の既定）ではコミットが止まります。対象ブラウザーを見直すか、プロジェクトとして許容する機能を`ignoreFeatures`に追加してください。既定の除外を残すため、既定の値も含めて指定します。
@@ -99,9 +99,9 @@ npm install -D @markuplint/jsx-parser @markuplint/react-spec
 
 ## 含まれるルール
 
-### D-ZERO独自ルール
+### ディーゼロ独自のルール
 
-D-ZERO独自のルールは`d-zero/`で始まる名前付きルールです。違反の出力にもこの名前が表示されます。
+ディーゼロ独自のルールは`d-zero/`で始まる名前付きルールです。違反の出力にもこの名前が表示されます。
 
 | 名前                                         | 内容                                                                                                                                                    |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -114,7 +114,7 @@ D-ZERO独自のルールは`d-zero/`で始まる名前付きルールです。�
 | `d-zero/button-require-commandfor`           | `popovertarget`属性を持つボタンは`commandfor`属性必須（`popovertarget`は将来的に非推奨となる予定）                                                      |
 | `d-zero/popovertargetaction-require-command` | `popovertargetaction`属性を持つボタンは`command`属性（`show-popover`/`hide-popover`/`toggle-popover`）必須                                              |
 
-Invoker Commands APIを使う理由は[`@d-zero/oxlint-plugin`の`@d-zero/no-click-event`](../oxlint-plugin/README.md#d-zerono-click-event)を参照してください。
+Invoker Commands APIを使う理由は[`@d-zero/oxlint-plugin`の`@d-zero/no-click-event`](../oxlint-plugin/README.md#d-zerono-click-event)を、実装の方法はコーディングガイドラインの[インタラクションの実装](https://guidelines.d-zero.co.jp/html/interactions.html)を参照してください。
 
 ### その他の設定
 
@@ -191,7 +191,7 @@ const config = extendsConfig({
 
 export default {
 	...config,
-	// 他の設定。`rules`はそのまま書くと既定のルールを置き換えるため、展開してから追加する
+	// ほかの設定。`rules`はそのまま書くと既定のルールを置き換えるため、展開してから追加する
 	rules: {
 		...config.rules,
 		'no-unescaped-char': false,

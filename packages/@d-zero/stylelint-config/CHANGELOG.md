@@ -14,6 +14,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update dependency stylelint-use-logical to v3 ([0445144](https://github.com/d-zero-dev/linters/commit/0445144d1b6839a2b8447964f8a39547fba71b90))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+**Note:** Version bump only for package @d-zero/stylelint-config
+
+
+
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 # 6.0.0-alpha.2 (2026-06-24)

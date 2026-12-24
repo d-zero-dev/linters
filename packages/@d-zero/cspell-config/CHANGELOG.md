@@ -10,6 +10,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update dependency cspell to v10.6.0 ([2e8bc96](https://github.com/d-zero-dev/linters/commit/2e8bc964a37340384d9c42f43a0103be0b987c93))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update dependency cspell to v10.6.0 ([62d7e1a](https://github.com/d-zero-dev/linters/commit/62d7e1af7a0bdbd07a3436d763d995420f5a26cf))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 # 6.0.0-alpha.2 (2026-06-24)

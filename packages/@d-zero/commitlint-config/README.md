@@ -1,6 +1,6 @@
 # `@d-zero/commitlint-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/commitlint-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/commitlint-config
 
 ## 使い方
 
-`.commitlintrc`を作成し、設定を読み込みエクスポートします。
+`.commitlintrc`を作成し、`extends`で`@d-zero/commitlint-config`を読み込みます。
 
 ```json
 {
@@ -32,9 +32,9 @@ npm install -D @d-zero/commitlint-config
 
 ### Git Hooks
 
-[Husky](https://typicode.github.io/husky/)に対応する場合、以下の内容で`.husky/commit-msg`ファイルを作成します。
+[Husky](https://typicode.github.io/husky/)を使う場合は、次の内容で`.husky/commit-msg`ファイルを作成します。
 
 ```sh
 #!/bin/sh
-npm run commitlint --edit "$1"
+npx --no -- commitlint --edit "$1"
 ```

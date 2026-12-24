@@ -1,6 +1,6 @@
 # `@d-zero/eslint-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/eslint-config
@@ -10,7 +10,7 @@ ESLint 10 と、Node.js 26 以上が必要です。
 
 ## 使い方
 
-`eslint.config.js`を作成し、`import`からコンフィグデータを読み込みます。
+`eslint.config.js`を作成し、設定を`import`で読み込みます。
 
 ```js
 import dz from '@d-zero/eslint-config';
@@ -50,4 +50,4 @@ export default [
 | ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `configs.base`     | `Array`  | Oxlint と併用する前提の共通設定。Oxlint に実装がない領域（regexp・jsdoc の主要チェック・`eslint-plugin-unicorn`の recommended のうち Oxlint にないルール・`import-x/no-extraneous-dependencies`・`import-x/order`等）のみ検査。TypeScript ファイルは対象外（Oxlint が検査） |
 | `configs.frontend` | `Array`  | `configs.base`に加え、DOM/Vue/React 向けの`@d-zero/no-click-event`を検査するフロントエンド開発用                                                                                                                                                                            |
-| `configs.commonjs` | `Object` | CommonJS用単一設定                                                                                                                                                                                                                                                          |
+| `configs.commonjs` | `Object` | CommonJS用（配列ではなく、1つの設定オブジェクト）                                                                                                                                                                                                                           |

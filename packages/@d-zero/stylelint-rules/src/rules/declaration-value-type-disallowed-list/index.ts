@@ -28,7 +28,11 @@ export default createRule<Record<string, string[] | Options>>({
 				actual: primary,
 				possible: [
 					validateObjectWithArrayProps(isString),
-					validateObjectWithProps(validateObjectWithArrayProps(isString)),
+					validateObjectWithProps(
+						(value: unknown) =>
+							(Array.isArray(value) && value.every(isString)) ||
+							validateObjectWithArrayProps(isString)(value),
+					),
 				],
 			});
 
