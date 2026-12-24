@@ -1,0 +1,5 @@
+version: 1
+
+rules:
+  - expected: 問い合わせ
+    pattern: 問合せ
