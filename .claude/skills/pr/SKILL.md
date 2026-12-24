@@ -6,7 +6,7 @@ description: プルリクエストの作成とpush（push前の確認、baseの�
 1. `dev`、`main`、`v6`以外のトピックブランチにいることを確認する。baseは、トピックブランチの作成元のブランチ（通常は`dev`）にする。`main`はRelease PRだけをマージするブランチなので、baseにしない。次メジャー系列（v6）だけに入れる変更なら`v6`にする（ルートの`CLAUDE.md`の「ブランチ構成」を参照）。以下、baseのブランチを`<base>`と表記する。
 2. baseの変更を取り込み、コンフリクトを防ぐ。`git fetch origin <base>`を実行し、`git log HEAD..origin/<base> --oneline`でbaseに新しいコミットがないか確認する。ある場合は、pushの前に`git merge origin/<base>`で取り込む。rebaseはしない。worktreeでは、rebase中の`git commit --amend`でhuskyのフックが見つからなくなることがあり、mergeならレビュー済みの履歴がそのまま残る。ドキュメントのコンフリクトは機械的に解決せず、base側で追加された内容を、READMEとJSDocの役割分担の方針に沿って取り込む。
 3. pushの前に、次の確認を実行する（必須。省略しない）。
-   - `yarn lint`、`yarn build`、`yarn test`のうち、このセッションで実行して成功していないものがあれば、続行する前に実行する。baseを取り込んだ場合は、取り込んだ後に再実行する。`yarn lint`は`yarn dedupe --check`、`tsc`、secretlint、actionlintも実行する（actionlintのバイナリがない環境では`yarn lint:check`を使用し、その旨を報告する）。
+   - `yarn build`、`yarn lint`、`yarn test`のうち、このセッションで実行して成功していないものがあれば、続行する前に、この順に実行する（ESLintの設定とテストが、ビルドの結果の`dist`を読み込むため）。baseを取り込んだ場合は、取り込んだ後に再実行する。`yarn lint`は`yarn dedupe --check`、`tsc`、secretlint、actionlintも実行する（actionlintのバイナリがない環境では`yarn lint:check`を使用し、その旨を報告する）。
    - すべて成功しなければならない。失敗した場合は、修正してから続行する。
    - `yarn lint`を実行して、自分の変更と無関係なファイルがPrettierで整形された場合は、コミット時とPrettierのバージョンが異なる可能性がある。無関係な整形は取り込まず、ユーザーに報告する。
 4. `git`コマンドで、現在のトピックブランチの変更をレビューする。

@@ -35,6 +35,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - yarnだけを使用する。npm、pnpm、bun、denoでコマンドを実行しない
 - 常にリポジトリのルートでコマンドを実行する。パッケージのディレクトリに`cd`しない
 - ビルドには`yarn build`だけを使用する。`npx tsc`や`lerna run build --scope`などで個別にビルドしない
+- git worktreeでビルドするときは、`NX_WORKSPACE_ROOT_PATH=<worktreeの絶対パス> yarn build`のように、ルートを必ず指定する。リポジトリの中に作成したworktree（`.claude/worktrees/*`など）で`yarn build`だけを実行すると、Nxがメインのチェックアウトをルートと判定する。ビルドは成功と表示されるが、成果物はメイン側に書き込まれ、worktreeには生成されない
 - 1回のBash呼び出しで実行するコマンドは1つだけにする。`&&`、`;`、改行でコマンドを連結しない。連結すると`settings.json`のpermissionsのパターンに一致せず、毎回ユーザーの承認が必要になる
 - `main`、`dev`、`v6`のブランチで作業もコミットもしない。作業の前に`git branch --show-current`で現在のブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作成する。例外はない（リリースのコミットはRelease PRが生成し、公開後の`dev`への反映は公開処理が自動で行う）
 
