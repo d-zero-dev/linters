@@ -54,8 +54,7 @@
 		"vitest": "5.1.2"
 	},
 	"resolutions": {
-		"baseline-browser-mapping": "^2",
-		"nx/undici": "8.14.1"
+		"baseline-browser-mapping": "^2"
 	},
 	"config": {
 		"commitizen": {
