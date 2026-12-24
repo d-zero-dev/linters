@@ -118,17 +118,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 タスクに応じて、`.claude/skills/`のスキルを参照すること。
 
-| スキル          | パス                                      | 用途                                                                                                                                                                       |
-| --------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| git             | `.claude/skills/git/SKILL.md`             | コミットの作成、メッセージの形式、コミット前の確認、破壊的変更の扱い                                                                                                       |
+| スキル          | パス                                      | 用途                                                                                                                                                        |
+| --------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| git             | `.claude/skills/git/SKILL.md`             | コミットの作成、メッセージの形式、コミット前の確認、破壊的変更の扱い                                                                                        |
 | pr              | `.claude/skills/pr/SKILL.md`              | PRの作成とpush（本文の構成、CIの監視、マージの検知）                                                                                                        |
-| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（PRへの完了コメント、Issueへの報告とクローズ）                                                                                                              |
+| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（PRへの完了コメント、Issueへの報告とクローズ）                                                                                               |
 | analyze-issue   | `.claude/skills/analyze-issue/SKILL.md`   | Issueの種類、深刻度、対象のラベルの判断（Issueの分類が話題になると、自動で読み込まれる）                                                                    |
-| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因を調査してIssueを起票する（`impl`と`pr`で持ち越した問題も、このスキルで起票する）                                                                                      |
-| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画と設計の合意形成                                                                                                                                                       |
-| plan-review     | `.claude/skills/plan-review/SKILL.md`     | planモードで書いた計画のレビュー。別コンテキストのサブエージェントがレビューし、判定が「書き直す」なら計画の全体を書き直して再レビューする（`/plan-review`でだけ起動する） |
-| impl            | `.claude/skills/impl/SKILL.md`            | 合意した計画の実装と検証、持ち越した問題の起票、PRの作成、マージ後の確認                                                                                                   |
-| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PRの確認、公開の監視と検証、失敗したときの対応）                                                                                                         |
-| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）                                                                                                           |
-| product-manager | `.claude/skills/product-manager/SKILL.md` | メンテナンス性と互換性のレビュー、ドキュメントの作成とレビュー                                                                                                             |
-| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | テストの品質のレビュー、カバレッジの改善案の提示                                                                                                                           |
+| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因を調査してIssueを起票する（`impl`と`pr`で持ち越した問題も、このスキルで起票する）                                                                       |
+| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画と設計の合意形成                                                                                                                                        |
+| impl            | `.claude/skills/impl/SKILL.md`            | 合意した計画の実装と検証、持ち越した問題の起票、PRの作成、マージ後の確認。`/impl Stylelintのbugを片付けて`のように、Issueの番号か種類を指定しても起動できる |
+| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PRの確認、公開の監視と検証、失敗したときの対応）                                                                                          |
+| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）                                                                                            |
+| product-manager | `.claude/skills/product-manager/SKILL.md` | メンテナンス性と互換性のレビュー、ドキュメントの作成とレビュー                                                                                              |
+| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | テストの品質のレビュー、カバレッジの改善案の提示                                                                                                            |
