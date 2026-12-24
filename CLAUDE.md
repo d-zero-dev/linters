@@ -48,7 +48,7 @@ D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Le
 | `v6`     | 次メジャー（v6）の系列。開発と公開を同じブランチで行い、プレリリース（`alpha`）だけを出す。`dev`の変更は自動では入らない。取り込むかはユーザーが決める   |
 
 - リリースは Release PR（`Release vX.Y.Z`）で行う。利用者に影響する変更が3日たつと、`Release PR`ワークフローが系列ごとに作る。マージで`Publish`ワークフローが、全パッケージを OIDC Trusted Publishing（provenance 付き）で公開し、タグを付ける。`dev`の Release PR は`main`へ、`v6`の Release PR は`v6`へマージする。手順は`.claude/skills/npm-publish/SKILL.md`
-- Release PR は、`main`（現行系列）では人間の Approve が2件必要で、`v6`では1件。Approve と Full CI のあと、自動でマージされる。Approve するのは公開の承認
+- Release PR には、`main`（現行系列）でも`v6`でも、人間の Approve が2件要る。2件の Approve と Full CI のあと、自動でマージされる。`v6`では、GitHub の設定上は1件でも手動でマージできるが、2件そろうまでマージしない。Approve するのは公開の承認
 - バージョン、`CHANGELOG.md`、`lerna.json`の版、タグは Release PR と公開処理が生成する。手で上げない。タグは公開処理の GitHub App だけが作る。Release PR には push しない
 - `v6`を`dev`/`main`にマージするのは、`v6`を正式版にするときだけ（手順は`dev`の`.claude/skills/major-rotation/SKILL.md`）
 - `Fixes #N`が issue を閉じるのはデフォルトブランチ（`dev`）へのマージだけ。`v6`への PR では`merged`スキルが手で閉じる
