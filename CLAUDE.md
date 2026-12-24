@@ -35,6 +35,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - yarnだけを使用する。npm、pnpm、bun、denoでコマンドを実行しない
 - 常にリポジトリのルートでコマンドを実行する。パッケージのディレクトリに`cd`しない
 - ビルドには`yarn build`だけを使用する。`npx tsc`や`lerna run build --scope`などで個別にビルドしない
+- git worktreeでビルドするときは、`NX_WORKSPACE_ROOT_PATH=<worktreeの絶対パス> yarn build`のように、ルートを必ず指定する。リポジトリの中に作成したworktree（`.claude/worktrees/*`など）で`yarn build`だけを実行すると、Nxがメインのチェックアウトをルートと判定する。ビルドは成功と表示されるが、成果物はメイン側に書き込まれ、worktreeには生成されない
 - 1回のBash呼び出しで実行するコマンドは1つだけにする。`&&`、`;`、改行でコマンドを連結しない。連結すると`settings.json`のpermissionsのパターンに一致せず、毎回ユーザーの承認が必要になる
 - `main`、`dev`、`v6`のブランチで作業もコミットもしない。作業の前に`git branch --show-current`で現在のブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作成する。例外はない（リリースのコミットはRelease PRが生成し、公開後の`dev`への反映は公開処理が自動で行う）
 
@@ -118,16 +119,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 タスクに応じて、`.claude/skills/`のスキルを参照すること。
 
-| スキル          | パス                                      | 用途                                                                                                                                                                       |
-| --------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| git             | `.claude/skills/git/SKILL.md`             | コミットの作成、メッセージの形式、コミット前の確認、破壊的変更の扱い                                                                                                       |
-| pr              | `.claude/skills/pr/SKILL.md`              | PRの作成とpush（本文の構成、CIの監視）                                                                                                                                     |
-| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（PRへの完了コメント、Issueへの報告とクローズ）                                                                                                              |
-| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因を調査してIssueを起票する（`impl`と`pr`で持ち越した問題も、このスキルで起票する）                                                                                      |
-| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画と設計の合意形成                                                                                                                                                       |
-| plan-review     | `.claude/skills/plan-review/SKILL.md`     | planモードで書いた計画のレビュー。別コンテキストのサブエージェントがレビューし、判定が「書き直す」なら計画の全体を書き直して再レビューする（`/plan-review`でだけ起動する） |
-| impl            | `.claude/skills/impl/SKILL.md`            | 合意した計画の実装と検証、持ち越した問題の起票、PRの作成、マージ後の確認                                                                                                   |
-| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PRの確認、公開の監視と検証、失敗したときの対応）                                                                                                         |
-| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）                                                                                                           |
-| product-manager | `.claude/skills/product-manager/SKILL.md` | メンテナンス性と互換性のレビュー、ドキュメントの作成とレビュー                                                                                                             |
-| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | テストの品質のレビュー、カバレッジの改善案の提示                                                                                                                           |
+| スキル          | パス                                      | 用途                                                                                                                                                        |
+| --------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| git             | `.claude/skills/git/SKILL.md`             | コミットの作成、メッセージの形式、コミット前の確認、破壊的変更の扱い                                                                                        |
+| pr              | `.claude/skills/pr/SKILL.md`              | PRの作成とpush（本文の構成、CIの監視、マージの検知）                                                                                                        |
+| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（PRへの完了コメント、Issueへの報告とクローズ）                                                                                               |
+| analyze-issue   | `.claude/skills/analyze-issue/SKILL.md`   | Issueの種類、深刻度、対象のラベルの判断（Issueの分類が話題になると、自動で読み込まれる）                                                                    |
+| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因を調査してIssueを起票する（`impl`と`pr`で持ち越した問題も、このスキルで起票する）                                                                       |
+| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画と設計の合意形成                                                                                                                                        |
+| impl            | `.claude/skills/impl/SKILL.md`            | 合意した計画の実装と検証、持ち越した問題の起票、PRの作成、マージ後の確認。`/impl Stylelintのbugを片付けて`のように、Issueの番号か種類を指定しても起動できる |
+| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PRの確認、公開の監視と検証、失敗したときの対応）                                                                                          |
+| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）                                                                                            |
+| product-manager | `.claude/skills/product-manager/SKILL.md` | メンテナンス性と互換性のレビュー、ドキュメントの作成とレビュー                                                                                              |
+| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | テストの品質のレビュー、カバレッジの改善案の提示                                                                                                            |
