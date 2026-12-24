@@ -1,7 +1,7 @@
 ---
 name: analyze-issue
 argument-hint: '[Issueの番号か種類]'
-description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（severity）、対象（Area）のラベルを、決まった基準で判断する。「このbugの深刻度は？」「StylelintのIssueを挙げて」「Issueを分類して」のように、Issueの分類、優先度、種類での絞り込みが話題になったときに使用する。create-issueとimplからは必ず呼び出す。`/analyze-issue`だけなら、ラベルが不足している未解決のIssueをまとめて分類する
+description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（severity）、対象（Area）、系列のラベルを、決まった基準で判断する。「このbugの深刻度は？」「StylelintのIssueを挙げて」「Issueを分類して」のように、Issueの分類、優先度、種類での絞り込みが話題になったときに使用する。create-issueとimplからは必ず呼び出す。`/analyze-issue`だけなら、ラベルが不足している未解決のIssueをまとめて分類する
 ---
 
 対象のIssue：$ARGUMENTS
@@ -18,8 +18,8 @@ description: GitHubのIssueの種類（bug、enhancementなど）、深刻度（
 - `/analyze-issue`だけ：人が作成した未解決のIssueのうち、ラベルが不足しているものをすべて分類する（手順1〜5）
 - 番号の指定：そのIssueだけを分類する（手順1〜5）
 - 質問（「このbugの深刻度は？」「StylelintのIssueを挙げて」）：次の基準で答える。ラベルを変更したほうがよければ、そう提案する
-- `create-issue`から：下書きの種類、深刻度、対象と、深刻度の根拠を決めて戻る。ラベルは、`create-issue`がIssueの作成と同時に付ける
-- `impl`から：依頼の言葉を種類、深刻度、対象の条件に置き換え、当てはまる未解決のIssueを集めて戻る。ラベルがそろっているIssueは、そのラベルで選ぶ。ラベルが不足しているIssueと、ラベルで表せない条件は、題名と本文を読んで判断する。不足しているラベルと、基準に合わないと分かったラベルは、`impl`が計画に記載し、計画が承認されてから変更する
+- `create-issue`から：下書きの種類、深刻度、対象、系列と、深刻度の根拠を決めて戻る。ラベルは、`create-issue`がIssueの作成と同時に付ける
+- `impl`から：依頼の言葉を種類、深刻度、対象、系列の条件に置き換え、当てはまる未解決のIssueを集めて戻る。ラベルがそろっているIssueは、そのラベルで選ぶ。ラベルが不足しているIssueと、ラベルで表せない条件は、題名と本文を読んで判断する。不足しているラベルと、基準に合わないと分かったラベルは、`impl`が計画に記載し、計画が承認されてから変更する
 
 `create-issue`と`impl`から呼び出された場合は、「手順」の節のうち1だけを実行する。`impl`に渡すIssueは、`gh issue list --state open --limit 200 --json number,title,labels,author`の全件から選ぶ。
 
@@ -55,10 +55,18 @@ CIとテストの`bug`も同じ順で決める。毎回失敗してPRが止ま�
 - 特定のリンターに決まらない文書のIssueには付けない
 - 合うラベルがなければ、近いもので代用せずに付けないでおく。同じラベルが必要なIssueが2件以上になったら、新しいラベルの名前と説明を提案し、承認されてから、色と説明の書き方を既存のラベルに揃えて`gh label create`で作成する
 
+# 系列（修正する系列。最低1つ）
+
+`v<番号>`のラベル。現在の系列は`v5`（`dev`）と`v6`（`v6`ブランチ、次メジャー）である。系列とブランチの対応は`.github/release-lines.json`に従う。`dev`の番号は、そのバージョンのメジャーである。
+
+- 修正する（変更を入れる）系列に付ける。`git fetch origin`の後、`git show origin/<branch>:<file>`と`git grep <語> origin/<branch>`で系列ごとにコードを確認し、1つのブランチだけを見て決めない
+- 現行（`dev`）と次メジャーの両方にある問題には、現行のラベルだけを付ける。次メジャーには、現行を取り込むマージで修正が入るためである。次メジャーのラベルは、次メジャーにだけある問題と、次メジャーにだけ入れる変更に付ける
+- 旧系列（`previous`）には、現行の修正が入らない。旧系列にも同じ問題があれば、旧系列のラベルも付ける。ただし、その系列が受け取る修正（`SECURITY.md`）と、`ci`のIssueだけに限る
+
 # 手順
 
 1. `gh label list --limit 100`で、ラベルの名前と説明を読む
-2. 対象を決める。番号が指定されていなければ、`gh issue list --state open --limit 200 --json number,title,labels,author`から、botが作成したもの（`author.is_bot`が`true`）と、種類、深刻度、対象がそろっているものを除く
-3. 1件ずつ全文を読み、種類、深刻度、対象の順に決め、理由を1行で記載する。もう起きないと分かったIssueは、根拠を記載して、クローズを提案する
+2. 対象を決める。番号が指定されていなければ、`gh issue list --state open --limit 200 --json number,title,labels,author`から、botが作成したもの（`author.is_bot`が`true`）と、種類、深刻度、対象、系列がそろっているものを除く
+3. 1件ずつ全文を読み、種類、深刻度、対象、系列の順に決め、理由を1行で記載する。もう起きないと分かったIssueは、根拠を記載して、クローズを提案する
 4. 一覧（番号、題名、現在のラベル、付けるもの、外すもの、理由）を提示し、同意を得る
 5. `gh issue edit <n> --add-label "<label>" --remove-label "<label>"`で変更する。`gh issue view <n> --json labels`で読み込み直し、一覧と一致することを確認して報告する
