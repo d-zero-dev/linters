@@ -5,6 +5,8 @@ import path from 'node:path';
 import { commands } from './commands.js';
 import { defaultMapping } from './default-mapping.js';
 
+export { defaultMapping } from './default-mapping.js';
+
 export interface DirectoryOptions {
 	/**
 	 * ファイルを検索するディレクトリ

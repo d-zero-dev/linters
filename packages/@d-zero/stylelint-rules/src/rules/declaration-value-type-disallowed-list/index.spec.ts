@@ -76,3 +76,49 @@ describe('length-pattern', () => {
 		expect(warnings).toHaveLength(0);
 	});
 });
+
+describe('options', () => {
+	test('arrays and objects can be mixed', async () => {
+		const {
+			// @ts-ignore
+			results: [{ warnings, invalidOptionWarnings }],
+		} = await lint({
+			code: '* { outline-offset: 10px; flex-grow: 2; line-height: 3 }',
+			config: config({
+				length: ['/[0-9]+px/'],
+				number: {
+					ignoreProperties: ['line-height'],
+					patterns: ['/[0-9]+/'],
+				},
+			}),
+		});
+
+		expect(invalidOptionWarnings).toHaveLength(0);
+		expect(warnings).toMatchObject([
+			{
+				text: 'Unexpected value "10px" for type "length" (@d-zero/declaration-value-type-disallowed-list)',
+			},
+			{
+				text: 'Unexpected value "2" for type "number" (@d-zero/declaration-value-type-disallowed-list)',
+			},
+		]);
+	});
+
+	test('arrays mixed with objects must contain only strings', async () => {
+		const {
+			// @ts-ignore
+			results: [{ warnings, invalidOptionWarnings }],
+		} = await lint({
+			code: '* { outline-offset: 10px; flex-grow: 2 }',
+			config: config({
+				length: [10],
+				number: {
+					patterns: ['/[0-9]+/'],
+				},
+			}),
+		});
+
+		expect(invalidOptionWarnings).toHaveLength(1);
+		expect(warnings).toHaveLength(0);
+	});
+});

@@ -1,5 +1,24 @@
 import type { CommandMappings } from './types.js';
 
+/**
+ * ファイルの拡張子ごとに、実行するコマンドを定義したデフォルトの設定。
+ *
+ * 設定を生成する関数の第2引数を指定すると、このデフォルトの設定は使用されない。
+ * 一部の拡張子だけを追加・変更するときは、この設定を展開してから上書きする。
+ * @example
+ * ```js
+ * import lintStagedConfigGenerator, { defaultMapping } from '@d-zero/lint-staged-config';
+ *
+ * export default lintStagedConfigGenerator(
+ * 	{},
+ * 	{
+ * 		...defaultMapping,
+ * 		// JSONファイルには`prettier`だけを実行する
+ * 		json: ['prettier'],
+ * 	},
+ * );
+ * ```
+ */
 export const defaultMapping: CommandMappings = {
 	astro: ['eslint', 'markuplint', 'prettier', 'cspell'],
 	cjs: ['eslint', 'prettier', 'cspell'],

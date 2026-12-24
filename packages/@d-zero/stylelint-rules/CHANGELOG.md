@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
+
+### Bug Fixes
+
+* **stylelint-rules:** accept arrays and objects in the same option ([0f94d58](https://github.com/d-zero-dev/linters/commit/0f94d589caec8df9f627758036166d1804dc0abd))
+
+
 ## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
 
 **Note:** Version bump only for package @d-zero/stylelint-rules

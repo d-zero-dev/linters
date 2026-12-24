@@ -1,6 +1,6 @@
 # `@d-zero/textlint-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/textlint-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/textlint-config
 
 ## 使い方
 
-`.textlintrc.js`を作成し、設定を読み込みエクスポートします。
+`.textlintrc.js`を作成し、設定を読み込んでエクスポートします。
 
 ```js
 module.exports = {
@@ -24,8 +24,26 @@ module.exports = {
 module.exports = {
 	...require('@d-zero/textlint-config'),
 	rules: {
-		// 例: `no-todo`ルールを無効化
+		// 例: `no-todo`ルールを無効にする
 		'no-todo': false,
+	},
+};
+```
+
+### 表記の統一
+
+`textlint-rule-prh`が依存に含まれているので、追加でインストールしなくても`prh`ルールを設定できます。
+
+```js
+const config = require('@d-zero/textlint-config');
+
+module.exports = {
+	...config,
+	rules: {
+		...config.rules,
+		prh: {
+			rulePaths: ['./prh.yaml'],
+		},
 	},
 };
 ```

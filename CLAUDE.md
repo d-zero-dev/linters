@@ -4,117 +4,131 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 概要
 
-D-ZERO 株式会社の Lint/Formatter 設定パッケージ群を管理する Lerna + Yarn Workspaces のモノレポ。`@d-zero/`スコープ配下に各種 lint ツールの共有設定とカスタムプラグインを配置し、npm に publish する（fixed バージョンモード）。
+株式会社ディーゼロのリンターとフォーマッターの設定パッケージを管理する、LernaとYarn Workspacesのモノレポ。共有設定とカスタムプラグインを、`@d-zero/`スコープのパッケージとしてnpmに公開する。バージョンは全パッケージで共通（Lernaのfixedモード）。
 
 ## プロジェクト構成
 
-作業前に以下のファイルを確認し、プロジェクトの状態を把握すること:
+作業の前に次のファイルを確認し、プロジェクトの状態を把握すること。
 
-- `package.json` — scripts、devDependencies、Volta（Node/Yarn バージョン）
-- `lerna.json` — fixed バージョンモード、`packages/@d-zero/*`
-- `README.md` — 各パッケージの役割一覧
-- `tsconfig.json` — TypeScript 設定（`@d-zero/tsconfig`を継承）
-- `eslint.config.js` — ルートの ESLint 設定
-- `cspell.json` — スペルチェック辞書
-- `.github/renovate.json` — 依存更新設定
+- `package.json`：scripts、devDependencies、Volta（Node.jsとYarnのバージョン）
+- `lerna.json`：共通のバージョン、対象のパッケージ（`packages/@d-zero/*`）
+- `README.md`：各パッケージの役割
+- `tsconfig.json`：TypeScriptの設定（`@d-zero/tsconfig`を継承）
+- `eslint.config.js`：ルートのESLintの設定
+- `cspell.json`：スペルチェックの辞書
+- `.github/renovate.json`：依存関係の更新の設定
 
-各パッケージの構成・依存関係は`packages/@d-zero/*/package.json`を参照すること。
+各パッケージの構成と依存関係は、`packages/@d-zero/*/package.json`を参照すること。
 
 ## コマンド
 
-- `yarn build` — 全パッケージビルド（`lerna run build`）
-- `yarn test` — Vitest によるテスト実行
-- `yarn lint` — tsc/eslint/prettier/textlint/cspell/secretlint/actionlint を直列実行
-- `yarn lint:check` — CI 用（書き換えず検査だけ。actionlint を除く）
-- `yarn release`系 — `lerna version --no-push`。リリースラインの`v5`/`v6`でだけ実行し、`dev`では実行しない。手順は`.claude/skills/npm-publish/SKILL.md`参照
-- `yarn commit`/`yarn co` — Commitizen 経由のコミット作成
+- `yarn build`：全パッケージをビルドする（`lerna run build`）
+- `yarn test`：Vitestでテストを実行する
+- `yarn lint`：`yarn dedupe --check`、tsc、ESLint、Prettier、textlint、CSpell、secretlint、actionlintを順に実行する
+- `yarn lint:check`：CI用。ファイルを書き換えずに検査だけを実行する（actionlintを除く）
+- `yarn commit`、`yarn co`：Commitizenでコミットを作成する
+
+リリースは、自動生成のRelease PRで行う。バージョンやタグを手動で作成せず、`lerna version`も手動で実行しない（`yarn release`などのscriptsはない）。手順は`.claude/skills/npm-publish/SKILL.md`を参照すること。
 
 ### コマンド制約
 
-- **yarn のみ使用**: npm/pnpm/bun/deno によるコマンド実行は禁止
-- **パッケージディレクトリに cd しない**: 常にリポジトリルートから実行
-- **ビルドは`yarn build`のみ**: `npx tsc`、`lerna run build --scope`等の個別指定は禁止
-- **コマンドの連続実行禁止**: `&&`、`;`、改行によるコマンド連結をしない。1回の Bash 呼び出しで1コマンドのみ実行する。連結されたコマンドは settings.json の permissions allow/deny でパターンマッチできず、毎回ユーザーの手動承認が必要になり効率が大幅に低下する
-- **main / dev / v5 / v6 ブランチでの作業・コミット禁止**: 作業開始前に`git branch --show-current`で現ブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作ってから作業する（リリースラインでの`dev`の取り込みマージとリリースコミットを除く。`.claude/skills/npm-publish/SKILL.md`）
+- yarnだけを使用する。npm、pnpm、bun、denoでコマンドを実行しない
+- 常にリポジトリのルートでコマンドを実行する。パッケージのディレクトリに`cd`しない
+- ビルドには`yarn build`だけを使用する。`npx tsc`や`lerna run build --scope`などで個別にビルドしない
+- git worktreeでビルドするときは、`NX_WORKSPACE_ROOT_PATH=<worktreeの絶対パス> yarn build`のように、ルートを必ず指定する。リポジトリの中に作成したworktree（`.claude/worktrees/*`など）で`yarn build`だけを実行すると、Nxがメインのチェックアウトをルートと判定する。ビルドは成功と表示されるが、成果物はメイン側に書き込まれ、worktreeには生成されない
+- 1回のBash呼び出しで実行するコマンドは1つだけにする。`&&`、`;`、改行でコマンドを連結しない。連結すると`settings.json`のpermissionsのパターンに一致せず、毎回ユーザーの承認が必要になる
+- `main`、`dev`、`v6`のブランチで作業もコミットもしない。作業の前に`git branch --show-current`で現在のブランチを確認し、これらのブランチにいる場合は`git switch -c <topic>`でトピックブランチを作成する。例外はない（リリースのコミットはRelease PRが生成し、公開後の`dev`への反映は公開処理が自動で行う）
 
 ## ブランチ構成
 
-| ブランチ | 役割                                                                                             |
-| -------- | ------------------------------------------------------------------------------------------------ |
-| `dev`    | デフォルトブランチ。Renovate の更新と通常の PR が入る。ここからはリリースしない                  |
-| `v5`     | 現行メジャー（v5）のリリースライン。`latest` dist-tag はここから出る                             |
-| `v6`     | 次メジャー（v6）の開発・リリースライン。`alpha` dist-tag はここから出る。`dev`と`v5`を取り込む   |
-| `main`   | 現行メジャーの最新リリースを指す。`v5`のリリース後に`v5`へ fast-forward する。直接コミットしない |
+系列（1つのメジャーバージョンの開発と公開の流れ）は、`.github/release-lines.json`で定義している。
 
-- リリースは`v5`/`v6`で`yarn release`（`lerna version --no-push`）→ コミットとタグを push → タグ（`v*`）の push で`.github/workflows/publish.yml`が`lerna publish from-package`（npm に無い版のパッケージを publish する）を OIDC Trusted Publishing（provenance 付き）で実行する
-- `dev`の変更は自動では`v5`に入らない。`dev`にマージした修正を現行メジャーで出すには、`dev`を`v5`にローカルでマージしてからリリースする。何を取り込むかはユーザーが決める
-- `v5`のリリース後は、`v5`を`dev`と`main`に取り込む。`dev`へは`dev`から切ったトピックブランチに`v5`をマージして PR にする（`v5`を head にした PR は、ブランチの更新で未リリースの`dev`の変更を`v5`に入れてしまう）。`main`は`v5`への fast-forward。これで`dev`のバージョン・CHANGELOG・リリース用の設定が`v5`とずれない
-- `v6`は`dev`と`v5`をマージで取り込む（`v6`を`dev`/`v5`/`main`にマージしない）
-- `Fixes #N`が issue を閉じるのはデフォルトブランチ（`dev`）へのマージだけ。`v5`/`v6`への PR では`merged`スキルが手で閉じる
-- `dev`の CI（`test.yml`）は`main`/`dev`向けの PR にしか起動しない。`v5`向けの PR には CI が付かない（`v6`は`v*`向け PR でも起動する）
+| ブランチ | 役割                                                                                                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dev`    | デフォルトブランチ。現行系列（v5）の開発ブランチ。Renovateの更新と通常のPRを、マージキューを経由してマージする                                                                 |
+| `main`   | 現行系列の公開ブランチ。自動生成のRelease PRだけをマージし、直接コミットしない。マージするとnpmに公開され（`latest`）、公開後に`main`が`dev`に反映される                       |
+| `v6`     | 次メジャー系列（v6）のブランチ。開発と公開を同じブランチで行い、プレリリース（`alpha`）だけを公開する。`dev`の変更は自動では取り込まれない。取り込むかどうかはユーザーが決める |
+
+- リリースはRelease PR（`Release vX.Y.Z`）で行う。利用者に影響する変更が未公開のまま3日経過すると、`Release PR`ワークフローが系列ごとにRelease PRを作成する。`dev`のRelease PRは`main`に、`v6`のRelease PRは`v6`にマージする
+- Release PRをマージすると、`Publish`ワークフローがOIDC Trusted Publishing（provenance付き）でパッケージを公開し、タグを作成する。正式版では変更のあったパッケージだけを、プレリリースでは全パッケージを公開する。手順は`.claude/skills/npm-publish/SKILL.md`を参照すること
+- Release PRのマージには、`main`（現行系列）でも`v6`でも、人間のApproveが2件必要。2件のApproveがあり、Full CIが成功すると、自動でマージされる。`v6`では、GitHubの設定上は1件でも手動でマージできるが、2件になるまでマージしない。Approveは公開の承認を意味する
+- パッケージと`lerna.json`のバージョン、`CHANGELOG.md`、タグは、Release PRと公開処理が生成する。手動で変更しない。タグを作成するのは公開処理のGitHub Appだけ。Release PRにはpushしない
+- `v6`を`dev`や`main`にマージするのは、`v6`を正式版にするときだけ（`.claude/skills/major-rotation/SKILL.md`を参照）
+- `Fixes #N`でIssueが自動的にクローズされるのは、デフォルトブランチ（`dev`）にマージしたときだけ。`v6`へのPRでは、`merged`スキルがIssueをクローズする
+- CI（`test.yml`）は、`dev`、`v6`、`main`へのPRで実行される。必須のチェックは、`dev`へのPRでは`ci-ok`と`lines-check`、`v6`へのPRでは`ci-ok`、`lines-check`、`full-ci-ok`
+- Full CI（`full-ci.yml`。UbuntuとmacOS）は、Release PR（`release`ラベル）とNightlyで実行される
 
 ## パッケージ依存関係
 
-カスタムルール／プラグインが対応する設定パッケージから参照される構造:
+次のパッケージは、ほかの`@d-zero/*`パッケージに依存している。`A ← B`は、BがAに依存していることを示す。
 
 - `@d-zero/csstree-scss-syntax` ← `@d-zero/stylelint-rules` ← `@d-zero/stylelint-config`
 - `@d-zero/eslint-plugin` ← `@d-zero/eslint-config`
 - `@d-zero/cz-config` ← `@d-zero/commitlint-config`
 
-その他の`*-config`パッケージ（`cspell-config`, `lint-staged-config`, `markuplint-config`, `prettier-config`, `pug-lint-config`, `textlint-config`）は独立しており、相互依存はない。コミット順序は`.claude/skills/git/SKILL.md`のティア表を参照。
+そのほかのパッケージ（`cspell-config`、`lint-staged-config`、`markuplint-config`、`prettier-config`、`pug-lint-config`、`textlint-config`）は独立している。コミットの順序は、`.claude/skills/git/SKILL.md`の「パッケージのコミット順序」を参照すること。
 
 ## 依存関係の追加
 
-- バージョンは固定で追加する（`yarn add foo@1.2.3`）。`^`/`~`を付けない
-- **追加したら`.github/renovate.json`の`packageRules`を確認する**。そのパッケージが既存の`groupName`グループに入るべきか、新しいグループを作るべきかを判断する
-  - `config:recommended`は`group:monorepos`を含むため、**同一 monorepo から公開されるパッケージ群は設定なしで自動的に束ねられる**。手で書く必要はない
-  - 手当てが必要なのは Renovate が推測できない**ベンダー横断の結合**（本体と型定義のペア、peer dependency で結ばれた別ベンダーのパッケージ、自前の`@d-zero/*`パッケージ群など）
-  - 判断基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ`groupName`にまとめる
-- グループ化を怠ると、Renovate が個別に PR を作り、片方だけマージされた中間状態で CI が赤になる。結果として**両方の PR がマージできなくなる**
-- グルーピングの現状は`git branch -r --list 'origin/renovate/*'`で確認できる。`*-monorepo`サフィックスのブランチは`group:monorepos`による自動グループ
+- バージョンを固定して追加する（`yarn add foo@1.2.3`）。`^`や`~`は付けない
+- 追加したら`.github/renovate.json`の`packageRules`を確認し、既存の`groupName`に追加するか、新しいグループを作成するかを判断する
+  - 同じモノレポから公開されているパッケージは、`config:recommended`に含まれる`group:monorepos`で自動的にグループ化されるので、設定は不要
+  - 設定が必要なのは、Renovateが関連を判別できない組み合わせ。本体と型定義、peer dependencyの関係にある別の開発元のパッケージ、自社の`@d-zero/*`パッケージなどが当てはまる
+  - 片方だけバージョンを上げるとビルドか型チェックが失敗する組み合わせは、同じ`groupName`にまとめる
+- グループ化しないと、RenovateがパッケージごとにPRを作成する。片方だけを更新した状態ではCIが失敗するので、どちらのPRもマージできなくなる
+- 現在のグループは`git branch -r --list 'origin/renovate/*'`で確認できる。名前が`-monorepo`で終わるブランチは、`group:monorepos`によるグループ
 
 ## ドキュメント原則
 
-- コードには How、テストコードには What、コミットログには Why、コードコメントには Why not（必要なら Why も）を書く
-- JSDoc は公開 API の API ユーザー向け文書（WHAT/HOW/WHY + `@example`必須）。非公開 API は必須にしない
-- 実装計画由来の相対概念（Phase/Step 番号、「本 PR」「今回」「旧実装」「導入予定」）を JSDoc・テスト名・ドキュメントに書かない。コードコメント・JSDoc・テスト名に issue/PR 番号も書かず、理由そのものを書く（例外は PR 本文とコミットメッセージ）
+- コードにはHow、テストコードにはWhat、コミットログにはWhy、コードコメントにはWhy not（必要ならWhyも）を書く
+- JSDocは、公開APIの利用者に向けて書く。何をするか、どう使うか、なぜ必要かを説明し、`@example`を必ず付ける。非公開APIでは必須にしない
+- 実装の経緯を知らないと意味が分からない表現（PhaseやStepの番号、「本PR」「今回」「旧実装」「導入予定」）を、JSDoc、テスト名、ドキュメントに書かない。コードコメント、JSDoc、テスト名には、IssueやPRの番号ではなく理由そのものを書く。PR本文とコミットメッセージは例外
 
 ## 判断基準
 
-- **変更・修正・レビュー指摘を採用するかは 2 つで決める**: 共有設定・カスタムルールとして、利用側リポジトリで D-Zero のフロントエンドガイドライン（`d-zero-dev/frontend-guidelines`）どおりの lint/format 結果になること（誤検知と見逃しがなく、利用側の lint・ビルドが通る）。製品の振る舞いでない変更（tooling・docs・CI・skills）では「宣言した意図に対する正しさ」と「既存コードとの一貫性」。実装コスト、diff の大きさ、影響件数、「軽微」は基準ではなく、スキップ・先送り・質問の理由にならない
-- **基準が決めることは聞かずにやる**。質問は、基準が決めないことと、リポジトリ外への書き込みのためにある（質問の種別は`impl`スキルが定める）。Claude は「持ち越す」「スキップする」「そのままにする」を自分で決めない。それらは質問に対するユーザーの回答としてだけ存在し、「あとで」「別 PR で」「意図的に変更しない」と書く応答・PR 本文・コミットは、その質問と回答を指せなければならない
-- **レビュー指摘は直すか、証拠を添えてユーザーに出す**。「false positive」「元からあった」「意図どおり」はユーザーに対して主張することであって、Claude が 1 人で指摘を閉じる手段ではない
+変更や修正をするかどうか、レビューの指摘を採用するかどうかは、次の基準で判断する。
+
+- 共有設定とカスタムルールの変更：利用側リポジトリのlintとformatの結果が、ディーゼロのフロントエンドガイドライン（`d-zero-dev/frontend-guidelines`）どおりになること。誤検知と見逃しがなく、利用側のlintとビルドが成功すること
+- パッケージの振る舞いに関わらない変更（ツール、ドキュメント、CI、スキル）：変更の目的を正しく満たし、既存のコードと一貫していること
+
+実装コスト、diffの大きさ、影響する件数、軽微かどうかは、基準に含めない。スキップ、後回し、質問の理由にもしない。
+
+基準で判断できることは、質問せずに実行する。質問するのは、基準では判断できない場合と、リポジトリの外に書き込む場合だけにする（質問の種別は`impl`スキルを参照）。「持ち越す」「スキップする」「そのままにする」は、Claudeの判断で選択せず、ユーザーに質問して決めてもらう。応答、PR本文、コミットに「あとで」「別PRで」「意図的に変更しない」と書く場合は、その根拠となる質問と回答を示せるようにする。
+
+レビューの指摘は修正する。修正が不要だと判断した場合は、根拠とともにユーザーに提示する。「false positive」「元からあった」「意図どおり」を理由に、Claudeの判断だけで指摘を却下しない。
 
 ## セキュリティ
 
 ### 機密情報の取り扱い
 
-- `.env`、`.env.*`等の機密ファイルを読み取り・編集・コミットしない（機密ファイルの判断は`.gitignore`を参考にすること）
-- コミット前に`git diff --staged`で機密情報（API キー、トークン、パスワード、企業名、顧客情報）が含まれていないか確認する
-- **サンプル値は予約済み慣例に従う**: ドメインは`example.com`/`*.example`/`*.test`等（RFC 2606/6761）、IP は TEST-NET。実在の無関係ドメイン、未取得の創作ドメイン、案件識別子、実データ・実コーパスの断片を成果物に残さない（詳細は`.claude/skills/git/SKILL.md`のサンプル値慣例チェック）
-- 環境変数やシークレットをコード内にハードコードしない
+- `.env`、`.env.*`などの機密ファイルを読み取らず、編集もコミットもしない（機密ファイルかどうかは`.gitignore`を参考に判断する）
+- コミットの前に`git diff --staged`で、機密情報（APIキー、トークン、パスワード、企業名、顧客情報）が含まれていないか確認する
+- サンプル値には、例示用に予約された値を使用する。ドメインは`example.com`、`*.example`、`*.test`など（RFC 2606、RFC 6761）、IPアドレスはTEST-NET。無関係な実在のドメイン、登録されていない架空のドメイン、案件の識別子、実際のデータや文章の一部を成果物に残さない（詳細は`.claude/skills/git/SKILL.md`の「サンプル値の確認」）
+- 環境変数の値やシークレットをコードにハードコードしない
 
 ### サプライチェーン保護
 
-- **yarn dlx は完全禁止**: ローカルパッケージを使わずリモートから直接実行するため、サプライチェーン攻撃に脆弱
-- **npx は原則使わない**: package.json の scripts で定義されたコマンドを`yarn <script>`で実行すること
-- 新しい依存パッケージの追加は慎重に。既存の依存で解決できないか先に確認する
-- `yarn add`する前にパッケージの信頼性（ダウンロード数、メンテナンス状況、既知の脆弱性）を確認する
-- `yarn add`する場合はバージョンを固定する（例: `yarn add foo@1.2.3`）
-- lockfile（yarn.lock）の手動編集は禁止
+- `yarn dlx`は使用禁止。ローカルのパッケージを使用せず、リモートのコードを直接実行するので、サプライチェーン攻撃を受けやすい
+- `npx`は原則として使用しない。`package.json`のscriptsに定義されたコマンドを、`yarn <script>`で実行する
+- 新しい依存パッケージは慎重に追加する。先に、既存の依存パッケージで解決できないか確認する
+- `yarn add`を実行する前に、パッケージの信頼性（ダウンロード数、メンテナンス状況、既知の脆弱性）を確認する
+- `yarn add`ではバージョンを固定する（例：`yarn add foo@1.2.3`）
+- ロックファイル（`yarn.lock`）を手動で編集しない
 
 ## スキル
 
-タスクに応じて`.claude/skills/`配下のスキルを参照すること。
+タスクに応じて、`.claude/skills/`のスキルを参照すること。
 
-| スキル          | パス                                      | 用途                                                                       |
-| --------------- | ----------------------------------------- | -------------------------------------------------------------------------- |
-| git             | `.claude/skills/git/SKILL.md`             | コミット作成・メッセージ形式・事前チェック・破壊的変更の扱い               |
-| pr              | `.claude/skills/pr/SKILL.md`              | プルリクエストの作成とプッシュ（本文の節構成、CI 監視）                    |
-| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（外部作者への完了コメント、issue への報告）                 |
-| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因まで調べて Issue を起票する（持ち越しの引き継ぎ先）                    |
-| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画・設計の合意形成                                                       |
-| impl            | `.claude/skills/impl/SKILL.md`            | 合意済み計画の実装・検証・持ち越しの Issue 化・PR 作成・マージ後の台帳確認 |
-| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | npm パッケージのリリース                                                   |
-| product-manager | `.claude/skills/product-manager/SKILL.md` | リポジトリ分析、ドキュメント生成・レビュー、PR レビュー                    |
-| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | コードレビュー、テスト品質チェック、カバレッジ改善                         |
+| スキル          | パス                                      | 用途                                                                                                                                                        |
+| --------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| git             | `.claude/skills/git/SKILL.md`             | コミットの作成、メッセージの形式、コミット前の確認、破壊的変更の扱い                                                                                        |
+| pr              | `.claude/skills/pr/SKILL.md`              | PRの作成とpush（本文の構成、CIの監視、マージの検知）                                                                                                        |
+| merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（PRへの完了コメント、Issueへの報告とクローズ）                                                                                               |
+| analyze-issue   | `.claude/skills/analyze-issue/SKILL.md`   | Issueの種類、深刻度、対象、系列のラベルの判断（Issueの分類が話題になると、自動で読み込まれる）                                                              |
+| create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因を調査してIssueを起票する（`impl`と`pr`で持ち越した問題も、このスキルで起票する）                                                                       |
+| grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画と設計の合意形成                                                                                                                                        |
+| impl            | `.claude/skills/impl/SKILL.md`            | 合意した計画の実装と検証、持ち越した問題の起票、PRの作成、マージ後の確認。`/impl Stylelintのbugを片付けて`のように、Issueの番号か種類を指定しても起動できる |
+| npm-publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PRの確認、公開の監視と検証、失敗したときの対応）                                                                                          |
+| major-rotation  | `.claude/skills/major-rotation/SKILL.md`  | 系列の移行（次メジャー系列の開始、正式版への移行、旧系列の終了）                                                                                            |
+| product-manager | `.claude/skills/product-manager/SKILL.md` | メンテナンス性と互換性のレビュー、ドキュメントの作成とレビュー                                                                                              |
+| qa-engineer     | `.claude/skills/qa-engineer/SKILL.md`     | テストの品質のレビュー、カバレッジの改善案の提示                                                                                                            |

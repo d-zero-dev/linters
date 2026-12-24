@@ -15,13 +15,16 @@ function n(filePath) {
 	return path.relative(process.cwd(), filePath).replaceAll(path.sep, '/');
 }
 
+// ESLint・Markuplint・Stylelint は `node` で直接起動する。`npx` などのラッパーを通すと、その警告が出力に
+// 混ざることがある
+
 describe('ESLint', () => {
 	const eslint = async (filepath, rule) => {
 		const dir = path.dirname(filepath);
 		const config = path.join(dir, 'eslint.config.js');
 		const { stdout, stderr } = await execa(
-			'npx',
-			['eslint', filepath, '--config', config],
+			process.execPath,
+			['node_modules/eslint/bin/eslint.js', filepath, '--config', config],
 			{
 				reject: false,
 			},
@@ -105,9 +108,9 @@ describe('ESLint', () => {
 describe('markuplint', () => {
 	const markuplint = async (file, config) => {
 		const { stdout } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'markuplint',
+				'node_modules/markuplint/bin/markuplint.mjs',
 				file,
 				'--format',
 				'json',
@@ -232,9 +235,9 @@ describe('stylelint', () => {
 	 */
 	async function stylelint(filePath, configFilePath) {
 		const { stdout, stderr } = await execa(
-			'npx',
+			process.execPath,
 			[
-				'stylelint',
+				'node_modules/stylelint/bin/stylelint.mjs',
 				filePath,
 				configFilePath ? ['-c', configFilePath] : [],
 				'-f',
@@ -438,5 +441,42 @@ describe('stylelint', () => {
 			'test/fixtures/stylelint/comment-spacing.css:5:1 Expected empty line before comment (comment-empty-line-before)',
 			'test/fixtures/stylelint/comment-spacing.css:9:1 Expected empty line before rule (rule-empty-line-before)',
 		]);
+	});
+});
+
+describe('textlint', () => {
+	const textlint = async (filepath) => {
+		const config = path.join(path.dirname(filepath), '.textlintrc.js');
+		const { stdout, stderr } = await execa(
+			process.execPath,
+			[
+				'node_modules/textlint/bin/textlint.js',
+				'--config',
+				config,
+				'--format',
+				'json',
+				filepath,
+			],
+			{
+				reject: false,
+			},
+		);
+
+		if (stderr) {
+			throw new Error(stderr);
+		}
+
+		return JSON.parse(stdout).flatMap(({ messages }) =>
+			messages.map(
+				({ line, column, message, ruleId }) => `${line}:${column} ${message} (${ruleId})`,
+			),
+		);
+	};
+
+	// `prh` は共有設定では使わないが、利用側が追加のインストールなしで設定できる必要がある
+	test('prh', async () => {
+		const violations = await textlint('test/fixtures/textlint/prh.md');
+
+		expect(violations).toStrictEqual(['3:1 問合せ => 問い合わせ (prh)']);
 	});
 });

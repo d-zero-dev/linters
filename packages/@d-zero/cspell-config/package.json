@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/cspell-config",
-	"version": "5.1.4",
+	"version": "5.1.5",
 	"description": "Configurations of CSpell",
 	"repository": {
 		"type": "git",
@@ -20,6 +20,6 @@
 	],
 	"main": "cspell.json",
 	"dependencies": {
-		"cspell": "10.6.0"
+		"cspell": "10.7.0"
 	}
 }

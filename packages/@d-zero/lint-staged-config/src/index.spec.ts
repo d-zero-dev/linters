@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { describe, test, expect } from 'vitest';
 
-import lintStagedConfigGenerator from './index.js';
+import lintStagedConfigGenerator, { defaultMapping } from './index.js';
 
 /**
  *
@@ -69,6 +69,26 @@ describe('lintStagedConfigGenerator', () => {
 		expect(commands).toStrictEqual([
 			'prettier --write "./packages/@d-zero/lint-staged-config/CHANGELOG.md"',
 			'cspell --no-must-find-files --show-suggestions "./packages/@d-zero/lint-staged-config/CHANGELOG.md"',
+		]);
+	});
+
+	test('mapping extended from the exported defaultMapping', () => {
+		const config = lintStagedConfigGenerator(
+			{},
+			{
+				...defaultMapping,
+				md: ['prettier'],
+			},
+		);
+		const commands = toRelativePath(
+			...config([resolve('README.md'), resolve('lint-staged.config.mjs')]),
+		);
+
+		expect(commands).toStrictEqual([
+			'prettier --write "./README.md"',
+			'eslint --fix "./lint-staged.config.mjs"',
+			'prettier --write "./lint-staged.config.mjs"',
+			'cspell --no-must-find-files --show-suggestions "./lint-staged.config.mjs"',
 		]);
 	});
 });

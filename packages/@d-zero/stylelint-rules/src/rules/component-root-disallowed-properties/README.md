@@ -1,48 +1,48 @@
 # @d-zero/component-root-disallowed-properties
 
-コンポーネントルート（ファイル名と一致するクラス名を持つルール）で特定のプロパティを禁止するStylelintルールです。
+コンポーネントルート（ファイル名と一致するクラス名を持つCSSのルール）で特定のプロパティを禁止するStylelintルールです。
 
 ## 動作
 
-**コンポーネントルートで禁止されているプロパティの使用をチェックします**
+コンポーネントルートで、禁止されているプロパティが使用されていないかをチェックします。
 
-- ファイル名と完全一致するクラス名を持つルール（コンポーネントルート）のみをチェック対象とします
-- コンポーネントの子要素（`__element`など）や、その他のルールではチェックしません
-- 疑似クラス（`:hover`など）を含むルール内の禁止プロパティもチェック対象とします
-- 疑似要素（`::before`など）を含むルール内の禁止プロパティはチェック対象外です
+- ファイル名と完全に一致するクラス名を持つCSSのルール（コンポーネントルート）だけをチェックします
+- コンポーネントの子要素（`__element`など）や、そのほかのCSSのルールはチェックしません
+- 疑似クラス（`:hover`など）を含むルール内の禁止プロパティもチェックします
+- 疑似要素（`::before`など）を含むルール内の禁止プロパティはチェックしません
 
 ## 禁止プロパティ
 
-以下のプロパティはコンポーネントルートで使用できません：
+次のプロパティは、コンポーネントルートで使用できません。
 
 ### 幅・高さ関連
 
-- `width`, `inline-size`（`min-width`, `max-width`, `min-inline-size`, `max-inline-size`は許可）
-- `height`, `block-size`（`min-height`, `max-height`, `min-block-size`, `max-block-size`は許可）
+- `width`、`inline-size`（`min-width`、`max-width`、`min-inline-size`、`max-inline-size`は使用できます）
+- `height`、`block-size`（`min-height`、`max-height`、`min-block-size`、`max-block-size`は使用できます）
 
 ### マージン関連
 
 - `margin`
-- `margin-top`, `margin-right`, `margin-bottom`, `margin-left`
-- `margin-block`, `margin-inline`
-- `margin-block-start`, `margin-block-end`
-- `margin-inline-start`, `margin-inline-end`
+- `margin-top`、`margin-right`、`margin-bottom`、`margin-left`
+- `margin-block`、`margin-inline`
+- `margin-block-start`、`margin-block-end`
+- `margin-inline-start`、`margin-inline-end`
 
 ### インセット関連
 
 - `inset`
-- `inset-block`, `inset-inline`
-- `top`, `right`, `bottom`, `left`
+- `inset-block`、`inset-inline`
+- `top`、`right`、`bottom`、`left`
 
 ### 配置関連
 
-- `position: absolute`
-- `justify-self`, `align-self`, `place-self`
+- `position: absolute`、`position: fixed`、`position: sticky`
+- `justify-self`、`align-self`、`place-self`
 
 ### Flex関連
 
 - `flex`
-- `flex-grow`, `flex-shrink`, `flex-basis`
+- `flex-grow`、`flex-shrink`、`flex-basis`
 
 ### その他
 
@@ -55,12 +55,12 @@
 ```css
 /* button.css */
 
-/* ❌ NG: コンポーネントルートで width は禁止 */
+/* NG: コンポーネントルートでwidthは使用できない */
 .button {
 	width: 100px;
 }
 
-/* ✅ OK: min-width, max-width, min-height, max-height は許可 */
+/* OK: min-width、max-width、min-height、max-heightは使用できる */
 .button {
 	min-width: 100px;
 	max-width: 500px;
@@ -68,23 +68,23 @@
 	max-height: 200px;
 }
 
-/* ✅ OK: 子要素では禁止プロパティを使用可能 */
+/* OK: 子要素では禁止プロパティを使用できる */
 .button__text {
 	width: 100px;
 	margin: 10px;
 }
 
-/* ❌ NG: コンポーネントルートで margin は禁止 */
+/* NG: コンポーネントルートでmarginは使用できない */
 .button {
 	margin: 10px;
 }
 
-/* ❌ NG: コンポーネントルートで position: absolute は禁止 */
+/* NG: コンポーネントルートでposition: absoluteは使用できない */
 .button {
 	position: absolute;
 }
 
-/* ✅ OK: position: relative は許可 */
+/* OK: position: relativeは使用できる */
 .button {
 	position: relative;
 }
@@ -93,12 +93,12 @@
 ```scss
 /* _c-component.scss */
 
-/* ❌ NG: コンポーネントルートで width は禁止 */
+/* NG: コンポーネントルートでwidthは使用できない */
 .c-component {
 	width: 100px;
 }
 
-/* ✅ OK: ネストされた子要素では禁止プロパティを使用可能 */
+/* OK: ネストした子要素では禁止プロパティを使用できる */
 .c-component {
 	&__element {
 		width: 100px;
@@ -106,7 +106,7 @@
 	}
 }
 
-/* ❌ NG: 疑似クラス内で禁止プロパティは禁止 */
+/* NG: 疑似クラスでも禁止プロパティは使用できない */
 .c-component {
 	&:hover {
 		position: absolute;
@@ -114,7 +114,7 @@
 	}
 }
 
-/* ✅ OK: 疑似要素内で禁止プロパティは許可 */
+/* OK: 疑似要素では禁止プロパティを使用できる */
 .c-component {
 	&::before {
 		position: absolute;
@@ -127,4 +127,4 @@
 
 ### c-content-main
 
-`c-content-main`クラスについては、特に`width`と`inline-size`の使用が絶対に禁止されています。幅はコンポーネントをラップする親のエレメントに指定する必要があります。
+`c-content-main`クラスでは、特に`width`と`inline-size`を使用しないでください。幅は、コンポーネントを囲む親要素に指定します。
