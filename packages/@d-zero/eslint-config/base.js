@@ -80,6 +80,10 @@ export const base = [
 			// Reports the full-width space (U+3000), which is ordinary in Japanese text, and `--fix`
 			// replaces it with an escape. The rule has no option to allow a character
 			'unicorn/prefer-escaped-irregular-whitespace': 0,
+			// oxfmt writes the digits of hexadecimal numbers in lowercase, and this asks for
+			// uppercase by default. Oxlint has no option for lowercase, so both configs leave the
+			// case to oxfmt instead of ESLint alone checking it
+			'unicorn/number-literal-case': 0,
 		},
 	},
 	{
