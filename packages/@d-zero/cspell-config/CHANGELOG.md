@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(cspell)!: require Node.js 26 ([1f1f721](https://github.com/d-zero-dev/linters/commit/1f1f721aa8d28d923bdb0cfbe996acf1a484dab3))
+* feat(cspell)!: stop applying the CSS word list to .scss files ([1846d91](https://github.com/d-zero-dev/linters/commit/1846d914479d0d71dc62ebac3c32bb61831ec9c4))
+
+### Bug Fixes
+
+* **deps:** update dependency cspell to v10.7.0 ([9448fc9](https://github.com/d-zero-dev/linters/commit/9448fc95144ab04dcdd706434a07cd0d45badb64))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required, as in every package of v6.
+* the words listed for CSS files are no longer accepted in `.scss` files.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

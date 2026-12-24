@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(lint-staged)!: require Node.js 26 ([3a29afe](https://github.com/d-zero-dev/linters/commit/3a29afeb7e21a17e9f39522e9036143613c3d7d0))
+* feat(lint-staged)!: drop .scss and keep quoted file names intact ([dee62a9](https://github.com/d-zero-dev/linters/commit/dee62a9d7b864bf260b2066174a73257f3a80e27))
+
+### Bug Fixes
+
+* **deps:** update dependency lint-staged to v17.7.0 ([0fd41c7](https://github.com/d-zero-dev/linters/commit/0fd41c7e62d08ec514518212934ca1e612d08e7e))
+* **deps:** update dependency lint-staged to v17.7.1 ([5564a1e](https://github.com/d-zero-dev/linters/commit/5564a1e6ff8925e61ed71afd293c9a041c70e411))
+
+### BREAKING CHANGES
+
+* `.scss` is removed from the default mapping.
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(eslint-plugin)!: require Node.js 26 and take the metadata from package.json ([111cf24](https://github.com/d-zero-dev/linters/commit/111cf24799a0aa1a979cac6e38ff324643363f93))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 **Note:** Version bump only for package @d-zero/eslint-plugin

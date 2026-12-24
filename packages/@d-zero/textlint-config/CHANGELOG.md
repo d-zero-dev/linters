@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(textlint)!: require Node.js 26 ([d37f87c](https://github.com/d-zero-dev/linters/commit/d37f87c2cc176a37c6cacec526feac37d6902525))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

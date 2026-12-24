@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(stylelint-rules)!: require Node.js 26 ([638ee1c](https://github.com/d-zero-dev/linters/commit/638ee1cf8f5c0b14823aa4e12c56439a588d6e39))
+* feat(stylelint-rules)!: require Stylelint 18 and drop Sass support ([5472a19](https://github.com/d-zero-dev/linters/commit/5472a195ec48285bc62d22acaea46217cd8bca6f))
+
+### BREAKING CHANGES
+
+* Node.js ^22.22.2, ^24.15.0 or >=26.0.0 is required. The
+  `allowMultipleSelectors` option and SCSS partial name handling are removed. The component rules
+  report selectors and at-rule contents they used to skip.
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

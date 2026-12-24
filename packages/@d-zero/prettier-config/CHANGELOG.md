@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(prettier)!: require Node.js 26 ([a07cccb](https://github.com/d-zero-dev/linters/commit/a07cccb95af5a8210e010f3ed5e18a34fe1ec7be))
+
+### Bug Fixes
+
+* **deps:** update dependency prettier to v3.10.2 ([a996db3](https://github.com/d-zero-dev/linters/commit/a996db3b46afadc459597e87fd522477b846e63f))
+* **deps:** update dependency prettier to v3.10.3 ([dba6006](https://github.com/d-zero-dev/linters/commit/dba60067c889dc31246430b8650a7d2657e233cd))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

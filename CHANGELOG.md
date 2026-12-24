@@ -3,6 +3,102 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-24)
+
+* feat(commitlint)!: load the cz-customizable config from the project ([b32b9c9](https://github.com/d-zero-dev/linters/commit/b32b9c9c388f50c0feb552549471b5ee74feb3e0))
+* feat(eslint)!: move to ESLint 10 and adopt the recommended rules of unicorn 81 ([ae11130](https://github.com/d-zero-dev/linters/commit/ae1113021f19f2e575dc8da75c3394f103a203c2))
+* feat(stylelint)!: require Node.js 26 ([0bf90a0](https://github.com/d-zero-dev/linters/commit/0bf90a0b1eaa9d706dc98937da41ec1e9a292145))
+* feat(stylelint-rules)!: require Node.js 26 ([638ee1c](https://github.com/d-zero-dev/linters/commit/638ee1cf8f5c0b14823aa4e12c56439a588d6e39))
+* feat(textlint)!: require Node.js 26 ([d37f87c](https://github.com/d-zero-dev/linters/commit/d37f87c2cc176a37c6cacec526feac37d6902525))
+* feat(pug-lint)!: require Node.js 26 ([96639ce](https://github.com/d-zero-dev/linters/commit/96639cebad096ae469b61337c4661b53d064489c))
+* feat(prettier)!: require Node.js 26 ([a07cccb](https://github.com/d-zero-dev/linters/commit/a07cccb95af5a8210e010f3ed5e18a34fe1ec7be))
+* feat(markuplint)!: update Markuplint to 5.11.0 and require Node.js 26 ([950995e](https://github.com/d-zero-dev/linters/commit/950995ea58e54887cd00c0a21fa40d16fd6ea912))
+* feat(lint-staged)!: require Node.js 26 ([3a29afe](https://github.com/d-zero-dev/linters/commit/3a29afeb7e21a17e9f39522e9036143613c3d7d0))
+* feat(cspell)!: require Node.js 26 ([1f1f721](https://github.com/d-zero-dev/linters/commit/1f1f721aa8d28d923bdb0cfbe996acf1a484dab3))
+* feat(cz)!: require Node.js 26 ([e571e40](https://github.com/d-zero-dev/linters/commit/e571e403808235a53503c4ad1ca4bc31a06d8857))
+* feat(oxlint-plugin)!: require Node.js 26 ([849e35f](https://github.com/d-zero-dev/linters/commit/849e35f03b007a5842c8a5a1f5da1a44c77dee2c))
+* feat(oxlint)!: require Node.js 26 ([2482044](https://github.com/d-zero-dev/linters/commit/248204489ad4530ca247d89bef201b001345432d))
+* feat(eslint-plugin)!: require Node.js 26 and take the metadata from package.json ([111cf24](https://github.com/d-zero-dev/linters/commit/111cf24799a0aa1a979cac6e38ff324643363f93))
+* feat(repo)!: remove @d-zero/csstree-scss-syntax ([d7a2e8f](https://github.com/d-zero-dev/linters/commit/d7a2e8f70cb1b8d09c71895321777e64301761e5)), closes [#1351](https://github.com/d-zero-dev/linters/issues/1351)
+* feat(stylelint)!: move to Stylelint 18 and remove the Sass config ([0707e06](https://github.com/d-zero-dev/linters/commit/0707e065e72bb3181c62fb22f2158c00b37e5583))
+* feat(stylelint-rules)!: require Stylelint 18 and drop Sass support ([5472a19](https://github.com/d-zero-dev/linters/commit/5472a195ec48285bc62d22acaea46217cd8bca6f))
+* feat(lint-staged)!: drop .scss and keep quoted file names intact ([dee62a9](https://github.com/d-zero-dev/linters/commit/dee62a9d7b864bf260b2066174a73257f3a80e27))
+* feat(cspell)!: stop applying the CSS word list to .scss files ([1846d91](https://github.com/d-zero-dev/linters/commit/1846d914479d0d71dc62ebac3c32bb61831ec9c4))
+
+### Bug Fixes
+
+* **deps:** update dependency commitizen to v5 ([2206b5a](https://github.com/d-zero-dev/linters/commit/2206b5a111cded35fdec7840285a12edaf49aa8e))
+* **deps:** update dependency commitizen to v5.1.0 ([62f9aa6](https://github.com/d-zero-dev/linters/commit/62f9aa683690e925da8667dc9c7a72015a24a681))
+* **deps:** update dependency commitizen to v6 ([3ca591b](https://github.com/d-zero-dev/linters/commit/3ca591b1e28ae54991ca152d2555daf0df13beda))
+* **deps:** update dependency cspell to v10.7.0 ([9448fc9](https://github.com/d-zero-dev/linters/commit/9448fc95144ab04dcdd706434a07cd0d45badb64))
+* **deps:** update dependency eslint-plugin-import-x to v4.19.0 ([799826e](https://github.com/d-zero-dev/linters/commit/799826e1df7b9ed5c41a1e81bdd61d9c6fc7aa16))
+* **deps:** update dependency eslint-plugin-import-x to v4.19.1 ([0c056d5](https://github.com/d-zero-dev/linters/commit/0c056d5cc04e443fb1a83ef21723c6d53223f5c5))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.0 ([4d5acde](https://github.com/d-zero-dev/linters/commit/4d5acde5c0eab5806a443b855b427735f1fdbd75))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.1 ([2456c7d](https://github.com/d-zero-dev/linters/commit/2456c7d3bb71371d6d95289d4161ce1ec643c077))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.2 ([39b577d](https://github.com/d-zero-dev/linters/commit/39b577d642822cb3ad899e1abeebf47d215fa7f5))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.3 ([7a6736d](https://github.com/d-zero-dev/linters/commit/7a6736d37cff3917ace5390b7d7535d7e2c871e3))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.4 ([0aeb750](https://github.com/d-zero-dev/linters/commit/0aeb750b337e3e74e1a8cf3c71e3975d9c0a0d88))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.3 ([a9f7269](https://github.com/d-zero-dev/linters/commit/a9f7269e3a4c20acf6a44a466a23d6c38dacd0bf))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.0 ([36a9668](https://github.com/d-zero-dev/linters/commit/36a9668f0d76615ee8612798535261a348d1a6d2))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.1 ([cba2f96](https://github.com/d-zero-dev/linters/commit/cba2f9693b595206501f6a14b645f7d5840147b9))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.2 ([b1cc942](https://github.com/d-zero-dev/linters/commit/b1cc942b01eb86a8fade99934b843dec9fc502e9))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.3 ([42da7b3](https://github.com/d-zero-dev/linters/commit/42da7b304ff2a601de81e6f7e1ff5aed4d4d28f6))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.4 ([97e878b](https://github.com/d-zero-dev/linters/commit/97e878b05fb01bc00eda2015753f5a7467808fe6))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.7.5 ([d4082e5](https://github.com/d-zero-dev/linters/commit/d4082e5ae62e78a32237731c27b39def92815351))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.0 ([d1718a3](https://github.com/d-zero-dev/linters/commit/d1718a3f2446ee3d14ce99314bdb41a67aac6f71))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.2 ([9f6ae4c](https://github.com/d-zero-dev/linters/commit/9f6ae4ce23567bd8108e796dcb430313c4d67aec))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.3 ([cd92458](https://github.com/d-zero-dev/linters/commit/cd924585d77af006eecfd7c7cb41eb25c875ad15))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.4 ([ba58bf7](https://github.com/d-zero-dev/linters/commit/ba58bf77775da66602e7595d76501e8cf7bd79dc))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.5 ([e3352ad](https://github.com/d-zero-dev/linters/commit/e3352ad40f1bbb4217de0b1f1ae3059fbbc2b154))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.6 ([a1f16c6](https://github.com/d-zero-dev/linters/commit/a1f16c64158c2b36beb723ff295d2153ec0b1db9))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.7 ([59e7909](https://github.com/d-zero-dev/linters/commit/59e7909def80591a236fe401419d6ba5dae08980))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.8.8 ([137df42](https://github.com/d-zero-dev/linters/commit/137df423989030de285adec4630b9c00927955c8))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.9.0 ([9b3f349](https://github.com/d-zero-dev/linters/commit/9b3f3498cae354efeed674093b1fb119d21258b6))
+* **deps:** update dependency eslint-plugin-unicorn to v80 ([1fa1e61](https://github.com/d-zero-dev/linters/commit/1fa1e614a72b129f88e76f2bcbf1e924867a4234))
+* **deps:** update dependency eslint-plugin-unicorn to v81 ([7253d34](https://github.com/d-zero-dev/linters/commit/7253d34422bc4e4805ffc7e38fda7674c32c0a31))
+* **deps:** update dependency eslint-plugin-unicorn to v81.0.2 ([e5585e7](https://github.com/d-zero-dev/linters/commit/e5585e7cc5f286c397352c60bdd98b6bb6c835a7))
+* **deps:** update dependency globals to v17.15.0 ([5f3d1a9](https://github.com/d-zero-dev/linters/commit/5f3d1a975a0beae5031644a2aa1f914782c1e627))
+* **deps:** update dependency lint-staged to v17.7.0 ([0fd41c7](https://github.com/d-zero-dev/linters/commit/0fd41c7e62d08ec514518212934ca1e612d08e7e))
+* **deps:** update dependency lint-staged to v17.7.1 ([5564a1e](https://github.com/d-zero-dev/linters/commit/5564a1e6ff8925e61ed71afd293c9a041c70e411))
+* **deps:** update dependency prettier to v3.10.2 ([a996db3](https://github.com/d-zero-dev/linters/commit/a996db3b46afadc459597e87fd522477b846e63f))
+* **deps:** update dependency prettier to v3.10.3 ([dba6006](https://github.com/d-zero-dev/linters/commit/dba60067c889dc31246430b8650a7d2657e233cd))
+* **eslint:** keep unicorn/number-literal-case off ([89f82e0](https://github.com/d-zero-dev/linters/commit/89f82e0e76f60d2d6b3f9286c26f317beb2e7a56))
+* **github:** fail ci-ok unless every job it needs succeeded ([601263f](https://github.com/d-zero-dev/linters/commit/601263feab042f384fb6d9a6d6dcde6dc1343fa2)), closes [d-zero-dev/kamado#633](https://github.com/d-zero-dev/kamado/issues/633)
+* **github:** make full-ci-ok read the result of every job of the run ([b9faaf3](https://github.com/d-zero-dev/linters/commit/b9faaf3e5b74d3f3d8ffb4e90b9f3b1d7aaa6b9e))
+* **oxlint:** turn off unicorn/number-literal-case ([32cbae3](https://github.com/d-zero-dev/linters/commit/32cbae37ecaa30eca64b72d4c8842057aee1e9f7))
+* **repo:** anchor the cspell ignore pattern to the repository root ([01656ff](https://github.com/d-zero-dev/linters/commit/01656ffac9afe75d6248cf0976b87ae786e9e320))
+
+### BREAKING CHANGES
+
+* `.scss` is removed from the default mapping.
+* `@d-zero/stylelint-config/scss` is removed, Node.js ^22.22.2, ^24.15.0 or
+  >=26.0.0 is required, and CSS is parsed with the standard parser. The rules added in
+  stylelint-config-recommended 19 and `@d-zero/no-sass-syntax` are enabled.
+* ESLint 10 and Node.js 26 or later are required. More than 200 rules of
+  eslint-plugin-unicorn, `no-useless-assignment` and `preserve-caught-error` are enabled.
+  `sort-class-members` is removed. `eslint-plugin-eslint-comments` is replaced with
+  `@eslint-community/eslint-plugin-eslint-comments` 4.
+* Node.js ^22.22.2, ^24.15.0 or >=26.0.0 is required. The
+  `allowMultipleSelectors` option and SCSS partial name handling are removed. The component rules
+  report selectors and at-rule contents they used to skip.
+* Node.js 26 or later is required, and `heading-levels-match-aria` is enabled.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required, as in every package of v6.
+* Node.js 26 or later is required.
+* Node.js 26 or later is required. The types in a config given by a relative path
+  now apply, and a config that cannot be loaded is an error.
+* the package is no longer published from v6.
+* the words listed for CSS files are no longer accepted in `.scss` files.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes
