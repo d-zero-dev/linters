@@ -50,7 +50,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - リリースはRelease PR（`Release vX.Y.Z`）で行う。利用者に影響する変更が未公開のまま3日経過すると、`Release PR`ワークフローが系列ごとにRelease PRを作成する。`dev`のRelease PRは`main`に、`v6`のRelease PRは`v6`にマージする
 - Release PRをマージすると、`Publish`ワークフローがOIDC Trusted Publishing（provenance付き）でパッケージを公開し、タグを作成する。正式版では変更のあったパッケージだけを、プレリリースでは全パッケージを公開する。手順は`.claude/skills/npm-publish/SKILL.md`を参照すること
-- Release PRのマージには、`main`（現行系列）では2件、`v6`では1件、人間のApproveが必要。必要な数のApproveがあり、Full CIが成功すると、自動でマージされる。Approveは公開の承認を意味する
+- Release PRのマージには、`main`（現行系列）でも`v6`でも、人間のApproveが2件必要。2件のApproveがあり、Full CIが成功すると、自動でマージされる。`v6`では、GitHubの設定上は1件でも手動でマージできるが、2件になるまでマージしない。Approveは公開の承認を意味する
 - パッケージと`lerna.json`のバージョン、`CHANGELOG.md`、タグは、Release PRと公開処理が生成する。手動で変更しない。タグを作成するのは公開処理のGitHub Appだけ。Release PRにはpushしない
 - `v6`を`dev`や`main`にマージするのは、`v6`を正式版にするときだけ（`.claude/skills/major-rotation/SKILL.md`を参照）
 - `Fixes #N`でIssueが自動的にクローズされるのは、デフォルトブランチ（`dev`）にマージしたときだけ。`v6`へのPRでは、`merged`スキルがIssueをクローズする
