@@ -1,9 +1,11 @@
 {
 	"import": ["@d-zero/cspell-config"],
-	// The leading slash anchors the hidden-directory pattern to the repository root. Without it
-	// a checkout that itself lives under a hidden directory (`.claude/worktrees/`) has every
-	// file ignored
-	"ignorePaths": ["/**/.[!.]*/**", "**/CODEOWNERS"],
+	"ignorePaths": [
+		// 先頭の`/`を外すと、`.claude/worktrees/`のworktreeではリポジトリ自体のパスに一致し、
+		// 全ファイルが除外される
+		"/**/.[!.]*/**",
+		"**/CODEOWNERS"
+	],
 	"words": [
 		//
 		"unspaced",

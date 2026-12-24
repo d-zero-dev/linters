@@ -10,6 +10,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update dependency lint-staged to v17.6.3 ([f76e28a](https://github.com/d-zero-dev/linters/commit/f76e28a9e6702fd8ea6405b22347d1e83b2a4710))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update dependency lint-staged to v17.6.3 ([85ada8a](https://github.com/d-zero-dev/linters/commit/85ada8ab6b86eaf7347f440421944b235edd8bc0))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 - feat(lint-staged)!: run markuplint with --no-allow-warnings ([a9c7651](https://github.com/d-zero-dev/linters/commit/a9c7651d50045ce659fde3c75cd02336cc0ee29f))

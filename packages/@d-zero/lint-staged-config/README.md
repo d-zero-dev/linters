@@ -1,6 +1,6 @@
 # `@d-zero/lint-staged-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/lint-staged-config
@@ -8,7 +8,7 @@ npm install -D @d-zero/lint-staged-config
 
 ## 使い方
 
-`lint-staged.config.mjs`を作成し、読み込んだジェネレーター関数で設定を生成しエクスポートします。
+`lint-staged.config.mjs`を作成し、`@d-zero/lint-staged-config`から読み込んだ関数で設定を生成して、エクスポートします。
 
 ```js
 import lintStagedConfigGenerator from '@d-zero/lint-staged-config';
@@ -44,10 +44,8 @@ export default lintStagedConfigGenerator(
 	{
 		ignore: [
 			path.resolve(process.cwd(), 'dist', '**', '*'),
-			{
-				// 例: `CHANGELOG.md`に対してのみ`textlint`を除外する
-				textlint: 'CHANGELOG.md',
-			},
+			// 例: `CHANGELOG.md`を`textlint`の対象から除外する
+			{ textlint: 'CHANGELOG.md' },
 		],
 	},
 	{

@@ -178,4 +178,27 @@ describe('lintStagedConfigGenerator', () => {
 			'cspell --no-must-find-files --show-suggestions "./packages/@d-zero/lint-staged-config/CHANGELOG.md"',
 		]);
 	});
+
+	test('mapping extended from the exported defaultMapping', () => {
+		const config = lintStagedConfigGenerator(
+			{},
+			{
+				...defaultMapping,
+				md: ['prettier'],
+			},
+		);
+		const commands = toRelativePath(
+			...config([resolve('README.md'), resolve('lint-staged.config.mjs')]),
+		);
+
+		expect(commands).toStrictEqual([
+			'prettier --write "./README.md"',
+			// Behavior change: the default mapping of v6 runs oxlint and oxfmt on .mjs files
+			// 'eslint --fix "./lint-staged.config.mjs"', // previous
+			'oxlint --fix "./lint-staged.config.mjs"',
+			// 'prettier --write "./lint-staged.config.mjs"', // previous
+			'oxfmt --write "./lint-staged.config.mjs"',
+			'cspell --no-must-find-files --show-suggestions "./lint-staged.config.mjs"',
+		]);
+	});
 });

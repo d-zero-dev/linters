@@ -2,7 +2,7 @@
 
 Sass（`.scss`/`.sass`）には対応していません。
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/stylelint-config
@@ -10,7 +10,7 @@ npm install -D @d-zero/stylelint-config
 
 ## 使い方
 
-`.stylelintrc`を作成し、[`extends`](https://stylelint.io/user-guide/configure#extends)機能を使って読み込みます。
+`.stylelintrc`を作成し、[`extends`](https://stylelint.io/user-guide/configure#extends)で`@d-zero/stylelint-config`を読み込みます。
 
 ```json
 {
@@ -26,7 +26,7 @@ npm install -D @d-zero/stylelint-config
 {
 	"extends": "@d-zero/stylelint-config",
 	"rules": {
-		// 例: @ルールで未知のルールを許可する
+		// 例: 未知の@ルールを許可する
 		"at-rule-no-unknown": null
 	}
 }

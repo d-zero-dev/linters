@@ -13,6 +13,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update oxlint monorepo to v1.95.0 ([adcf77c](https://github.com/d-zero-dev/linters/commit/adcf77c1e3f8519cb2b20bb658d08093541716b3))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update dependency eslint-plugin-jsdoc to v65.6.0 ([d6663dd](https://github.com/d-zero-dev/linters/commit/d6663dda5b6d31dfd35a78056195a8b2f6b93216))
+* **deps:** update typescript-eslint monorepo to v8.74.0 ([4285eae](https://github.com/d-zero-dev/linters/commit/4285eaec9cdef82accf2e8e091b9aa8e5cf09651))
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 ### Bug Fixes

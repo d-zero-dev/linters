@@ -1,6 +1,6 @@
 # `@d-zero/cz-config`
 
-## 個別インストール
+## インストール
 
 ```sh
 npm install -D @d-zero/cz-config
@@ -23,7 +23,7 @@ npm install -D @d-zero/cz-config
 }
 ```
 
-UI用のコミットタイプ利用したい場合は`@d-zero/cz-config/ui`に変更します。
+UI用のコミットタイプを利用したい場合は、`@d-zero/cz-config/ui`に変更します。
 
 ```diff
 		"cz-customizable": {

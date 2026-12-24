@@ -10,6 +10,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 * **deps:** update dependency prettier to v3.10.1 ([5551427](https://github.com/d-zero-dev/linters/commit/555142760672d84f28b0cf17544459aedee555e0))
 
 
+## [5.1.4](https://github.com/d-zero-dev/linters/compare/v5.1.3...v5.1.4) (2026-12-02)
+
+**Note:** Version bump only for package @d-zero/prettier-config
+
+
+
+
+
 # [6.0.0-alpha.3](https://github.com/d-zero-dev/linters/compare/v5.1.3...v6.0.0-alpha.3) (2026-11-10)
 
 ### Features
