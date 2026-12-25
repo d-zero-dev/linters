@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.1 ([b20f6ae](https://github.com/d-zero-dev/linters/commit/b20f6ae82acfeb65fe306150cfa41a495fafda2b))
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(textlint)!: require Node.js 26 ([d37f87c](https://github.com/d-zero-dev/linters/commit/d37f87c2cc176a37c6cacec526feac37d6902525))

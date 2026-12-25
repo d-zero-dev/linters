@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+**Note:** Version bump only for package @d-zero/oxlint-plugin
+
+
+
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(oxlint-plugin)!: require Node.js 26 ([849e35f](https://github.com/d-zero-dev/linters/commit/849e35f03b007a5842c8a5a1f5da1a44c77dee2c))

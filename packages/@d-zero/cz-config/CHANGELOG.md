@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+**Note:** Version bump only for package @d-zero/cz-config
+
+
+
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(cz)!: require Node.js 26 ([e571e40](https://github.com/d-zero-dev/linters/commit/e571e403808235a53503c4ad1ca4bc31a06d8857))

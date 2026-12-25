@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+**Note:** Version bump only for package @d-zero/markuplint-config
+
+
+
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(markuplint)!: update Markuplint to 5.11.0 and require Node.js 26 ([950995e](https://github.com/d-zero-dev/linters/commit/950995ea58e54887cd00c0a21fa40d16fd6ea912))

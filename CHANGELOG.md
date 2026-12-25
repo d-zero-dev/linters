@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+* fix(lint-staged)!: pass when every staged file is ignored ([7e0809b](https://github.com/d-zero-dev/linters/commit/7e0809b5cf74205a971b3bd54c57982825e1624a))
+
+### Bug Fixes
+
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.1 ([b20f6ae](https://github.com/d-zero-dev/linters/commit/b20f6ae82acfeb65fe306150cfa41a495fafda2b))
+
+### BREAKING CHANGES
+
+* oxlint must be 1.60.0 or later, the first version that has the option.
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(commitlint)!: load the cz-customizable config from the project ([b32b9c9](https://github.com/d-zero-dev/linters/commit/b32b9c9c388f50c0feb552549471b5ee74feb3e0))
