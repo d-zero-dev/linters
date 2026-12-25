@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
+
+* feat(stylelint)!: require Node.js 26 ([0bf90a0](https://github.com/d-zero-dev/linters/commit/0bf90a0b1eaa9d706dc98937da41ec1e9a292145))
+* feat(stylelint)!: move to Stylelint 18 and remove the Sass config ([0707e06](https://github.com/d-zero-dev/linters/commit/0707e065e72bb3181c62fb22f2158c00b37e5583))
+
+### Bug Fixes
+
+* **deps:** update dependency stylelint-config-recess-order to v7.10.2 ([efad559](https://github.com/d-zero-dev/linters/commit/efad559a633e0aab4c356c5c732ea3d946d3f7c8))
+* **deps:** update dependency stylelint-order to v9 ([2871490](https://github.com/d-zero-dev/linters/commit/287149071c07c8afb1f31ba056efb41f80c632a3))
+* **deps:** update dependency stylelint-use-logical to v3 ([1587553](https://github.com/d-zero-dev/linters/commit/158755372f72f3fcf300b7969faaa5bd89b6ddfb))
+
+### BREAKING CHANGES
+
+* `@d-zero/stylelint-config/scss` is removed, Node.js ^22.22.2, ^24.15.0 or
+  >=26.0.0 is required, and CSS is parsed with the standard parser. The rules added in
+  stylelint-config-recommended 19 and `@d-zero/no-sass-syntax` are enabled.
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

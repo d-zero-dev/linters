@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
+
+* feat(lint-staged)!: require Node.js 26 ([3a29afe](https://github.com/d-zero-dev/linters/commit/3a29afeb7e21a17e9f39522e9036143613c3d7d0))
+* feat(lint-staged)!: drop .scss and keep quoted file names intact ([dee62a9](https://github.com/d-zero-dev/linters/commit/dee62a9d7b864bf260b2066174a73257f3a80e27))
+
+### Bug Fixes
+
+* **deps:** update dependency lint-staged to v17.6.3 ([85ada8a](https://github.com/d-zero-dev/linters/commit/85ada8ab6b86eaf7347f440421944b235edd8bc0))
+* **deps:** update dependency lint-staged to v17.7.0 ([0fd41c7](https://github.com/d-zero-dev/linters/commit/0fd41c7e62d08ec514518212934ca1e612d08e7e))
+* **deps:** update dependency lint-staged to v17.7.0 ([00bf831](https://github.com/d-zero-dev/linters/commit/00bf831c8d3b773cb928a4f87e4ccd302871060b))
+* **deps:** update dependency lint-staged to v17.7.1 ([5564a1e](https://github.com/d-zero-dev/linters/commit/5564a1e6ff8925e61ed71afd293c9a041c70e411))
+* **deps:** update dependency lint-staged to v17.7.1 ([362b20e](https://github.com/d-zero-dev/linters/commit/362b20eddaf962c6444b7d4bef83fcbb5f97739e))
+* **lint-staged:** export defaultMapping again ([2ad89c7](https://github.com/d-zero-dev/linters/commit/2ad89c714c927d4210b21e3cf1755aff5135d7ba))
+
+### BREAKING CHANGES
+
+* `.scss` is removed from the default mapping.
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes
