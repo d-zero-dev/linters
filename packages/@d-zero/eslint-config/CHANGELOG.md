@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
+
+**Note:** Version bump only for package @d-zero/eslint-config
+
+
+
+
+
 # [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
 
 * feat(eslint)!: move to ESLint 10 and adopt the recommended rules of unicorn 81 ([ae11130](https://github.com/d-zero-dev/linters/commit/ae1113021f19f2e575dc8da75c3394f103a203c2))
