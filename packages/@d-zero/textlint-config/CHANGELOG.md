@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
+
+* feat(textlint)!: require Node.js 26 ([d37f87c](https://github.com/d-zero-dev/linters/commit/d37f87c2cc176a37c6cacec526feac37d6902525))
+
+### Bug Fixes
+
+* **deps:** update dependency textlint to v16 ([6235385](https://github.com/d-zero-dev/linters/commit/62353858da276cf7bfa2d9e588d7d9915c2fc95f))
+* **deps:** update dependency textlint to v16.1.4 ([67a928e](https://github.com/d-zero-dev/linters/commit/67a928e342f0cf6df4a723ce630c178c6d479794))
+* **deps:** update dependency textlint to v16.2.0 ([afc42e5](https://github.com/d-zero-dev/linters/commit/afc42e53fff95223b9a29109b3105201cad85844))
+* **deps:** update dependency textlint to v16.2.0 ([70cd17a](https://github.com/d-zero-dev/linters/commit/70cd17afe69cda9e471645b22ffc4c4fa742a6b8))
+* **deps:** update dependency textlint-rule-preset-japanese to v10.1.0 ([1662b2f](https://github.com/d-zero-dev/linters/commit/1662b2f3cc2c729af6fc71845facbb2559cb7e77))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.0 ([4977a44](https://github.com/d-zero-dev/linters/commit/4977a447eee5e4bae18531b4b302ec25efe82630))
+* **textlint:** depend on textlint-rule-prh ([4a2874c](https://github.com/d-zero-dev/linters/commit/4a2874c978e67eefee2699a3729e00b7cc6c6124))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required, as in every package of v6.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes

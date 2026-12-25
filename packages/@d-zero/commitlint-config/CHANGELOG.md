@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.5](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.4...v6.0.0-alpha.5) (2026-12-25)
+
+* feat(commitlint)!: load the cz-customizable config from the project ([b32b9c9](https://github.com/d-zero-dev/linters/commit/b32b9c9c388f50c0feb552549471b5ee74feb3e0))
+
+### Bug Fixes
+
+* **deps:** update commitlint monorepo to v21.3.0 ([1a2894a](https://github.com/d-zero-dev/linters/commit/1a2894a84da21822e6500429a8efcc05c259e720))
+
+### BREAKING CHANGES
+
+* Node.js 26 or later is required. The types in a config given by a relative path
+  now apply, and a config that cannot be loaded is an error.
+
+
 # [6.0.0-alpha.4](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.3...v6.0.0-alpha.4) (2026-12-03)
 
 ### Bug Fixes
