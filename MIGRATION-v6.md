@@ -129,6 +129,8 @@ oxfmt のフォーマットルールはこのリポジトリの`.oxfmtrc.json`�
 
 `markuplint`には`--no-allow-warnings`が付きます。Markuplint v5 は警告だけなら終了コード0で終わるため、v5 まで（Markuplint v4）と同じく警告でもコミットを止めます。旧ルール名を使っている設定は、Markuplint v5 が出す非推奨の警告でもコミットが止まるので、次節の対応表で書き換えてください。
 
+`oxlint`と`oxfmt`には`--no-error-on-unmatched-pattern`が付きます（表では省略しています）。渡されたファイルがすべて除外対象のとき、ESLint と Prettier は成功で終わりますが、Oxlint と oxfmt はエラーで終わるためです。Oxlint は、このオプションが使える 1.60.0 以上にしてください。
+
 Markuplint はパーサーが設定されていない拡張子のファイルを黙って飛ばします。`.pug`/`.jsx`/`.tsx`/`.vue`/`.svelte`/`.astro`を検査するには、Markuplint の設定で対応するパーサーを読み込んでください（[`@d-zero/lint-staged-config`の README](./packages/@d-zero/lint-staged-config/README.md#markuplint)）。
 
 ## Markuplint v5
