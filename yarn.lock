@@ -1083,7 +1083,7 @@ __metadata:
     stylelint-config-recess-order: "npm:7.10.2"
     stylelint-config-standard: "npm:40.0.0"
     stylelint-order: "npm:9.0.0"
-    stylelint-scss: "npm:7.6.0"
+    stylelint-scss: "npm:7.6.1"
     stylelint-use-logical: "npm:3.0.0"
   languageName: unknown
   linkType: soft
@@ -9870,9 +9870,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint-scss@npm:7.6.0":
-  version: 7.6.0
-  resolution: "stylelint-scss@npm:7.6.0"
+"stylelint-scss@npm:7.6.1":
+  version: 7.6.1
+  resolution: "stylelint-scss@npm:7.6.1"
   dependencies:
     "@csstools/css-calc": "npm:^3.4.3"
     "@csstools/css-parser-algorithms": "npm:^4.0.0"
@@ -9887,7 +9887,7 @@ __metadata:
     postcss-value-parser: "npm:^4.2.0"
   peerDependencies:
     stylelint: ^16.8.2 || ^17.0.0 || ^18.0.0
-  checksum: 10c0/2638d3c5144556931136b5aee2740b423316fea66081fd4f61ce2b5bd527a28b5d2005c9b0457ce3f6185a5460d8b6a8998b393432aed987b2d059e6d86bc9e7
+  checksum: 10c0/b9a1a6227935c1200961f7a047603c3bc46d670181dcfc69e3dbfbc3618430654d1f099d0744416b19162915ebc25c4e23bb5117617319513dd8b8b4e857881a
   languageName: node
   linkType: hard
 
