@@ -1191,15 +1191,15 @@ __metadata:
   linkType: hard
 
 "@es-joy/jsdoccomment@npm:^1.2.14, @es-joy/jsdoccomment@npm:~1.2.13":
-  version: 1.2.14
-  resolution: "@es-joy/jsdoccomment@npm:1.2.14"
+  version: 1.2.15
+  resolution: "@es-joy/jsdoccomment@npm:1.2.15"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.1"
-  checksum: 10c0/e09fda5f7a87927ce4488ce0878d0a8ee34185f9949db7e3eb4c1357a8dcf8d319f7af798e86f952dd56935083c367e2a5705133931cb84f3da6e1fad38bf6a8
+  checksum: 10c0/abc658ede1a77fcfbe9f4816031c6eead5cef81741ab394dd6820dae6d16388aa8ec477897461da73aa323fcd83682c136457368125b2791881f099f37894c2f
   languageName: node
   linkType: hard
 
@@ -4440,9 +4440,9 @@ __metadata:
   linkType: hard
 
 "comment-parser@npm:^1.4.0, comment-parser@npm:^1.4.1":
-  version: 1.4.12
-  resolution: "comment-parser@npm:1.4.12"
-  checksum: 10c0/95d01d92562fad808ff12070d58f7a2d6510394c5e92ea3edb22c239830757772896a45205578f31c402afc1c5a9088549a708cb27f0261de6cc5d8b9e7bd118
+  version: 1.5.0
+  resolution: "comment-parser@npm:1.5.0"
+  checksum: 10c0/54ba52dd9878a03bf219c08e984f6bde3e7703af377801a3968dd066c3bc404ceb3155283ebf8e11d76b7156dfbbdc4cb95efb088ad959faf6c4ff5bc48597f4
   languageName: node
   linkType: hard
 
@@ -9460,9 +9460,9 @@ __metadata:
   linkType: hard
 
 "shell-quote@npm:^1.12.0":
-  version: 1.12.0
-  resolution: "shell-quote@npm:1.12.0"
-  checksum: 10c0/1605a4ed6a758bf13de7cb8197a4184d8015f7a4dbdcd6cd4a717d5b30b3ae7666300cc4ae7f3155cf80ace9739e9e82061ee5aa1a648f53f5fab31a220816d0
+  version: 1.12.1
+  resolution: "shell-quote@npm:1.12.1"
+  checksum: 10c0/197cdc0b5fcfe94e36bb59cc73501e38b1af692e8fa42f7e167e2aae872ad5b28de5b8aad81ab58a4a470f379d19f9782d61ce5d22c91306b34567472d1b56b5
   languageName: node
   linkType: hard
 
@@ -10060,9 +10060,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.2.2
-  resolution: "tar@npm:8.2.2"
-  checksum: 10c0/9a1e16ef4807cdb84dba9629dd55a23fa96fb1031cc2f6a51df464b58fe70a330c5d7cf9dd52fdd64948a2c996ca1dd7f4373247906637462b1e70f6572a29ba
+  version: 8.2.3
+  resolution: "tar@npm:8.2.3"
+  checksum: 10c0/a77d440c82e2bca987b5213d13d93cf631f8b907fc96acdc304d8ff0edb195ab37f042c891bd45f7fe9ce82c692c8ee04f2c7bdb9f370d47e70fbe827a3cc2aa
   languageName: node
   linkType: hard
 
@@ -10530,11 +10530,11 @@ __metadata:
   linkType: hard
 
 "ts-api-utils@npm:^2.5.0":
-  version: 2.5.0
-  resolution: "ts-api-utils@npm:2.5.0"
+  version: 2.5.1
+  resolution: "ts-api-utils@npm:2.5.1"
   peerDependencies:
     typescript: ">=4.8.4"
-  checksum: 10c0/767849383c114e7f1971fa976b20e73ac28fd0c70d8d65c0004790bf4d8f89888c7e4cf6d5949f9c1beae9bc3c64835bef77bbe27fddf45a3c7b60cebcf85c8c
+  checksum: 10c0/3e5011e166a18e1f214bdbb369b31783cf6f1f394a9be9f872165e6776d3174148c38be96c690b8cda4df26ffd462a606fe0783841f2e3bd0be5d8a8a86c4908
   languageName: node
   linkType: hard
 
