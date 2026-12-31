@@ -1001,7 +1001,7 @@ __metadata:
     "@eslint/js": "npm:9.39.5"
     eslint: "npm:9.39.5"
     eslint-plugin-eslint-comments: "npm:3.2.0"
-    eslint-plugin-import-x: "npm:4.20.4"
+    eslint-plugin-import-x: "npm:4.20.5"
     eslint-plugin-jsdoc: "npm:65.10.4"
     eslint-plugin-regexp: "npm:3.3.3"
     eslint-plugin-sort-class-members: "npm:1.22.1"
@@ -5218,9 +5218,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.20.4":
-  version: 4.20.4
-  resolution: "eslint-plugin-import-x@npm:4.20.4"
+"eslint-plugin-import-x@npm:4.20.5":
+  version: 4.20.5
+  resolution: "eslint-plugin-import-x@npm:4.20.5"
   dependencies:
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
@@ -5244,7 +5244,7 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/1c2942ee44bf01eb369c93921d9e0dd30503ede3a205499579fd5c74bb6b39466f236a07540f44691049a42a95557104b42dc5bb1a4a6bc4fa550c7e47d6a30c
+  checksum: 10c0/bf14f133db185eb491694defa7ecc05414bca785eee09fa5ad40b4097cdd20e984358248764c66a4bb14de9dbe518f75c194d8402197c47320bd775a13984318
   languageName: node
   linkType: hard
 
