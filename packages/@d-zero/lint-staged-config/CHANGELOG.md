@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.7](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.6...v6.0.0-alpha.7) (2027-01-02)
+
+**Note:** Version bump only for package @d-zero/lint-staged-config
+
+
+
+
+
 # [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
 
 * fix(lint-staged)!: pass when every staged file is ignored ([7e0809b](https://github.com/d-zero-dev/linters/commit/7e0809b5cf74205a971b3bd54c57982825e1624a))

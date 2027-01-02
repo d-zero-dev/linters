@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0-alpha.7](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.6...v6.0.0-alpha.7) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update dependency commitizen to v6.1.1 ([4a9b185](https://github.com/d-zero-dev/linters/commit/4a9b185db0c3832c98efd897240e831b9bb90de8))
+* **deps:** update dependency eslint-plugin-import-x to v4.20.5 ([118ca4d](https://github.com/d-zero-dev/linters/commit/118ca4df4124bd25b0b370b925f99a252ae8f984))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.0 ([442ef06](https://github.com/d-zero-dev/linters/commit/442ef067b453fdb5f430c1d4af4f2dfadab46225))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.1 ([76cd788](https://github.com/d-zero-dev/linters/commit/76cd78863f41c393648a3fa223da15c1a738a0b9))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.3 ([673d833](https://github.com/d-zero-dev/linters/commit/673d8336eafb4bfdfc06427b2d7897635ecc5f26))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.4 ([a5f833f](https://github.com/d-zero-dev/linters/commit/a5f833f3de821d0df344a108d201e0cdd8c8c211))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.11.0 ([d47fe43](https://github.com/d-zero-dev/linters/commit/d47fe432198baac4bc6d82963ddca3b90ede52dd))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.9.2 ([2c8084d](https://github.com/d-zero-dev/linters/commit/2c8084daf8878d061b17cd7ab64fa0f7c9d2d1f3))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.9.3 ([b193485](https://github.com/d-zero-dev/linters/commit/b193485a1adc5844fb9f1d96386ef45ae87dc708))
+* **deps:** update dependency textlint to v16.2.1 ([a203594](https://github.com/d-zero-dev/linters/commit/a203594a95ae550cd6f475639d4af3f19192d6c9))
+* **deps:** update dependency textlint to v16.2.2 ([c739039](https://github.com/d-zero-dev/linters/commit/c739039557bf9421554130c7d2b54930f1c7e603))
+* **deps:** update dependency textlint to v16.2.3 ([10d06a5](https://github.com/d-zero-dev/linters/commit/10d06a5f81ff6f47eaef51c357d3079c5ce57ab7))
+* **deps:** update dependency textlint to v16.2.4 ([28d5df7](https://github.com/d-zero-dev/linters/commit/28d5df7201454545a5e6aac8f85faa695571c272))
+* **deps:** update dependency textlint to v16.2.5 ([e374fab](https://github.com/d-zero-dev/linters/commit/e374fab23d163136f8eb49208c6ff96f09d2a9a5))
+* **deps:** update dependency textlint-plugin-html to v1.0.2 ([73ba518](https://github.com/d-zero-dev/linters/commit/73ba5181b50e6e1ad9363bd0938c866dd2fb37e9))
+* **deps:** update oxlint monorepo to v1.100.0 ([4450a76](https://github.com/d-zero-dev/linters/commit/4450a76ec8952f2176e8a6bd9073feece93a5411))
+
+
 # [6.0.0-alpha.6](https://github.com/d-zero-dev/linters/compare/v6.0.0-alpha.5...v6.0.0-alpha.6) (2026-12-25)
 
 * fix(lint-staged)!: pass when every staged file is ignored ([7e0809b](https://github.com/d-zero-dev/linters/commit/7e0809b5cf74205a971b3bd54c57982825e1624a))
