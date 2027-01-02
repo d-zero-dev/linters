@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.6](https://github.com/d-zero-dev/linters/compare/v5.1.5...v5.1.6) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update typescript-eslint monorepo to v8.77.0 ([d0e5a56](https://github.com/d-zero-dev/linters/commit/d0e5a564339de931ca9b99173be1419916b1d078))
+* **deps:** update typescript-eslint monorepo to v8.79.0 ([ebd5916](https://github.com/d-zero-dev/linters/commit/ebd5916908ee05b36717a53fab4c014e868313d5))
+
+
 ## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
 
 ### Bug Fixes

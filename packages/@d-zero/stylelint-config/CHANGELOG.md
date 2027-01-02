@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.6](https://github.com/d-zero-dev/linters/compare/v5.1.5...v5.1.6) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update dependency stylelint-scss to v7.6.0 ([7408a6d](https://github.com/d-zero-dev/linters/commit/7408a6d1978a4436db982de8b10d530a63c932a9))
+* **deps:** update dependency stylelint-scss to v7.6.1 ([87a43de](https://github.com/d-zero-dev/linters/commit/87a43de86caa872150289a402b7abeb95a6138e9))
+
+
 ## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
 
 ### Bug Fixes

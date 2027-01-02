@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.6](https://github.com/d-zero-dev/linters/compare/v5.1.5...v5.1.6) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update dependency commitizen to v6.1.1 ([cb5c92d](https://github.com/d-zero-dev/linters/commit/cb5c92d72b577b478ca326ee3806e5b847e4f965))
+
+
 ## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
 
 ### Bug Fixes
