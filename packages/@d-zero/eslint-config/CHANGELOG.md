@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.6](https://github.com/d-zero-dev/linters/compare/v5.1.5...v5.1.6) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update dependency eslint-plugin-import-x to v4.20.5 ([5479c22](https://github.com/d-zero-dev/linters/commit/5479c22b5b98c32e63a0caa1b95df10171cc6cb2))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.0 ([720b3cc](https://github.com/d-zero-dev/linters/commit/720b3cc16b13c7169d9670c81101d2268aebe55e))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.1 ([2bc69b7](https://github.com/d-zero-dev/linters/commit/2bc69b71567b45a10c6fa76f1d828fd9aaab4637))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.3 ([1d88a60](https://github.com/d-zero-dev/linters/commit/1d88a606130b2c15e0e35f469b263009f00b4517))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.10.4 ([eddfd76](https://github.com/d-zero-dev/linters/commit/eddfd7630249b689ea0ba835ce8861ee55ae3fd1))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.11.0 ([0b1c6bf](https://github.com/d-zero-dev/linters/commit/0b1c6bf48613e75ec2893bbb6abefa9d5770a394))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.9.2 ([a11c128](https://github.com/d-zero-dev/linters/commit/a11c12825f46896b45958b9124d9c7cf0a59d7fa))
+* **deps:** update dependency eslint-plugin-jsdoc to v65.9.3 ([2e7dddf](https://github.com/d-zero-dev/linters/commit/2e7dddf31b4ad34a9282bd9a44c1139e466736b1))
+* **deps:** update dependency globals to v17.15.1 ([a4ab2ec](https://github.com/d-zero-dev/linters/commit/a4ab2ec9fef15030636b246040fff3fee32ea4d1))
+* **deps:** update typescript-eslint monorepo to v8.77.0 ([d0e5a56](https://github.com/d-zero-dev/linters/commit/d0e5a564339de931ca9b99173be1419916b1d078))
+* **deps:** update typescript-eslint monorepo to v8.79.0 ([ebd5916](https://github.com/d-zero-dev/linters/commit/ebd5916908ee05b36717a53fab4c014e868313d5))
+
+
 ## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
 
 ### Bug Fixes

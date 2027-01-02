@@ -56,7 +56,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `v6`を`dev`や`main`にマージするのは、`v6`を正式版にするときだけ（`.claude/skills/major-rotation/SKILL.md`を参照）
 - `Fixes #N`でIssueが自動的にクローズされるのは、デフォルトブランチ（`dev`）にマージしたときだけ。`v6`へのPRでは、`merged`スキルがIssueをクローズする
 - CI（`test.yml`）は、`dev`、`v6`、`main`へのPRで実行される。必須のチェックは、`dev`へのPRでは`ci-ok`と`lines-check`、`v6`へのPRでは`ci-ok`、`lines-check`、`full-ci-ok`
-- Full CI（`full-ci.yml`。UbuntuとmacOS）は、Release PR（`release`ラベル）とNightlyで実行される
+- Full CI（`full-ci.yml`。UbuntuとmacOS）は、Release PR（`release/`で始まるブランチのPR）とNightlyで実行される
 
 ## パッケージ依存関係
 

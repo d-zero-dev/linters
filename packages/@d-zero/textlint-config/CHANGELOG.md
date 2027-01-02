@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.6](https://github.com/d-zero-dev/linters/compare/v5.1.5...v5.1.6) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update dependency textlint to v16.2.1 ([a2095d5](https://github.com/d-zero-dev/linters/commit/a2095d5eda30108f5958a274f836386c3b28cb2e))
+* **deps:** update dependency textlint to v16.2.2 ([938823b](https://github.com/d-zero-dev/linters/commit/938823b21b25485de76dc41481cb45250b231db1))
+* **deps:** update dependency textlint to v16.2.3 ([4a41819](https://github.com/d-zero-dev/linters/commit/4a41819b5462febc26c86983f0db535f9921c009))
+* **deps:** update dependency textlint to v16.2.4 ([a6ce320](https://github.com/d-zero-dev/linters/commit/a6ce32087024dc8dd6865fc31a3e4424b39f3a77))
+* **deps:** update dependency textlint to v16.2.5 ([ca477fc](https://github.com/d-zero-dev/linters/commit/ca477fc8c6e798d33b5b815f2d55d728e48dead6))
+* **deps:** update dependency textlint-plugin-html to v1.0.2 ([3e28c97](https://github.com/d-zero-dev/linters/commit/3e28c97661f578edd38aeb3d909716d6b8d8d58b))
+* **deps:** update dependency textlint-rule-preset-jtf-style to v3.1.1 ([781282e](https://github.com/d-zero-dev/linters/commit/781282eec28b0e0d6a96ea95f509adc416e577c6))
+
+
 ## [5.1.5](https://github.com/d-zero-dev/linters/compare/v5.1.4...v5.1.5) (2026-12-24)
 
 ### Bug Fixes
