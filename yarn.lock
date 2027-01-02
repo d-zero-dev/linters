@@ -4585,9 +4585,9 @@ __metadata:
   linkType: hard
 
 "chrono-node@npm:^2.10.3":
-  version: 2.10.3
-  resolution: "chrono-node@npm:2.10.3"
-  checksum: 10c0/612aee720148dc692456fb022eeb16808333f364ca55270af8c4ad3069b531c57fc9cb5aa47bf3085eae324027e386a5a20fb9477d6b51c6b86179fb17988214
+  version: 2.10.4
+  resolution: "chrono-node@npm:2.10.4"
+  checksum: 10c0/0fbac0f37e6bb4aac96e282f449b6f1346844fd55809e95bc033707fe58c3d6ff71753bc4ad32ec45947a6e92f36831cc9d5d67be5ffb303d9cd48f4c7f3072a
   languageName: node
   linkType: hard
 
@@ -5369,9 +5369,9 @@ __metadata:
   linkType: hard
 
 "electron-to-chromium@npm:^1.5.513":
-  version: 1.5.515
-  resolution: "electron-to-chromium@npm:1.5.515"
-  checksum: 10c0/545ffb14cb1e6f2f4f595ca0f8d949a12f18b71a74d68e2650636a7ccca0f8ff0648c63305cebbd541a07a4c302679b026f5b67effc28e9916e3064a0f65f45f
+  version: 1.5.516
+  resolution: "electron-to-chromium@npm:1.5.516"
+  checksum: 10c0/69c74b0d892655dfdcaffe7ff8832a4144792039e9625307bc2253fce2def78d77b1ebadf646ad34d76d49ee3c1576d09337924e34a678ba5960a93ba000a42a
   languageName: node
   linkType: hard
 
